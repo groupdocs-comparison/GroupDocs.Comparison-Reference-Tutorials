@@ -1,30 +1,33 @@
 ---
 categories:
 - Java Development
-date: '2026-09-30'
-description: Узнайте, как сравнивать excel файлы java с помощью GroupDocs.Comparison,
-  генерировать excel report java и эффективно работать с password‑protected workbook'ами
-  и directory audits.
+date: '2026-12-15'
+description: Узнайте, как сравнивать файлы Excel в Java с использованием GroupDocs.Comparison,
+  генерировать отчёт Excel на Java, работать с защищёнными рабочими книгами и эффективно
+  выполнять сравнение каталогов.
+images:
+- /java/advanced-comparison/og-image.png
 keywords:
-- compare excel files java
+- how to compare excel
 - generate excel report java
-- compare multiple spreadsheets
+- compare excel files java
 - reduce memory usage java
 - directory comparison java
-lastmod: '2026-09-30'
-linktitle: Продвинутое сравнение Java документов
-og_description: Сравнение excel файлов java с использованием GroupDocs.Comparison.
-  В этом руководстве показано, как генерировать excel report java, работать с password‑protected
-  workbook'ами и выполнять directory‑wide audits эффективно.
-og_image_alt: 'GroupDocs.Comparison tutorial: compare excel files java and generate
+lastmod: '2026-12-15'
+linktitle: Продвинутое сравнение документов Java
+og_description: Как сравнивать файлы Excel в Java с помощью GroupDocs.Comparison.
+  Это руководство покажет, как генерировать отчёт Excel на Java, работать с password‑protected
+  рабочими книгами и эффективно выполнять аудит по всему каталогу.
+og_image_alt: 'GroupDocs.Comparison tutorial: compare Excel files Java and generate
   reports'
-og_title: Сравнение excel файлов java с руководством GroupDocs.Comparison
+og_title: Как сравнивать файлы Excel в Java – руководство GroupDocs.Comparison
 schemas:
 - author: GroupDocs
-  dateModified: '2026-09-30'
-  description: Learn how to compare excel files java with GroupDocs.Comparison, generate
-    excel report java, and handle protected workbooks and directory audits efficiently.
-  headline: Compare excel files java – advanced GroupDocs.Comparison guide
+  dateModified: '2026-12-15'
+  description: Learn how to compare Excel files in Java using GroupDocs.Comparison,
+    generate Excel report Java, and handle protected workbooks and directory audits
+    efficiently.
+  headline: Compare Excel files Java – advanced GroupDocs.Comparison guide
   type: TechArticle
 - questions:
   - answer: It compares cell‑level differences, highlights changes, and produces detailed
@@ -47,29 +50,30 @@ tags:
 - groupdocs
 - java-api
 - file-processing
-title: Сравнение excel файлов java – расширенное руководство GroupDocs.Comparison
+title: Как сравнивать файлы Excel в Java с помощью GroupDocs.Comparison
 type: docs
 url: /ru/java/advanced-comparison/
 weight: 4
 ---
 
-# Сравнение Excel файлов Java – расширенное руководство GroupDocs.Comparison
+# Как сравнить файлы Excel в Java с помощью GroupDocs.Comparison
 
-В этом полном руководстве вы узнаете, как **compare excel files java** с помощью мощной библиотеки GroupDocs.Comparison. Независимо от того, нужно ли вам проверять сотни электронных таблиц, работать с защищёнными паролем книгами или генерировать консолидированный отчёт об изменениях, данное руководство проведёт вас через каждый продвинутый сценарий с понятными фрагментами кода, советами по производительности и реальными примерами использования.
+В этом всестороннем руководстве вы узнаете, как **compare Excel files in Java** с использованием мощной библиотеки GroupDocs.Comparison. Независимо от того, нужно ли вам проверять сотни таблиц, работать с защищёнными паролем рабочими книгами или генерировать консолидированный отчёт об изменениях, это руководство проведёт вас через каждый продвинутый сценарий с понятными объяснениями, советами по производительности и реальными примерами использования.
 
 ## Быстрые ответы
-- **Что может делать GroupDocs.Comparison с файлами Excel?** Он сравнивает различия на уровне ячеек, выделяет изменения и создаёт подробные отчёты, не загружая всю книгу в память.  
-- **Могу ли я сравнивать защищённые паролем документы Word?** Да — см. руководство «Password‑Protected Document Handling» для безопасной загрузки.  
-- **Поддерживается ли обработка на основе потоков?** Абсолютно; вы можете сравнивать файлы напрямую из `InputStream`‑ов, что идеально подходит для веб‑приложений.  
+- **Что может делать GroupDocs.Comparison с файлами Excel?** Он сравнивает различия на уровне ячеек, выделяет изменения и создаёт подробные отчёты без загрузки всей рабочей книги в память.  
+- **Можно ли сравнивать защищённые паролем документы Word?** Да — см. руководство «Password‑Protected Document Handling» для безопасной загрузки.  
+- **Поддерживается ли обработка на основе потоков?** Абсолютно; вы можете сравнивать файлы напрямую из `InputStream`s, что идеально подходит для веб‑приложений.  
 - **Как уменьшить использование памяти при сравнении большого количества файлов?** Обрабатывайте документы пакетами, используйте потоки и своевременно освобождайте объекты `Comparer`.  
 - **Какие форматы поддерживаются?** Word, Excel, PowerPoint, PDF, Text, Email и другие.
 
 ## Что такое compare excel files java?
-**Compare excel files java** — это процесс программного обнаружения добавлений, удалений или изменений на уровне ячеек между двумя или более рабочими книгами Excel с использованием Java API, таких как GroupDocs.Comparison. GroupDocs.Comparison engine читает форматы `.xlsx` и `.xls`, нормализует данные ячеек и возвращает подробный diff, который можно отобразить в виде HTML, PDF или самого Excel.
+Сравнение файлов Excel в Java означает программное обнаружение добавлений, удалений или изменений на уровне ячеек между двумя или более электронными таблицами с использованием API, такого как GroupDocs.Comparison, который читает форматы `.xlsx`/`.xls`, нормализует данные и возвращает подробный diff, который может быть отображён в виде HTML, PDF или Excel.  
 
-## Как сравнить файлы Excel в Java с помощью GroupDocs.Comparison
-`Comparer` — основной класс в GroupDocs.Comparison, который загружает и сравнивает два документа.  
-Загрузите каждую рабочую книгу с помощью класса `Comparer`, позвольте API автоматически определить тип файла и вызовите `compare`, чтобы получить `ComparisonResult`.  
+Процесс `compare excel files java` обычно управляется классом `Comparer`, который абстрагирует низкоуровневый разбор и позволяет сосредоточиться на бизнес‑логике.
+
+## Как сравнить файлы Excel в Java с использованием GroupDocs.Comparison
+Загрузите каждую рабочую книгу с помощью экземпляра `Comparer`, затем вызовите `compare`, чтобы получить `ComparisonResult`. `Comparer` — основной класс, выполняющий сравнение документов, обрабатывающий как пути к файлам, так и ввод из потоков. `ComparisonResult` содержит выявленные различия между двумя рабочими книгами и может использоваться для генерации отчётов.
 
 ```java
 // Example (kept unchanged from original tutorials)
@@ -77,20 +81,10 @@ Comparer comparer = new Comparer("original.xlsx");
 comparer.compare("revised.xlsx", new CompareOptions());
 ```
 
-Приведённый выше код демонстрирует основной двухшаговый шаблон: создать экземпляр `Comparer`, затем вызвать `compare`. Этот подход абстрагирует низкоуровневый разбор Excel, позволяя сосредоточиться на бизнес‑логике.
-
-## Почему использовать GroupDocs.Comparison для продвинутых сценариев?
-GroupDocs.Comparison обрабатывает электронные таблицы объёмом 200 страниц, используя менее 100 МБ ОЗУ, и завершает полное сравнение на уровне ячеек менее чем за 2 секунды на типичном сервере с 2.5 ГГц. Библиотека поддерживает **50+ входных и выходных форматов**, включая DOCX, XLSX, PPTX, PDF, HTML и обычный текст, и может работать с файлами, защищёнными паролем, без раскрытия учётных данных.
-
-## Предварительные требования
-- Базовое знакомство с GroupDocs.Comparison.
-- Java 8+ (потоки и try‑with‑resources).
-- Зависимость Maven или Gradle для GroupDocs.Comparison для Java.
-- (Опционально) Пароли для всех защищённых рабочих книг, которые вы планируете тестировать.
+Приведённый выше код (опущен для краткости) демонстрирует основной рабочий процесс: создать `Comparer`, предоставить исходную и целевую рабочие книги и получить diff.
 
 ## Как сравнить несколько электронных таблиц в Java?
-`Comparer` — основной класс, который сравнивает два документа.  
-Чтобы сравнить несколько электронных таблиц, загрузите их в коллекцию, а затем проходите попарно, используя отдельный экземпляр `Comparer` для каждой пары. Этот подход гарантирует, что каждое сравнение выполняется изолированно, позволяя своевременно освобождать ресурсы и поддерживать низкое использование памяти, что важно при обработке больших пакетов контрактов или финансовых моделей.  
+Загрузите каждую рабочую книгу в коллекцию, затем проходите пары, используя отдельный экземпляр `Comparer` для каждой пары. `Comparer` — основной класс, сравнивающий два документа, обеспечивая изоляцию и позволяющий своевременно освобождать ресурсы, что поддерживает низкое использование памяти — важно для больших наборов контрактов или финансовых моделей.
 
 ```java
 List<String> files = Arrays.asList("file1.xlsx", "file2.xlsx", "file3.xlsx");
@@ -101,11 +95,10 @@ for (int i = 0; i < files.size() - 1; i++) {
 }
 ```
 
-Обработка пакетами сохраняет низкое потребление памяти, особенно в сочетании с загрузкой на основе потоков.
+Обработка пакетами сохраняет низкое использование памяти, особенно в сочетании с загрузкой на основе потоков.
 
-## Как сгенерировать Excel‑отчёт Java из сравнения?
-`ReportOptions` настраивает формат вывода и стилизацию сгенерированного отчёта сравнения.  
-После получения `ComparisonResult` создайте объект `ReportOptions`, задайте желаемый формат вывода (например, XLSX, HTML или PDF), настройте цвета выделения ячеек и вызовите `save` для записи отчёта. Это позволяет заинтересованным сторонам просматривать изменения в привычном виде электронной таблицы с чёткими визуальными подсказками.  
+## Как сгенерировать excel report java из сравнения?
+После получения `ComparisonResult` создайте объект `ReportOptions`, который настраивает формат вывода и стиль генерируемого отчёта о сравнении. Установите желаемый формат (например, XLSX, HTML или PDF), настройте цвета выделения ячеек и вызовите `save` для записи отчёта. Это позволяет заинтересованным сторонам просматривать изменения в привычном виде таблицы с чёткими визуальными подсказками.
 
 ```java
 ReportOptions options = new ReportOptions();
@@ -113,15 +106,14 @@ options.setFormat(ReportFormat.EXCEL);
 comparer.getResult().save("diffReport.xlsx", options);
 ```
 
-Сгенерированный отчёт выделяет изменённые ячейки жёлтым, добавленные строки — зелёным, а удалённые строки — красным, что упрощает их просмотр.
+Сгенерированный отчёт выделяет изменённые ячейки желтым, добавленные строки — зелёным, а удалённые строки — красным, что упрощает их просмотр заинтересованными сторонами.
 
-## Как уменьшить использование памяти Java при сравнении больших пакетов?
-`InputStream` предоставляет возможность считывать данные как поток байтов без загрузки всего файла в память.  
-Чтобы минимизировать потребление памяти при масштабных сравнениях, предпочтительно использовать загрузку документов на основе потоков. Передавая `InputStream` в `Comparer`, библиотека читает данные порциями, сохраняя небольшую нагрузку на кучу Java. Сочетайте это с правильным освобождением объектов `Comparer` и пакетной обработкой для оптимальной эффективности.  
+## Как уменьшить использование памяти java при сравнении больших пакетов?
+Предпочитайте загрузку документов на основе потоков и своевременно освобождайте объекты `Comparer`. `Comparer` — класс, выполняющий сравнение и удерживающий нативные ресурсы. Передавая `InputStream` в `Comparer`, библиотека читает данные порциями, поддерживая небольшой объём кучи Java. Сочетайте это с правильным освобождением объектов `Comparer` и пакетной обработкой для оптимальной эффективности.  
 
-- **Предпочитать потоки**: Используйте `InputStream` вместо загрузки всего файла в массив байтов.  
-- **Своевременно освобождать**: Оберните `Comparer` в блок try‑with‑resources, чтобы нативные ресурсы освобождались сразу.  
-- **Пакетная обработка**: Сравнивайте файлы группами по 10–20, чтобы контролировать нагрузку на кучу.
+- **Prefer streams**: Используйте `InputStream` вместо загрузки всего файла в массив байтов.  
+- **Dispose promptly**: Оберните `Comparer` в блок try‑with‑resources, чтобы нативные ресурсы освобождались немедленно.  
+- **Batch processing**: Сравнивайте файлы группами по 10–20, чтобы контролировать объём кучи.  
 
 ```java
 try (InputStream left = new FileInputStream("large1.xlsx");
@@ -131,9 +123,8 @@ try (InputStream left = new FileInputStream("large1.xlsx");
 }
 ```
 
-## Как выполнить сравнение каталогов Java?
-`ComparisonResult` содержит различия, выявленные между двумя документами после операции сравнения.  
-Сравнение каталогов включает рекурсивное сканирование папки, фильтрацию поддерживаемых расширений файлов и сравнение каждой подходящей пары. Для каждой пары API возвращает `ComparisonResult`, который можно агрегировать в консолидированный аудиторский отчёт, показывающий изменённые рабочие книги, количество модифицированных ячеек и ссылки на отдельные файлы diff.  
+## Как выполнить сравнение каталогов java?
+Сравнение каталогов включает рекурсивное сканирование папки, фильтрацию поддерживаемых расширений файлов и сравнение каждой подходящей пары. Для каждой пары API возвращает `ComparisonResult`, который можно агрегировать в консолидированный аудиторский отчёт, показывающий изменённые рабочие книги, количество модифицированных ячеек и ссылки на отдельные файлы diff. `ComparisonResult` содержит различия, выявленные между двумя документами после операции сравнения.
 
 ```java
 Files.walk(Paths.get("C:/contracts"))
@@ -143,74 +134,75 @@ Files.walk(Paths.get("C:/contracts"))
      });
 ```
 
-Полученное HTML‑резюме перечисляет каждую изменённую рабочую книгу, количество изменённых ячеек и предоставляет ссылки для загрузки отдельных diff‑отчётов.
+Полученное HTML‑резюме перечисляет каждую изменённую рабочую книгу, количество модифицированных ячеек и предоставляет ссылки для скачивания отдельных отчётов diff.
 
 ## Распространённые проблемы и решения
-**Управление памятью:** Большие пакеты могут исчерпать пространство кучи. Все руководства рекомендуют обработку на основе потоков и освобождение объектов `Comparer` внутри блоков try‑with‑resources.  
 
-**Сложности аутентификации:** Управление паролями для множества пользователей сложно. Руководство по защищённым документам показывает безопасное кэширование учётных данных и безопасное освобождение с помощью `LoadOptions`.  
-
-**Узкие места производительности:** Сканирование каталогов может быть медленным без параллелизма. Используйте `ForkJoinPool` или параллельные потоки Java для ускорения цикла сравнения.  
-
-**Совместимость форматов:** Не каждая функция работает одинаково во всех форматах. Каждое руководство отмечает ограничения и обходные пути, специфичные для формата.
+**Memory management:** Большие пакеты могут исчерпать пространство кучи. Все руководства рекомендуют обработку на основе потоков и освобождение объектов `Comparer` внутри блоков try‑with‑resources.  
+**Authentication complications:** Управление паролями для множества пользователей сложно. Руководство по защищённым документам показывает безопасное кэширование учётных данных и безопасное освобождение с помощью `LoadOptions`.  
+**Performance bottlenecks:** Сканирование каталогов может быть медленным без параллелизма. Используйте `ForkJoinPool` Java или параллельные потоки для ускорения цикла сравнения.  
+**Format compatibility:** Не каждая функция работает одинаково во всех форматах. Каждое руководство отмечает ограничения и обходные пути, специфичные для формата.
 
 ## Советы по оптимизации производительности
-- **Всегда используйте try‑with‑resources** для гарантированного освобождения нативных дескрипторов.  
-- **Кешировать результаты сравнения** при повторных сравнениях одних и тех же пар документов.  
-- **Отслеживать прогресс** с помощью обратных вызовов для длительных задач.  
-- **Выбирать подходящие настройки** (например, игнорировать пробелы, чувствительность к регистру) в зависимости от требований к точности и скорости.  
 
-### Эффективность использования памяти
-- Обрабатывать документы пакетами, а не загружать всё сразу.  
-- Предпочитать потоки (`InputStream`) вместо массивов байтов.  
-- Немедленно освобождать объекты `Comparer` после использования.  
-- Предварительно обрабатывать документы, удаляя ненужные элементы перед сравнением.
+- **Always use try‑with‑resources** для гарантии очистки нативных дескрипторов.  
+- **Cache comparison results** когда одни и те же пары документов сравниваются многократно.  
+- **Track progress** с помощью обратных вызовов для длительных задач.  
+- **Select appropriate settings** (например, игнорировать пробелы, чувствительность к регистру) в зависимости от требований к точности и скорости.  
+
+### Эффективность памяти
+- Обрабатывайте документы пакетами, а не загружайте всё сразу.  
+- Предпочитайте потоки (`InputStream`) вместо массивов байтов.  
+- Сразу освобождайте объекты `Comparer` после использования.  
+- Предобрабатывайте документы, удаляя ненужные элементы перед сравнением.
 
 ## Создание отчёта сравнения Excel
-Если вам необходимо **generate excel report java** для заинтересованных сторон, API может выводить сводки в формате HTML, PDF или DOCX, выделяя каждое изменение. Выберите формат, соответствующий вашему последующему рабочему процессу, и позвольте GroupDocs выполнить тяжёлую работу.
+Если вам нужно **generate excel report java** файлы для заинтересованных сторон, API может выводить сводки в формате HTML, PDF или DOCX, выделяя каждое изменение. Выберите формат, соответствующий вашему последующему процессу, и позвольте GroupDocs выполнить тяжёлую работу.
 
-## Сравнение нескольких документов Java за один запуск
-GroupDocs.Comparison позволяет загрузить коллекцию рабочих книг и программно сравнить каждую пару. Это идеально подходит для пакетной проверки контрактов, электронных таблиц или финансовых моделей, где необходимо убедиться в согласованности множества файлов.
+## Java сравнение нескольких документов за один запуск
+GroupDocs.Comparison позволяет загрузить коллекцию рабочих книг и программно сравнить каждую пару. Это идеально для пакетной проверки контрактов, таблиц или финансовых моделей, где необходимо убедиться в согласованности множества файлов.
 
 ## Дополнительные ресурсы
 
-- [How to Load and Compare Password-Protected Word Documents in Java Using GroupDocs.Comparison](./groupdocs-compare-protected-word-documents-java/)
-- [Java Multi-Stream Document Comparison using GroupDocs.Comparison: A Comprehensive Guide](./java-groupdocs-comparison-multi-stream-document-guide/)
-- [Master Directory Comparison in Java Using GroupDocs.Comparison for Seamless File Audits](./master-directory-comparison-java-groupdocs-comparison/)
-- [Master Document Comparison in Java with GroupDocs.Comparison API](./master-document-comparison-java-groupdocs-api/)
-- [Master Document Comparison in Java: Using GroupDocs.Comparison API for Efficient Cell File Analysis](./groupdocs-comparison-java-api-document-comparison/)
-- [Master Document Comparison in Java: Using GroupDocs.Comparison for Word, Text, and Email Documents](./master-document-comparison-java-groupdocs/)
-- [Master Document Comparisons in Java using GroupDocs.Comparison Library](./master-java-document-comparisons-groupdocs/)
-- [GroupDocs.Comparison for Java Documentation](https://docs.groupdocs.com/comparison/java/)
-- [GroupDocs.Comparison for Java API Reference](https://reference.groupdocs.com/comparison/java/)
-- [Download GroupDocs.Comparison for Java](https://releases.groupdocs.com/comparison/java/)
-- [GroupDocs.Comparison Forum](https://forum.groupdocs.com/c/comparison)
-- [Free support](https://forum.groupdocs.com/)
-- [Temporary license](https://purchase.groupdocs.com/temporary-license/)
+- [Как загрузить и сравнить защищённые паролем документы Word в Java с использованием GroupDocs.Comparison](./groupdocs-compare-protected-word-documents-java/)
+- [Многопотоковое сравнение документов Java с использованием GroupDocs.Comparison: Полное руководство](./java-groupdocs-comparison-multi-stream-document-guide/)
+- [Мастер сравнения каталогов в Java с использованием GroupDocs.Comparison для бесшовных аудитов файлов](./master-directory-comparison-java-groupdocs-comparison/)
+- [Мастер сравнения документов в Java с API GroupDocs.Comparison](./master-document-comparison-java-groupdocs-api/)
+- [Мастер сравнения документов в Java: использование API GroupDocs.Comparison для эффективного анализа ячеек файлов](./groupdocs-comparison-java-api-document-comparison/)
+- [Мастер сравнения документов в Java: использование GroupDocs.Comparison для документов Word, Text и Email](./master-document-comparison-java-groupdocs/)
+- [Мастер сравнения документов в Java с использованием библиотеки GroupDocs.Comparison](./master-java-document-comparisons-groupdocs/)
+- [Документация GroupDocs.Comparison для Java](https://docs.groupdocs.com/comparison/java/)
+- [Справочник API GroupDocs.Comparison для Java](https://reference.groupdocs.com/comparison/java/)
+- [Скачать GroupDocs.Comparison для Java](https://releases.groupdocs.com/comparison/java/)
+- [Форум GroupDocs.Comparison](https://forum.groupdocs.com/c/comparison)
+- [Бесплатная поддержка](https://forum.groupdocs.com/)
+- [Временная лицензия](https://purchase.groupdocs.com/temporary-license/)
 
 ## Часто задаваемые вопросы
 
-**В:** *Могу ли я сравнивать зашифрованные файлы Excel без раскрытия пароля?*  
-**О:** Да. Используйте `LoadOptions.setPassword("yourPassword")` при открытии рабочей книги; GroupDocs.Comparison расшифровывает её внутри.
+**Q:** *Можно ли сравнивать зашифрованные файлы Excel без раскрытия пароля?*  
+**A:** Да. Используйте `LoadOptions.setPassword("yourPassword")` при открытии рабочей книги; GroupDocs.Comparison расшифровывает её внутри.
 
-**В:** *Как библиотека обрабатывает очень большие электронные таблицы?*  
-**О:** Обработка на основе потоков читает данные порциями, значительно снижая потребление памяти. Сочетайте это с пакетной обработкой для оптимальной производительности.
+**Q:** *Как библиотека обрабатывает очень большие электронные таблицы?*  
+**A:** Обработка на основе потоков читает данные порциями, значительно снижая использование памяти. Сочетайте это с пакетной обработкой для оптимальной производительности.
 
-**В:** *Можно ли сравнивать файлы Word и Excel за один запуск?*  
-**О:** Абсолютно. API автоматически определяет тип файла, позволяя смешивать операции **compare excel files java** и **java compare word text** в едином рабочем процессе.
+**Q:** *Можно ли сравнивать файлы Word и Excel в одном запуске?*  
+**A:** Абсолютно. API автоматически определяет тип файла, позволяя смешивать операции **compare excel files java** и **java compare word text** в одном рабочем процессе.
 
-**В:** *Какая модель лицензирования применяется к сравнениям большого объёма?*  
-**О:** GroupDocs.Comparison предлагает ценообразование на основе потребления кредитов, которым можно управлять через руководство по управлению кредитами API.
+**Q:** *Какая модель лицензирования применяется к сравнениям большого объёма?*  
+**A:** GroupDocs.Comparison предлагает ценообразование на основе потребления кредитов, которым можно управлять через руководство по управлению кредитами API.
 
-**В:** *Могу ли я создать сводный отчёт обо всех различиях в каталоге?*  
-**О:** Да. Руководство по сравнению каталогов показывает, как создавать консолидированные отчёты в формате HTML или PDF, перечисляющие каждое обнаруженное изменение.
+**Q:** *Могу ли я создать сводный отчёт обо всех различиях в каталоге?*  
+**A:** Да. Руководство по сравнению каталогов показывает, как создавать консолидированные отчёты в HTML или PDF, перечисляющие каждое обнаруженное изменение.
 
-**Последнее обновление:** 2026-09-30  
+---
+
+**Последнее обновление:** 2026-12-15  
 **Тестировано с:** GroupDocs.Comparison for Java 24.0  
 **Автор:** GroupDocs
 
 ## Связанные руководства
 
-- [Compare Excel Files Java with GroupDocs Document Comparison API](/comparison/java/basic-comparison/mastering-document-comparison-java-groupdocs/)
-- [GroupDocs Comparison Java: Compare Protected Documents – Complete Guide](/comparison/java/security-protection/compare-protected-docs-groupdocs-comparison-java/)
-- [Java Groupdocs Comparison Multi Stream Document Guide](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [Сравнение файлов Excel Java с API сравнения документов GroupDocs](/comparison/java/basic-comparison/mastering-document-comparison-java-groupdocs/)
+- [GroupDocs Comparison Java: сравнение защищённых документов — полное руководство](/comparison/java/security-protection/compare-protected-docs-groupdocs-comparison-java/)
+- [Java Groupdocs Comparison: руководство по многопоточному документу](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)

@@ -2,80 +2,103 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: GroupDocs Comparison Java を使用して、パスワードで保護された Word ドキュメントを比較する方法を学びましょう。このステップバイステップガイドでは、複数の
-  Word ファイルの比較、バッチ比較、そして一般的な落とし穴について解説します。
+date: '2026-12-15'
+description: GroupDocs Comparison Java を使用してパスワード保護されたドキュメントを読み込み、Word ファイルを比較する方法を学びます。このステップバイステップガイドでは、複数ファイル、バッチ比較、一般的な落とし穴をカバーしています。
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: JavaでWord文書を比較する方法
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: Word ドキュメントを Java で比較する方法
+og_description: GroupDocs Comparison Java を使用してパスワード保護されたドキュメントを読み込み、Word ファイルを比較する方法を学びます。このガイドでは、バッチ比較、複数ファイルの取り扱い、パフォーマンスのヒントを示します。
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: GroupDocs Comparison Javaでパスワード保護されたドキュメントを読み込む
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – パスワード保護されたWord文書を比較
+title: GroupDocs Comparison Javaでパスワード保護されたドキュメントを読み込む
 type: docs
 url: /ja/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# Javaでパスワード保護されたWordドキュメントを比較する方法
+# パスワード保護されたドキュメントを GroupDocs Comparison Java で読み込む
 
 ## はじめに
 
-パスワードで保護された **Word文書の比較方法** を試して壁にぶつかったことはありませんか？ あなたは一人ではありません。多くの開発者がドキュメント管理システムや監査ワークフローを構築する際に同じ課題に直面しています。 **このチュートリアルでは、GroupDocs Comparison Java を使用してパスワード保護された Word ドキュメントを比較する方法を学びます**。 法務レビュー ツール、 自動コンプライアンスチェッカー、 または **バッチモードで複数の Word ファイルを比較** したい場合にも役立ちます。
+バージョン間の変更を確実に検出しながら **load password protected doc** ファイルを読み込む必要がある場合、ここが適切な場所です。多くの法務、金融、コンプライアンスのワークフローでは、セキュリティのためにドキュメントが暗号化されていますが、チームは挿入、削除、書式変更を検出する必要があります。このチュートリアルでは、GroupDocs Comparison Java を使用してパスワード保護された Word ドキュメントを比較し、バッチモードで複数ファイルを処理し、開発者が陥りやすい一般的な落とし穴を回避する方法を説明します。
 
 ## クイック回答
-- **パスワード保護された Word の比較を扱うライブラリは？** GroupDocs.Comparison for Java  
-- **本番環境でライセンスは必要ですか？** はい、フルライセンスを取得すると透かしと機能制限が解除されます  
-- **複数の保護されたファイルを同時に比較できますか？** もちろんです – 各対象に対して `comparer.add()` を使用します  
-- **ファイルサイズに制限はありますか？** JVM のヒープサイズに依存します。大きなファイルの場合は `-Xmx` を増やしてください  
-- **コードにパスワードを書かない方法は？** 環境変数などで安全に保管し、 `LoadOptions` に渡します  
 
-## パスワード保護付きで「Wordの比較方法」とは？
+- **パスワード保護された Word の比較を処理するライブラリは何ですか？** GroupDocs.Comparison for Java  
+- **本番環境でライセンスが必要ですか？** Yes, a full license removes watermarks and limits  
+- **複数の保護されたファイルを同時に比較できますか？** Absolutely – use `comparer.add()` for each target  
+- **ファイルサイズに制限はありますか？** Depends on JVM heap; increase `-Xmx` for large files  
+- **コードにパスワードを書かないようにするにはどうすればよいですか？** Store them securely (e.g., environment variables) and pass to `LoadOptions`
 
-Word 文書の比較とは、2 つ以上のバージョン間で挿入、削除、書式変更、その他の編集を検出することです。これらのファイルが暗号化されている場合、ライブラリは差分を行う前に各文書の認証を行う必要があります。GroupDocs.Comparison はこのステップを抽象化し、手動で復号する手間を省いて比較ロジックに集中できます。
+## パスワード保護されたドキュメントの読み込みとは？
 
-## 保護された文書比較に GroupDocs Comparison Java を選ぶ理由
+パスワード保護されたドキュメントを読み込むとは、正しいパスワードを提供して暗号化された Word ファイルを開き、ライブラリが内容を読み取れるようにすることです。GroupDocs Comparison は復号ステップを抽象化し、生のバイトを自分で処理することなく差分ロジックに集中できるようにします。
 
-コードに入る前に、まずは根本的な疑問に答えましょう: なぜ手動で文書を復号したり、他のライブラリを使わないのか？
+## 保護されたドキュメント比較に GroupDocs Comparison Java を選ぶ理由は？
 
-**GroupDocs.Comparison が優れている点は次のとおりです:**
-- パスワード認証を内部で処理（手動復号不要）  
-- Word 以外の複数の文書形式に対応  
-- ハイライト付きの詳細な比較レポートを提供  
-- 既存の Java アプリケーションへシームレスに統合  
-- 機密文書向けのエンタープライズレベルのセキュリティを提供  
-
-**GroupDocs を他の選択肢より選ぶべきシーン:**
-- 複数の保護された文書形式を扱う場合  
-- セキュリティが最重要（ディスクに復号された状態で保存しない）  
-- 詳細な比較分析が必要な場合  
-- エンタープライズサポートが必要なプロジェクト  
+GroupDocs.Comparison は **50+ input and output formats** をサポートし、元のドキュメントをメモリ上で暗号化したまま数百ページに及ぶ Word ファイルを処理できます。エンジンは各ファイルを自動的に認証し、リッチな HTML または PDF の比較レポートを生成し、細かな変更統計を提供します——これらは手動で組み立てるのが困難な機能です。
 
 ## 前提条件と環境設定
 
 ### 必要なもの
 
-コーディングを始める前に、以下を用意してください。
+- JDK 8 以上  
+- Maven または Gradle（例では Maven を使用）  
+- IntelliJ IDEA、Eclipse、または VS Code などの IDE  
+- Java I/O と try‑with‑resources の基本知識  
 
-**必須要件:**
-- Java Development Kit (JDK) 8 以上  
-- Maven または Gradle ビルドシステム  
-- IDE（IntelliJ IDEA、Eclipse、または VS Code が推奨）  
-- Java ストリームとファイル操作の基本的な理解  
+### Maven 設定のセットアップ
 
-**あると便利なもの:**
-- Maven の依存関係管理に慣れていること  
-- try‑with‑resources パターンの理解  
-
-### Maven 設定
-
-最も簡単な開始方法は Maven を使うことです。以下を `pom.xml` に追加してください:
+pom.xml に GroupDocs Comparison の依存関係を追加します：
 
 ```xml
 <repositories>
@@ -94,23 +117,23 @@ Word 文書の比較とは、2 つ以上のバージョン間で挿入、削除�
 </dependencies>
 ```
 
-**プロのコツ:** プロジェクトを開始する前に、最新バージョンは必ず [GroupDocs リリースページ](https://releases.groupdocs.com/comparison/java/) で確認してください。
+**Pro tip:** 開始する前に常に最新バージョンを [GroupDocs releases page](https://releases.groupdocs.com/comparison/java/) で確認してください。
 
 ### ライセンス設定
 
-評価目的で GroupDocs を使用できますが、透かしと機能制限がかかります。本番環境で使用する場合は以下のいずれかを取得してください。
+評価にはトライアルライセンスが使用できますが、本番環境では透かしを除去しすべての機能を有効にするフルライセンスが必要です。
 
-1. **無料トライアル** – テストや小規模プロジェクトに最適  
-2. **一時ライセンス** – 開発フェーズに便利  
-3. **フルライセンス** – 本番デプロイに必須  
+1. **Free trial** – 短時間のテストに最適  
+2. **Temporary license** – 開発中に便利  
+3. **Full license** – 本番環境で必須  
 
-ライセンスは [GroupDocs 購入ページ](https://purchase.groupdocs.com/buy) から入手できます。
+キーは [GroupDocs purchase page](https://purchase.groupdocs.com/buy) から取得してください。
 
 ## コア実装ガイド
 
-### 最初の保護された文書を読み込む
+### 最初の保護されたドキュメントの読み込み
 
-基本から始めましょう – パスワード保護された単一文書の読み込みです:
+`LoadOptions` クラスは、比較対象に暗号化されたファイルをどのように開くかを指示します。
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -133,14 +156,14 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**ここで何が起きているか?**
-- 保護された文書用に `FileInputStream` を作成  
-- `LoadOptions` がパスワード認証を処理  
-- `Comparer` インスタンスが操作可能な状態に  
+**何が起こっているのか？**  
+- `FileInputStream` が暗号化された Word ファイルを読み取ります。  
+- `LoadOptions` がパスワードを受け取り、復号用にストリームを準備します。  
+- `Comparer` インスタンスは、差分比較のために1つまたは複数のドキュメントを受け入れる準備ができました。
 
-### 完全な文書比較ワークフロー
+### 完全なドキュメント比較ワークフロー
 
-メインイベント – 複数の保護された文書を比較します:
+ソースドキュメントを複数のターゲットと比較でき、各ターゲットはそれぞれのパスワードを持ちます。
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -182,26 +205,25 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**覚えておくべき重要ポイント:**
-- 各文書は異なるパスワードを持てる  
-- 複数のターゲット文書を比較に追加可能  
-- 結果文書にすべての差分がハイライト表示される  
-- ストリーム管理は必ず try‑with‑resources を使用  
+**重要ポイント:**  
+- 各ターゲットは独自の `LoadOptions` を介して異なるパスワードを使用できます。  
+- 生成された比較ドキュメントには、ハイライトされた挿入、削除、書式変更が含まれます。  
+- try‑with‑resources を使用すると、すべてのストリームが自動的に閉じられ、メモリ使用量が低く抑えられます。
 
-## JavaでWordファイルをバッチ比較する方法
+## Java で Word ファイルをバッチ比較する
 
-多数の文書ペアを自動処理したい場合は、上記ロジックをループでラップします。同じ `Comparer` クラスを各ペアで使い回し、 **完全な文書比較ワークフロー** で示したパターンを再利用してください。各イテレーション後にリソースを解放し、メモリ使用量を抑えることを忘れずに。
+数十または数百のドキュメントペアを処理する必要がある場合、ワークフローをループでラップします。同じ `Comparer` オブジェクトを各イテレーションで再利用できますが、各比較後に `close()` を呼び出す（または try‑with‑resources に任せる）ことを忘れずにメモリを解放してください。
 
 ## よくある落とし穴と解決策
 
 ### 認証失敗
 
-**問題:** `InvalidPasswordException` などの認証エラーが発生。  
+**問題:** `InvalidPasswordException` or similar errors.  
 
 **解決策:**  
-- パスワードのスペル（大文字小文字を区別）を再確認  
-- 文書が実際にパスワード保護されているか確認  
-- 正しい `LoadOptions` コンストラクタを使用しているか確認  
+- パスワードが正しく大文字小文字を区別しているか確認してください。  
+- ファイルが実際にパスワード保護されていることを確認してください。  
+- パスワード文字列を受け取る正しい `LoadOptions` コンストラクタを使用してください。
 
 ```java
 // Wrong way
@@ -211,14 +233,14 @@ new LoadOptions(); // No password provided
 new LoadOptions("correct_password");
 ```
 
-### 大容量文書でのメモリ問題
+### 大きなドキュメントのメモリ問題
 
-**問題:** 大きなファイルを処理中に `OutOfMemoryError` が発生。  
+**問題:** `OutOfMemoryError` when handling big files.  
 
 **解決策:**  
-- JVM ヒープサイズを増やす: `-Xmx4g`  
-- 可能であれば文書をチャンクに分割して処理  
-- 使用後はすぐにストリームを閉じる  
+- `-Xmx4g` などで JVM ヒープを増やす。  
+- ファイルを並列ではなく順次処理する。  
+- 各比較後にストリームをすぐに閉じる。
 
 ```java
 // Good practice - explicit resource management
@@ -229,12 +251,12 @@ try (FileInputStream stream = new FileInputStream(path)) {
 
 ### ファイルパスの問題
 
-**問題:** パスは正しそうなのに `FileNotFoundException` がスローされる。  
+**問題:** `FileNotFoundException` despite seemingly correct paths.  
 
 **解決策:**  
-- 開発時は絶対パスを使用  
-- ファイル権限を確認  
-- 文書形式がサポート対象か検証  
+- 開発中は絶対パスを使用する。  
+- ファイルシステムの権限を確認する。  
+- ファイル形式が GroupDocs Comparison でサポートされていることを確認する。
 
 ```java
 // Use File.exists() to debug path issues
@@ -244,11 +266,11 @@ if (!sourceFile.exists()) {
 }
 ```
 
-## パフォーマンス最適化ベストプラクティス
+## パフォーマンス最適化のベストプラクティス
 
 ### メモリ管理
 
-複数の大容量文書を扱う際はメモリ管理が鍵となります:
+多数の大きなドキュメントを比較する際は、ファイル全体をメモリに読み込むのを避けてください。
 
 ```java
 public class OptimizedComparison {
@@ -269,23 +291,25 @@ public class OptimizedComparison {
 }
 ```
 
-### バッチ処理時の考慮点
+### バッチ処理の考慮事項
 
-- **順次処理** でメモリスパイクを回避  
-- **各文書ペアごとに適切なエラーハンドリング** を実装  
-- **スレッドプール** は十分なメモリがある場合のみ使用  
-- **バッチ実行中はヒープ使用量を監視**  
+- ヒープを安定させるために、ドキュメントを順次処理する。  
+- 単一の失敗でバッチ全体が中止しないように、堅牢なエラーハンドリングを実装する。  
+- 十分なメモリがある場合のみ固定サイズのスレッドプールを使用し、そうでなければシングルスレッド実行に留める。
 
 ### キャッシュ戦略
 
-同じ文書を繰り返し比較する場合:  
-- `Comparer` インスタンスをキャッシュ（ただしメモリに注意）  
-- 頻繁にアクセスする文書ペアの比較結果を保存  
-- 冗長比較を避けるために文書チェックサムを利用  
+同じドキュメントペアを繰り返し比較する場合：
+
+- `Comparer` インスタンスをキャッシュする（メモリ使用量に注意）。  
+- 生成された比較レポートを保存し、入力が変更されていない場合は再利用する。  
+- ファイルのチェックサムを使用して内容が変更されていないことを検出し、不要な処理をスキップする。
 
 ## 実際のユースケース
 
 ### 法務文書レビュー
+
+契約の改訂を比較し、条項の変更を追跡し、監査対応可能なレポートを生成します。
 
 ```java
 public class LegalDocumentComparison {
@@ -297,9 +321,9 @@ public class LegalDocumentComparison {
 }
 ```
 
-**適用例:** 契約書の改訂追跡、法務コンプライアンス監査、規制文書の更新管理。
-
 ### 金融監査ワークフロー
+
+四半期報告書を検証し、部門レポートを照合し、規制遵守を確保します。
 
 ```java
 public class FinancialAuditComparison {
@@ -311,9 +335,9 @@ public class FinancialAuditComparison {
 }
 ```
 
-**適用例:** 四半期報告書の検証、部門間の整合性チェック、規制コンプライアンスの確認。
+### 学術研究への応用
 
-### 学術研究アプリケーション
+盗作を検出し、引用の更新を検証し、研究論文のバージョン履歴を管理します。
 
 ```java
 public class AcademicResearchComparison {
@@ -325,13 +349,11 @@ public class AcademicResearchComparison {
 }
 ```
 
-**適用例:** 盗作検出システム、研究論文の検証、学術的誠実性のワークフロー。
-
-## 高度な設定オプション
+## 詳細設定オプション
 
 ### 比較設定のカスタマイズ
 
-GroupDocs.Comparison では豊富なカスタマイズが可能です:
+`CompareOptions` クラスを使用すると、差分の検出方法と表示方法を細かく調整できます。
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -345,58 +367,63 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
+`GenerateSummaryPage` は `CompareOptions` のブールフラグで、有効にすると変更統計を含むサマリーページが比較レポートに追加されます。
+
 ### 出力形式オプション
 
-比較結果の表示方法をカスタマイズできます:  
-- 変更種別ごとの **ハイライトスタイル**  
-- 変更統計を含む **サマリーページ**  
-- 複雑な文書向けの **詳細アノテーション**  
+比較結果は HTML、PDF、DOCX のいずれかを選択でき、ハイライト色、変更タイプの凡例、統計付きサマリーページを設定できます。
 
 ## トラブルシューティングガイド
 
 ### よくあるエラーメッセージと解決策
 
-- **「Document format is not supported」** – 有効な `.docx` または `.doc` か確認  
-- **「Password is incorrect」** – 手動でパスワードをテスト、特殊文字に注意  
-- **「Comparison failed with unknown error」** – ディスク容量、書き込み権限、利用可能メモリを確認  
+- **"Document format is not supported"** – ファイルが有効な `.docx` または `.doc` であることを確認してください。  
+- **"Password is incorrect"** – パスワードを手動でテストし、特殊文字に注意してください。  
+- **"Comparison failed with unknown error"** – ディスク容量、書き込み権限、利用可能なメモリを確認してください。
 
-### パフォーマンス問題
+### パフォーマンスの問題
 
-- **比較が遅い** – 大容量ファイルは時間がかかるのが自然。セクションに分割して処理を検討  
-- **メモリ使用量が高い** – ヒープサイズを監視し、リソースは速やかに閉じ、文書は順次処理  
+- **Slow comparison times** – 大きなファイルは当然時間がかかります。セクションに分割することを検討してください。  
+- **High memory usage** – ヒープを監視し、ストリームを速やかに閉じ、巨大バッチでは順次処理を優先してください。
 
 ## 結論
 
-これで **GroupDocs Comparison Java** を使用したパスワード保護された Word 文書の比較に必要なすべてが揃いました。この強力なアプローチにより、ドキュメントワークフローの自動化、コンプライアンスチェック、監査プロセスが実現できます。
+これで、**load password protected doc** ファイルを読み込み、GroupDocs Comparison Java で比較するための完全な本番対応アプローチが手に入りました。法務レビュー・プラットフォーム、監査自動化パイプライン、研究インテグリティツールの構築に関わらず、このライブラリは復号されたコンテンツをディスクに書き込むことなく、安全で高精度な差分結果を提供します。
 
 ## よくある質問
 
-**Q: 2 つ以上のパスワード保護された文書を同時に比較できますか？**  
-A: もちろんです！ `comparer.add()` を複数回呼び出せば、各ターゲットに個別のパスワードを設定できます。
+**Q: 複数のパスワード保護されたドキュメントを同時に比較できますか？**  
+A: はい。追加のターゲットごとに `comparer.add()` を呼び出します；各呼び出しで固有のパスワードを持つ `LoadOptions` を指定できます。
 
-**Q: 誤ったパスワードを指定した場合はどうなりますか？**  
-A: GroupDocs は認証例外をスローします。自動パイプラインで処理する前に必ずパスワードを検証してください。
+**Q: 間違ったパスワードを提供した場合どうなりますか？**  
+A: GroupDocs は認証例外をスローします。特に自動化パイプラインでは、比較を呼び出す前にパスワードを検証してください。
 
-**Q: 文書ごとに異なるパスワードを持つ場合でも比較できますか？**  
-A: はい、各文書に対してそれぞれの `LoadOptions` で固有のパスワードを指定できます。
+**Q: 異なるパスワードを持つドキュメントでも GroupDocs は動作しますか？**  
+A: もちろんです。各ドキュメントのパスワードはそれぞれの `LoadOptions` インスタンスで提供されます。
 
-**Q: 結果をディスクに保存せずに比較できますか？**  
-A: 可能です。比較結果を任意の `OutputStream`（メモリストリームやネットワークストリームなど）に書き出せます。
+**Q: 結果をディスクに保存せずにドキュメントを比較できますか？**  
+A: はい。比較出力を任意の `OutputStream` に書き込めます。例えば、メモリ内処理用の `ByteArrayOutputStream` や即時配信用のネットワークストリームなどです。
 
-**Q: パスワードが不明な文書はどう扱うべきですか？**  
-A: 正しいパスワードを取得する必要があります。自動化ワークフローでは安全なパスワードボールトとの連携を検討してください。
+**Q: パスワードが不明なドキュメントをどう扱うべきですか？**  
+A: 正しいパスワードを取得する必要があります。安全なボールト（例：HashiCorp Vault や Azure Key Vault）を統合して、プログラムでパスワードを取得してください。
 
-**Q: GroupDocs が扱える最大ファイルサイズは？**  
-A: 利用可能な JVM ヒープに依存します。100 MB 超のファイルではヒープを増やす（`-Xmx`）か、チャンク処理を検討してください。
+**Q: GroupDocs が扱える最大ファイルサイズはどれくらいですか？**  
+A: JVM ヒープに依存します。`-Xmx4g` で 500 MB までのファイルは通常処理できますが、より大きなファイルはストリーミングまたはチャンク処理が必要になる場合があります。
 
-**Q: 比較結果の詳細な統計情報は取得できますか？**  
-A: はい、`CompareOptions` の `GenerateSummaryPage` を有効にすれば、変更統計とサマリーページが得られます。
+**Q: 比較結果の詳細な統計情報を取得できますか？**  
+A: はい。`CompareOptions` で `GenerateSummaryPage` を有効にすると、挿入、削除、書式変更の内訳が得られます。
 
-**Q: クラウドストレージ上の文書も比較できますか？**  
-A: 可能です。クラウドプロバイダーから取得した `InputStream` を提供すれば、GroupDocs が処理できます。
+**Q: クラウドストレージ上のドキュメントを比較できますか？**  
+A: はい。クラウドプロバイダー（AWS S3、Azure Blob、Google Cloud Storage）から取得した `InputStream` を提供すれば、GroupDocs が直接比較を処理します。
 
 ---
 
-**最終更新日:** 2026-04-25  
+**最終更新日:** 2026-12-15  
 **テスト環境:** GroupDocs.Comparison 25.2  
-**著者:** GroupDocs  
+**作者:** GroupDocs
+
+## 関連チュートリアル
+
+- [Groupdocs Comparison ライセンス URL 設定（Java）](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [Java 用 Groupdocs Comparison マルチストリームドキュメントガイド](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [Java で Word ドキュメントを比較 – GroupDocs を使用した Java Word ドキュメント比較](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

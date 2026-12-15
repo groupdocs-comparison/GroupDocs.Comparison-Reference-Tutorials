@@ -2,81 +2,102 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: Aprende a usar GroupDocs Comparison Java para comparar documentos Word
-  protegidos con contraseña. Esta guía paso a paso cubre la comparación de varios
-  archivos Word, la comparación por lotes y los errores comunes.
+date: '2026-12-15'
+description: Aprenda cómo cargar password protected doc y comparar Word files usando
+  GroupDocs Comparison Java. Esta guía paso a paso cubre multiple files, batch comparison
+  y common pitfalls.
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: Cómo comparar documentos Word en Java
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: Cómo comparar Word Docs Java
+og_description: Aprenda cómo cargar password protected doc y comparar Word files usando
+  GroupDocs Comparison Java. Esta guía muestra batch comparison, multiple file handling
+  y performance tips.
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: Cargar password protected doc con GroupDocs Comparison Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – Comparar documentos Word protegidos con contraseña
+title: Cargar password protected doc con GroupDocs Comparison Java
 type: docs
 url: /es/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# Cómo comparar documentos Word (protegidos con contraseña) en Java
+# Cargar documento protegido con contraseña con GroupDocs Comparison Java
 
 ## Introducción
 
-¿Alguna vez intentaste **how to compare word** documentos que están protegidos con contraseña y te encontraste con un obstáculo? No estás solo. La mayoría de los desarrolladores luchan con este desafío exacto al crear sistemas de gestión de documentos o flujos de trabajo de auditoría. **En este tutorial aprenderás a usar GroupDocs Comparison Java para comparar documentos Word protegidos con contraseña**, ya sea que estés construyendo una herramienta de revisión legal, un verificador de cumplimiento automatizado, o necesites **comparar múltiples archivos word** en modo por lotes.
+Si necesitas **load password protected doc** archivos y detectar cambios entre versiones de forma fiable, has llegado al lugar correcto. En muchos flujos de trabajo legales, financieros y de cumplimiento, los documentos están encriptados por seguridad, sin embargo los equipos aún deben detectar inserciones, eliminaciones y ediciones de formato. Este tutorial te guía a través del uso de GroupDocs Comparison Java para comparar documentos Word protegidos con contraseña, manejar varios archivos en modo batch y evitar los errores comunes que afectan a los desarrolladores.
 
 ## Respuestas rápidas
 - **¿Qué biblioteca maneja la comparación de Word protegidos con contraseña?** GroupDocs.Comparison for Java  
-- **¿Necesito una licencia para producción?** Sí, una licencia completa elimina marcas de agua y limitaciones  
+- **¿Necesito una licencia para producción?** Sí, una licencia completa elimina marcas de agua y límites  
 - **¿Puedo comparar varios archivos protegidos a la vez?** Absolutamente – usa `comparer.add()` para cada objetivo  
 - **¿Hay un límite de tamaño de archivo?** Depende del heap de JVM; aumenta `-Xmx` para archivos grandes  
-- **¿Cómo evito escribir contraseñas en el código?** Almacénalas de forma segura (p. ej., variables de entorno) y pásalas a `LoadOptions`
+- **¿Cómo evito escribir contraseñas en el código?** Almacénalas de forma segura (p. ej., variables de entorno) y pásalas a `LoadOptions`
 
-## ¿Qué es “how to compare word” con protección de contraseña?
-
-Comparar documentos Word significa detectar inserciones, eliminaciones, cambios de formato y otras ediciones entre dos o más versiones. Cuando esos archivos están cifrados, la biblioteca debe autenticar primero cada documento antes de realizar la diferencia. GroupDocs.Comparison abstrae este paso, de modo que te concentras en la lógica de comparación en lugar de la descifrado manual.
+## ¿Qué es load password protected doc?
+Cargar un documento protegido con contraseña significa abrir un archivo Word encriptado proporcionando la contraseña correcta para que la biblioteca pueda leer su contenido. GroupDocs Comparison abstrae el paso de descifrado, permitiéndote centrarte en la lógica de diferencias sin manejar bytes crudos tú mismo.
 
 ## ¿Por qué elegir GroupDocs Comparison Java para la comparación de documentos protegidos?
-
-Antes de sumergirnos en el código, abordemos el elefante en la habitación: ¿por qué no simplemente descifrar manualmente los documentos o usar otras bibliotecas?
-
-**GroupDocs.Comparison sobresale porque:**
-- Gestiona la autenticación de contraseña internamente (no se necesita descifrado manual)  
-- Admite múltiples formatos de documento más allá de Word  
-- Proporciona informes de comparación detallados con resaltado  
-- Se integra sin problemas con aplicaciones Java existentes  
-- Ofrece seguridad de nivel empresarial para documentos sensibles  
-
-**Cuándo elegir GroupDocs sobre alternativas:**
-- Estás manejando múltiples formatos de documentos protegidos  
-- La seguridad es primordial (los documentos nunca se descifran en disco)  
-- Necesitas análisis de comparación detallados  
-- Tu proyecto requiere soporte empresarial  
+GroupDocs.Comparison soporta **más de 50 formatos de entrada y salida** y puede procesar archivos Word de cientos de páginas mientras mantiene el documento original encriptado en memoria. El motor autentica automáticamente cada archivo, genera informes de comparación ricos en HTML o PDF, y proporciona estadísticas de cambios granulares—funcionalidades que son difíciles de ensamblar manualmente.
 
 ## Requisitos previos y configuración del entorno
 
-### Qué necesitarás
-
-Antes de comenzar a programar, asegúrate de tener:
-
-**Requisitos esenciales:**
-- Java Development Kit (JDK) 8 o superior  
-- Sistema de compilación Maven o Gradle  
-- IDE (IntelliJ IDEA, Eclipse o VS Code funcionan muy bien)  
-- Comprensión básica de streams de Java y manejo de archivos  
-
-**Opcional pero útil:**
-- Familiaridad con la gestión de dependencias de Maven  
-- Comprensión de los patrones try‑with‑resources  
+### Lo que necesitarás
+- JDK 8 o superior  
+- Maven o Gradle (usaremos Maven en el ejemplo)  
+- Un IDE como IntelliJ IDEA, Eclipse o VS Code  
+- Conocimientos básicos de Java I/O y try‑with‑resources  
 
 ### Configuración de Maven
-
-La forma más fácil de comenzar es a través de Maven. Añade esto a tu `pom.xml`:
+Agrega la dependencia de GroupDocs Comparison a tu `pom.xml`:
 
 ```xml
 <repositories>
@@ -95,23 +116,21 @@ La forma más fácil de comenzar es a través de Maven. Añade esto a tu `pom.xm
 </dependencies>
 ```
 
-**Consejo profesional:** Siempre verifica la [página de lanzamientos de GroupDocs](https://releases.groupdocs.com/comparison/java/) para obtener la última versión antes de iniciar tu proyecto.
+**Consejo profesional:** Siempre verifica la última versión en la [página de lanzamientos de GroupDocs](https://releases.groupdocs.com/comparison/java/) antes de comenzar.
 
 ### Configuración de licencia
+Una licencia de prueba funciona para evaluación, pero las implementaciones en producción requieren una licencia completa para eliminar marcas de agua y desbloquear todas las funciones.
 
-Aunque puedes usar GroupDocs sin licencia para evaluación, encontrarás marcas de agua y limitaciones de funciones. Para uso en producción:
+1. **Prueba gratuita** – ideal para pruebas rápidas  
+2. **Licencia temporal** – útil durante el desarrollo  
+3. **Licencia completa** – obligatoria para producción  
 
-1. **Prueba gratuita** – perfecta para pruebas y proyectos pequeños  
-2. **Licencia temporal** – ideal para fases de desarrollo  
-3. **Licencia completa** – requerida para el despliegue en producción  
-
-Obtén tu licencia en la [página de compra de GroupDocs](https://purchase.groupdocs.com/buy).
+Obtén tu clave en la [página de compra de GroupDocs](https://purchase.groupdocs.com/buy).
 
 ## Guía de implementación central
 
 ### Cargando tu primer documento protegido
-
-Comencemos con lo básico – cargar un solo documento protegido con contraseña:
+La clase `LoadOptions` indica al comparador cómo abrir un archivo encriptado.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -134,14 +153,13 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**¿Qué está sucediendo aquí?**
-- Creamos un `FileInputStream` para nuestro documento protegido  
-- `LoadOptions` se encarga de la autenticación de contraseña  
-- La instancia `Comparer` está lista para operaciones  
+**¿Qué está sucediendo aquí?**  
+- Un `FileInputStream` lee el archivo Word encriptado.  
+- `LoadOptions` recibe la contraseña y prepara el flujo para la descifrado.  
+- La instancia `Comparer` ahora está lista para aceptar uno o más documentos para comparar.
 
 ### Flujo de trabajo completo de comparación de documentos
-
-Ahora, lo principal – comparar varios documentos protegidos:
+Puedes comparar un documento fuente contra varios objetivos, cada uno con su propia contraseña.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -183,26 +201,23 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**Puntos clave a recordar:**
-- Cada documento puede tener una contraseña diferente  
-- Puedes añadir varios documentos objetivo para la comparación  
-- El documento resultante muestra todas las diferencias resaltadas  
-- Siempre usa try‑with‑resources para una gestión adecuada de los streams  
+**Puntos clave:**  
+- Cada objetivo puede usar una contraseña distinta mediante su propio `LoadOptions`.  
+- El documento de comparación resultante contiene inserciones, eliminaciones y cambios de formato resaltados.  
+- Usar try‑with‑resources garantiza que todos los flujos se cierren automáticamente, manteniendo bajo el uso de memoria.
 
-## Comparar archivos Word por lotes en Java
-
-Si necesitas procesar muchas parejas de documentos automáticamente, puedes envolver la lógica anterior en un bucle. La misma clase `Comparer` funciona para cada pareja, y puedes reutilizar el patrón mostrado en **Flujo de trabajo completo de comparación de documentos**. Recuerda liberar los recursos después de cada iteración para mantener bajo el uso de memoria.
+## Comparar archivos Word en lote en Java
+Cuando necesitas procesar docenas o cientos de pares de documentos, envuelve el flujo de trabajo en un bucle. Reutiliza el mismo objeto `Comparer` para cada iteración, pero recuerda llamar a `close()` (o confiar en try‑with‑resources) después de cada comparación para liberar memoria.
 
 ## Problemas comunes y soluciones
 
 ### Fallos de autenticación
-
-**Problema:** `InvalidPasswordException` u otros errores de autenticación similares.  
+**Problema:** `InvalidPasswordException` u otros errores similares.  
 
 **Soluciones:**  
-- Verifica la ortografía de la contraseña (¡sensible a mayúsculas/minúsculas!)  
-- Verifica que el documento esté realmente protegido con contraseña  
-- Asegúrate de estar usando el constructor correcto de `LoadOptions`  
+- Verifica que la contraseña sea correcta y sensible a mayúsculas/minúsculas.  
+- Asegúrate de que el archivo esté realmente protegido con contraseña.  
+- Usa el constructor correcto de `LoadOptions` que acepta una cadena de contraseña.
 
 ```java
 // Wrong way
@@ -213,13 +228,12 @@ new LoadOptions("correct_password");
 ```
 
 ### Problemas de memoria con documentos grandes
-
-**Problema:** `OutOfMemoryError` al procesar archivos grandes.  
+**Problema:** `OutOfMemoryError` al manejar archivos grandes.  
 
 **Soluciones:**  
-- Aumenta el tamaño del heap de JVM: `-Xmx4g`  
-- Procesa los documentos en fragmentos si es posible  
-- Cierra los streams inmediatamente después de usarlos  
+- Incrementa el heap de JVM, p. ej., `-Xmx4g`.  
+- Procesa los archivos secuencialmente en lugar de en paralelo.  
+- Cierra los flujos inmediatamente después de cada comparación.
 
 ```java
 // Good practice - explicit resource management
@@ -229,13 +243,12 @@ try (FileInputStream stream = new FileInputStream(path)) {
 ```
 
 ### Problemas de ruta de archivo
-
-**Problema:** `FileNotFoundException` a pesar de rutas que parecen correctas.  
+**Problema:** `FileNotFoundException` a pesar de rutas aparentemente correctas.  
 
 **Soluciones:**  
-- Usa rutas absolutas durante el desarrollo  
-- Verifica los permisos del archivo  
-- Verifica que los formatos de documento sean compatibles  
+- Usa rutas absolutas durante el desarrollo.  
+- Verifica los permisos del sistema de archivos.  
+- Confirma que el formato del archivo es compatible con GroupDocs Comparison.
 
 ```java
 // Use File.exists() to debug path issues
@@ -248,8 +261,7 @@ if (!sourceFile.exists()) {
 ## Mejores prácticas de optimización de rendimiento
 
 ### Gestión de memoria
-
-Al manejar múltiples documentos grandes, la gestión de memoria se vuelve crucial:
+Al comparar muchos documentos grandes, evita cargar archivos completos en memoria.
 
 ```java
 public class OptimizedComparison {
@@ -271,22 +283,20 @@ public class OptimizedComparison {
 ```
 
 ### Consideraciones para procesamiento por lotes
-
-- **Procesar secuencialmente** para evitar picos de memoria  
-- **Implementar manejo de errores adecuado** para cada pareja de documentos  
-- **Usar pools de hilos** solo si tienes suficiente memoria  
-- **Monitorear el uso del heap** durante operaciones por lotes  
+- Procesa los documentos uno tras otro para mantener estable el heap.  
+- Implementa un manejo de errores robusto para que una falla única no aborta todo el lote.  
+- Usa un pool de hilos de tamaño fijo solo si tienes suficiente memoria; de lo contrario, mantente en ejecución monohilo.
 
 ### Estrategias de caché
-
-Si estás comparando los mismos documentos repetidamente:
-- Cachea instancias de `Comparer` (pero ten cuidado con la memoria)  
-- Almacena resultados de comparación para parejas de documentos accedidas frecuentemente  
-- Considera usar sumas de verificación de documentos para evitar comparaciones redundantes  
+Si los mismos pares de documentos se comparan repetidamente:  
+- Cachea instancias de `Comparer` (vigila el consumo de memoria).  
+- Almacena los informes de comparación generados y reutilízalos cuando las entradas no hayan cambiado.  
+- Usa sumas de verificación de archivos para detectar contenido sin cambios y omitir trabajo innecesario.
 
 ## Casos de uso del mundo real
 
 ### Revisión de documentos legales
+Compara revisiones de contratos, rastrea cambios de cláusulas y genera informes listos para auditoría.
 
 ```java
 public class LegalDocumentComparison {
@@ -298,9 +308,8 @@ public class LegalDocumentComparison {
 }
 ```
 
-**Perfecto para:** seguimiento de revisiones de contratos, auditorías de cumplimiento legal, actualizaciones de documentos regulatorios.
-
 ### Flujos de trabajo de auditoría financiera
+Valida estados trimestrales, concilia informes departamentales y asegura el cumplimiento regulatorio.
 
 ```java
 public class FinancialAuditComparison {
@@ -312,9 +321,8 @@ public class FinancialAuditComparison {
 }
 ```
 
-**Ideal para:** validación de informes trimestrales, verificaciones de consistencia interdepartamental, verificación de cumplimiento regulatorio.
-
 ### Aplicaciones de investigación académica
+Detecta plagio, verifica actualizaciones de citas y mantiene historiales de versiones de artículos de investigación.
 
 ```java
 public class AcademicResearchComparison {
@@ -326,13 +334,10 @@ public class AcademicResearchComparison {
 }
 ```
 
-**Excelente para:** sistemas de detección de plagio, validación de artículos de investigación, flujos de trabajo de integridad académica.
+## Opciones de configuración avanzadas
 
-## Opciones avanzadas de configuración
-
-### Personalización de la configuración de comparación
-
-GroupDocs.Comparison ofrece amplias opciones de personalización:
+### Personalizando la configuración de comparación
+La clase `CompareOptions` te permite afinar cómo se detectan y muestran las diferencias.
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -346,58 +351,59 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
-### Opciones de formato de salida
+`GenerateSummaryPage` es una bandera booleana en `CompareOptions` que, cuando está habilitada, agrega una página de resumen con estadísticas de cambios al informe de comparación.
 
-Puedes personalizar cómo se muestran los resultados de comparación:
-- **Estilos de resaltado** para diferentes tipos de cambios  
-- **Páginas de resumen** con estadísticas de cambios  
-- **Anotaciones detalladas** para documentos complejos  
+### Opciones de formato de salida
+Puedes elegir entre HTML, PDF o DOCX para el resultado de la comparación, y puedes configurar colores de resaltado, leyendas de tipo de cambio y páginas de resumen con estadísticas.
 
 ## Guía de solución de problemas
 
 ### Mensajes de error comunes y soluciones
-
-- **"Document format is not supported"** – Verifica que el archivo sea un `.docx` o `.doc` válido.  
-- **"Password is incorrect"** – Prueba la contraseña manualmente; ten cuidado con los caracteres especiales.  
-- **"Comparison failed with unknown error"** – Verifica el espacio en disco, permisos de escritura y memoria disponible.  
+- **"Document format is not supported"** – asegura que el archivo sea un `.docx` o `.doc` válido.  
+- **"Password is incorrect"** – prueba la contraseña manualmente; presta atención a los caracteres especiales.  
+- **"Comparison failed with unknown error"** – verifica el espacio en disco, permisos de escritura y memoria disponible.  
 
 ### Problemas de rendimiento
-
-- **Tiempos de comparación lentos** – Los archivos grandes naturalmente tardan más; considera dividirlos en secciones.  
-- **Alto uso de memoria** – Monitorea el tamaño del heap, cierra los recursos rápidamente y procesa los documentos secuencialmente.  
+- **Tiempos de comparación lentos** – los archivos grandes naturalmente tardan más; considera dividirlos en secciones.  
+- **Alto uso de memoria** – monitorea el heap, cierra los flujos rápidamente y prefiere el procesamiento secuencial para lotes masivos.
 
 ## Conclusión
-
-Ahora tienes todo lo necesario para **groupdocs comparison java** con documentos Word protegidos con contraseña. Este enfoque poderoso abre posibilidades para flujos de trabajo de documentos automatizados, verificación de cumplimiento y procesos de auditoría.
+Ahora tienes un enfoque completo y listo para producción para **load password protected doc** archivos y compararlos con GroupDocs Comparison Java. Ya sea que estés construyendo una plataforma de revisión legal, una canalización de automatización de auditorías o una herramienta de integridad de investigación, la biblioteca te brinda resultados de diferencias seguros y de alta fidelidad sin escribir nunca contenido descifrado en disco.
 
 ## Preguntas frecuentes
 
 **Q: ¿Puedo comparar más de dos documentos protegidos con contraseña a la vez?**  
-A: ¡Absolutamente! Usa `comparer.add()` varias veces; cada objetivo puede tener su propia contraseña.
+A: Sí. Llama a `comparer.add()` para cada objetivo adicional; cada llamada puede incluir su propio `LoadOptions` con una contraseña única.
 
 **Q: ¿Qué ocurre si proporciono una contraseña incorrecta?**  
-A: GroupDocs lanza una excepción de autenticación. Verifica las contraseñas antes de procesar, especialmente en canalizaciones automatizadas.
+A: GroupDocs lanza una excepción de autenticación. Valida las contraseñas antes de invocar la comparación, especialmente en canalizaciones automatizadas.
 
 **Q: ¿GroupDocs funciona con documentos que tienen contraseñas diferentes?**  
-A: Sí, cada documento puede tener su propia contraseña única especificada en su respectivo `LoadOptions`.
+A: Absolutamente. La contraseña de cada documento se suministra a través de su propia instancia de `LoadOptions`.
 
 **Q: ¿Puedo comparar documentos sin guardar el resultado en disco?**  
-A: Sí, escribe el resultado de la comparación a cualquier `OutputStream`, como un stream de memoria o de red.
+A: Sí. Escribe la salida de la comparación a cualquier `OutputStream`, como un `ByteArrayOutputStream` para procesamiento en memoria o un flujo de red para entrega inmediata.
 
 **Q: ¿Cómo manejo documentos cuando no conozco la contraseña?**  
-A: Debes obtener la contraseña correcta; considera integrar una bóveda de contraseñas segura para flujos de trabajo automatizados.
+A: Debes obtener la contraseña correcta; integra una bóveda segura (p. ej., HashiCorp Vault o Azure Key Vault) para recuperar contraseñas programáticamente.
 
 **Q: ¿Cuál es el tamaño máximo de archivo que GroupDocs puede manejar?**  
-A: Depende del heap de JVM disponible. Para archivos >100 MB, aumenta el heap (`-Xmx`) y considera procesarlos en fragmentos.
+A: Depende del heap de JVM. Archivos de hasta 500 MB se procesan rutinariamente con `-Xmx4g`; archivos más grandes pueden requerir procesamiento por streaming o por fragmentos.
 
 **Q: ¿Puedo obtener estadísticas detalladas sobre los resultados de la comparación?**  
-A: Sí, habilita `GenerateSummaryPage` en `CompareOptions` para obtener estadísticas de cambios y resúmenes.
+A: Sí. Habilita `GenerateSummaryPage` en `CompareOptions` para recibir un desglose de inserciones, eliminaciones y cambios de formato.
 
 **Q: ¿Es posible comparar documentos desde almacenamiento en la nube?**  
-A: Sí, siempre que puedas proporcionar un `InputStream` de tu proveedor de nube, GroupDocs puede procesarlo.
+A: Sí. Proporciona un `InputStream` proveniente de tu proveedor de nube (AWS S3, Azure Blob, Google Cloud Storage) y GroupDocs manejará la comparación directamente.
 
 ---
 
-**Última actualización:** 2026-04-25  
-**Probado con:** GroupDocs.Comparison 25.2  
-**Autor:** GroupDocs  
+**Last Updated:** 2026-12-15  
+**Tested With:** GroupDocs.Comparison 25.2  
+**Author:** GroupDocs
+
+## Tutoriales relacionados
+
+- [Set Groupdocs Comparison License Url Java](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [Java Groupdocs Comparison Multi Stream Document Guide](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [compare word documents java – Java Word Document Comparison with GroupDocs](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

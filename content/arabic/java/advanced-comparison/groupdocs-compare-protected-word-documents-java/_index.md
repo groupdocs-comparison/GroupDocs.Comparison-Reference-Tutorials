@@ -2,81 +2,102 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: تعلم كيفية استخدام GroupDocs Comparison Java لمقارنة مستندات Word المحمية
-  بكلمة مرور. يغطي هذا الدليل خطوة بخطوة مقارنة ملفات Word المتعددة، المقارنة الجماعية،
-  والمشكلات الشائعة.
+date: '2026-12-15'
+description: تعرف على كيفية تحميل مستند محمي بكلمة مرور ومقارنة ملفات Word باستخدام
+  GroupDocs Comparison Java. يغطي هذا الدليل خطوة بخطوة ملفات متعددة، مقارنة دفعة،
+  ومخاطر شائعة.
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: كيفية مقارنة مستندات Word باستخدام Java
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: كيفية مقارنة مستندات Word Java
+og_description: تعرف على كيفية تحميل مستند محمي بكلمة مرور ومقارنة ملفات Word باستخدام
+  GroupDocs Comparison Java. يوضح هذا الدليل مقارنة دفعة، معالجة ملفات متعددة، ونصائح
+  الأداء.
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: تحميل مستند محمي بكلمة مرور باستخدام GroupDocs Comparison Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – مقارنة مستندات Word المحمية بكلمة مرور
+title: تحميل مستند محمي بكلمة مرور باستخدام GroupDocs Comparison Java
 type: docs
 url: /ar/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# كيفية مقارنة مستندات Word (محمية بكلمة مرور) في Java
+# تحميل مستند محمي بكلمة مرور باستخدام GroupDocs Comparison Java
 
-## مقدمة
+## المقدمة
 
-هل جربت **كيفية مقارنة Word** المستندات المحمية بكلمة مرور وصادفت صعوبة؟ لست وحدك. يواجه معظم المطورين هذا التحدي بالضبط عند بناء أنظمة إدارة المستندات أو سير عمل التدقيق. **في هذا الدرس ستتعلم كيفية استخدام GroupDocs Comparison Java لمقارنة مستندات Word المحمية بكلمة مرور**، سواء كنت تبني أداة مراجعة قانونية، أو فاحص امتثال آلي، أو تحتاج إلى **مقارنة ملفات Word متعددة** في وضع الدفعات.
+إذا كنت بحاجة إلى **load password protected doc** ملفات وتحديد التغييرات بين الإصدارات بشكل موثوق، فقد وجدت المكان المناسب. في العديد من سير عمل القانونية والمالية والامتثال، يتم تشفير المستندات لأمان، ومع ذلك لا يزال الفريق بحاجة إلى اكتشاف الإدخالات والحذف وتعديلات التنسيق. يوضح هذا الدليل كيفية استخدام GroupDocs Comparison Java لمقارنة مستندات Word المحمية بكلمة مرور، ومعالجة ملفات متعددة في وضع الدفعات، وتجنب المشكلات الشائعة التي تعيق المطورين.
 
-## إجابات سريعة
+## الإجابات السريعة
 - **ما المكتبة التي تتعامل مع مقارنة Word المحمية بكلمة مرور؟** GroupDocs.Comparison for Java  
-- **هل أحتاج إلى ترخيص للإنتاج؟** نعم، الترخيص الكامل يزيل العلامات المائية والقيود  
+- **هل أحتاج إلى ترخيص للإنتاج؟** نعم، الترخيص الكامل يزيل العلامات المائية والحدود  
 - **هل يمكنني مقارنة ملفات محمية متعددة في آن واحد؟** بالتأكيد – استخدم `comparer.add()` لكل هدف  
-- **هل هناك حد لحجم الملف؟** يعتمد على مساحة heap في JVM؛ زد `-Xmx` للملفات الكبيرة  
-- **كيف أتجنب كتابة كلمات المرور في الشيفرة؟** احفظها بأمان (مثل المتغيرات البيئية) ومرّرها إلى `LoadOptions`
+- **هل هناك حد لحجم الملف؟** يعتمد على ذاكرة JVM؛ زد `-Xmx` للملفات الكبيرة  
+- **كيف أتجنب كتابة كلمات المرور في الكود؟** احفظها بأمان (مثل المتغيرات البيئية) ومررها إلى `LoadOptions`
 
-## ما هو “كيفية مقارنة Word” مع الحماية بكلمة مرور؟
-
-مقارنة مستندات Word تعني اكتشاف الإدراجات، الحذف، تغييرات التنسيق، وغيرها من التعديلات بين نسختين أو أكثر. عندما تكون هذه الملفات مشفرة، يجب على المكتبة أولاً توثيق كل مستند قبل إجراء الفارق. تقوم GroupDocs.Comparison بتجريد هذه الخطوة، بحيث تركز على منطق المقارنة بدلاً من فك التشفير اليدوي.
+## ما هو تحميل مستند محمي بكلمة مرور؟
+يعني تحميل مستند محمي بكلمة مرور فتح ملف Word مشفر عن طريق توفير كلمة المرور الصحيحة حتى تتمكن المكتبة من قراءة محتوياته. تقوم GroupDocs Comparison بتجريد خطوة فك التشفير، مما يتيح لك التركيز على منطق الفرق دون التعامل مع البايتات الخام بنفسك.
 
 ## لماذا تختار GroupDocs Comparison Java لمقارنة المستندات المحمية؟
+يدعم GroupDocs.Comparison **50+ تنسيقات إدخال وإخراج** ويمكنه معالجة ملفات Word متعددة المئات من الصفحات مع الحفاظ على تشفير المستند الأصلي في الذاكرة. يقوم المحرك تلقائيًا بالمصادقة على كل ملف، ويولد تقارير مقارنة غنية بصيغة HTML أو PDF، ويوفر إحصاءات تفصيلية للتغييرات—وهي ميزات يصعب تجميعها يدويًا.
 
-قبل الغوص في الشيفرة، دعنا نتعامل مع الفكرة الواضحة: لماذا لا نقوم بفك تشفير المستندات يدوياً أو استخدام مكتبات أخرى؟
-
-**GroupDocs.Comparison يتفوق لأنه:**
-- يتعامل مع توثيق كلمة المرور داخليًا (لا حاجة لفك تشفير يدوي)  
-- يدعم صيغ مستندات متعددة بخلاف Word  
-- يوفر تقارير مقارنة مفصلة مع تمييز  
-- يتكامل بسلاسة مع تطبيقات Java الحالية  
-- يقدم أمانًا على مستوى المؤسسات للمستندات الحساسة  
-
-**متى تختار GroupDocs على البدائل:**
-- أنت تتعامل مع صيغ مستندات محمية متعددة  
-- الأمان أمر أساسي (المستندات لا تُفك تشفيرها إلى القرص أبداً)  
-- تحتاج إلى تحليلات مقارنة مفصلة  
-- مشروعك يتطلب دعمًا مؤسسيًا  
-
-## المتطلبات المسبقة وإعداد البيئة
+## المتطلبات وإعداد البيئة
 
 ### ما ستحتاجه
-
-قبل أن نبدأ بالبرمجة، تأكد من أن لديك:
-
-**المتطلبات الأساسية:**
-- مجموعة تطوير Java (JDK) 8 أو أعلى  
-- نظام بناء Maven أو Gradle  
-- بيئة تطوير (IDE) مثل IntelliJ IDEA أو Eclipse أو VS Code تعمل بشكل ممتاز  
-- فهم أساسي لتدفقات Java ومعالجة الملفات  
-
-**اختياري لكن مفيد:**
-- الإلمام بإدارة تبعيات Maven  
-- فهم نمط try‑with‑resources  
+- JDK 8 أو أحدث  
+- Maven أو Gradle (سنستخدم Maven في المثال)  
+- بيئة تطوير متكاملة مثل IntelliJ IDEA أو Eclipse أو VS Code  
+- معرفة أساسية بـ Java I/O و try‑with‑resources  
 
 ### إعداد تكوين Maven
-
-أسهل طريقة للبدء هي عبر Maven. أضف هذا إلى ملف `pom.xml` الخاص بك:
+أضف تبعية GroupDocs Comparison إلى ملف `pom.xml` الخاص بك:
 
 ```xml
 <repositories>
@@ -95,23 +116,21 @@ weight: 1
 </dependencies>
 ```
 
-**نصيحة احترافية:** تحقق دائمًا من [صفحة إصدارات GroupDocs](https://releases.groupdocs.com/comparison/java/) للحصول على أحدث نسخة قبل بدء مشروعك.
+**نصيحة احترافية:** تأكد دائمًا من أحدث نسخة على [صفحة إصدارات GroupDocs](https://releases.groupdocs.com/comparison/java/) قبل البدء.
 
 ### إعداد الترخيص
+رخصة تجريبية تعمل للتقييم، لكن عمليات النشر في الإنتاج تتطلب رخصة كاملة لإزالة العلامات المائية وإتاحة جميع الميزات.
 
-على الرغم من أنه يمكنك استخدام GroupDocs بدون ترخيص للتقييم، ستظهر علامات مائية وقيود على الميزات. للاستخدام في الإنتاج:
+1. **Free trial** – مثالية للاختبارات السريعة  
+2. **Temporary license** – مفيدة أثناء التطوير  
+3. **Full license** – إلزامية للإنتاج  
 
-1. **تجربة مجانية** – مثالية للاختبار والمشاريع الصغيرة  
-2. **ترخيص مؤقت** – رائع لمراحل التطوير  
-3. **ترخيص كامل** – مطلوب لنشر الإنتاج  
-
-احصل على ترخيصك من [صفحة شراء GroupDocs](https://purchase.groupdocs.com/buy).
+احصل على مفتاحك من [صفحة شراء GroupDocs](https://purchase.groupdocs.com/buy).
 
 ## دليل التنفيذ الأساسي
 
 ### تحميل المستند المحمي الأول الخاص بك
-
-لنبدأ بالأساسيات – تحميل مستند واحد محمي بكلمة مرور:
+تخبر فئة `LoadOptions` المقارن كيفية فتح ملف مشفر.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -134,14 +153,13 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**ما الذي يحدث هنا؟**
-- ننشئ `FileInputStream` للمستند المحمي الخاص بنا  
-- `LoadOptions` يتولى توثيق كلمة المرور  
-- كائن `Comparer` جاهز للعمليات  
+**ما الذي يحدث هنا؟**  
+- يقرأ `FileInputStream` ملف Word المشفر.  
+- تستقبل `LoadOptions` كلمة المرور وتجهز الدفق لفك التشفير.  
+- الآن يصبح كائن `Comparer` جاهزًا لقبول مستند واحد أو أكثر للمقارنة.
 
 ### سير عمل مقارنة المستند الكامل
-
-الآن للحدث الرئيسي – مقارنة مستندات محمية متعددة:
+يمكنك مقارنة مستند المصدر مع عدة أهداف، كل منها لديه كلمة مرور خاصة به.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -183,26 +201,23 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**نقاط رئيسية يجب تذكرها:**
-- كل مستند يمكن أن يكون له كلمة مرور مختلفة  
-- يمكنك إضافة مستندات هدف متعددة للمقارنة  
-- مستند النتيجة يعرض جميع الاختلافات مميزة  
-- استخدم دائمًا try‑with‑resources لإدارة التدفقات بشكل صحيح  
+**نقاط رئيسية:**  
+- قد يستخدم كل هدف كلمة مرور مميزة عبر `LoadOptions` الخاصة به.  
+- يحتوي مستند المقارنة الناتج على إدخالات محلية، حذف وتغييرات تنسيق مميزة.  
+- يضمن استخدام try‑with‑resources إغلاق جميع الدفقات تلقائيًا، مما يحافظ على انخفاض استهلاك الذاكرة.
 
 ## مقارنة دفعة ملفات Word في Java
-
-إذا كنت بحاجة إلى معالجة العديد من أزواج المستندات تلقائيًا، يمكنك تغليف المنطق أعلاه في حلقة. فئة `Comparer` نفسها تعمل لكل زوج، ويمكنك إعادة استخدام النمط الموضح في **سير عمل مقارنة المستند الكامل**. تذكر تحرير الموارد بعد كل تكرار للحفاظ على انخفاض استهلاك الذاكرة.
+عندما تحتاج إلى معالجة عشرات أو مئات من أزواج المستندات، غلف سير العمل في حلقة. أعد استخدام كائن `Comparer` نفسه لكل تكرار، لكن تذكر استدعاء `close()` (أو الاعتماد على try‑with‑resources) بعد كل مقارنة لتحرير الذاكرة.
 
 ## المشكلات الشائعة والحلول
 
-### فشل التوثيق
-
-**المشكلة:** `InvalidPasswordException` أو أخطاء توثيق مماثلة.  
+### فشل المصادقة
+**المشكلة:** `InvalidPasswordException` أو أخطاء مماثلة.  
 
 **الحلول:**  
-- تحقق مرة أخرى من تهجئة كلمة المرور (حساسة لحالة الأحرف!)  
-- تحقق من أن المستند محمي بكلمة مرور فعليًا  
-- تأكد من أنك تستخدم منشئ `LoadOptions` الصحيح  
+- تحقق من صحة كلمة المرور وحساسيتها لحالة الأحرف.  
+- تأكد من أن الملف محمي بكلمة مرور فعليًا.  
+- استخدم مُنشئ `LoadOptions` الصحيح الذي يقبل سلسلة كلمة المرور.  
 
 ```java
 // Wrong way
@@ -212,14 +227,13 @@ new LoadOptions(); // No password provided
 new LoadOptions("correct_password");
 ```
 
-### مشاكل الذاكرة مع المستندات الكبيرة
-
+### مشكلات الذاكرة مع المستندات الكبيرة
 **المشكلة:** `OutOfMemoryError` عند معالجة ملفات كبيرة.  
 
 **الحلول:**  
-- زيادة حجم heap في JVM: `-Xmx4g`  
-- معالجة المستندات على أجزاء إذا أمكن  
-- إغلاق التدفقات فورًا بعد الاستخدام  
+- زد حجم الذاكرة heap للـ JVM، مثلاً `-Xmx4g`.  
+- عالج الملفات بشكل متسلسل بدلاً من المتوازي.  
+- أغلق الدفقات فورًا بعد كل مقارنة.  
 
 ```java
 // Good practice - explicit resource management
@@ -228,14 +242,13 @@ try (FileInputStream stream = new FileInputStream(path)) {
 } // Automatically closed here
 ```
 
-### مشاكل مسار الملف
-
+### مشكلات مسار الملف
 **المشكلة:** `FileNotFoundException` رغم أن المسارات تبدو صحيحة.  
 
 **الحلول:**  
-- استخدم مسارات مطلقة أثناء التطوير  
-- تحقق من أذونات الملف  
-- تحقق من أن صيغ المستندات مدعومة  
+- استخدم مسارات مطلقة أثناء التطوير.  
+- تحقق من أذونات نظام الملفات.  
+- تأكد من أن تنسيق الملف مدعوم من قبل GroupDocs Comparison.  
 
 ```java
 // Use File.exists() to debug path issues
@@ -248,8 +261,7 @@ if (!sourceFile.exists()) {
 ## أفضل ممارسات تحسين الأداء
 
 ### إدارة الذاكرة
-
-عند التعامل مع مستندات كبيرة متعددة، تصبح إدارة الذاكرة أمرًا حاسمًا:
+عند مقارنة العديد من المستندات الكبيرة، تجنب تحميل الملفات بالكامل في الذاكرة.
 
 ```java
 public class OptimizedComparison {
@@ -270,23 +282,21 @@ public class OptimizedComparison {
 }
 ```
 
-### اعتبارات المعالجة الدفعية
-
-- **معالجة تسلسلية** لتجنب ارتفاع الذاكرة  
-- **تنفيذ معالجة أخطاء مناسبة** لكل زوج من المستندات  
-- **استخدام مجموعات الخيوط** فقط إذا كان لديك ذاكرة كافية  
-- **مراقبة استخدام heap** أثناء عمليات الدفعة  
+### اعتبارات معالجة الدفعات
+- عالج المستندات واحدًا تلو الآخر للحفاظ على استقرار الذاكرة.  
+- نفذ معالجة أخطاء قوية حتى لا يؤدي فشل واحد إلى إيقاف الدفعة بأكملها.  
+- استخدم مجموعة خيوط ثابتة الحجم فقط إذا كان لديك ذاكرة كافية؛ وإلا التزم بتنفيذ أحادي الخيط.  
 
 ### استراتيجيات التخزين المؤقت
-
-إذا كنت تقارن نفس المستندات بشكل متكرر:
-- خزن كائنات `Comparer` في الذاكرة (مع مراعاة الذاكرة)  
-- احفظ نتائج المقارنة لأزواج المستندات التي يتم الوصول إليها بشكل متكرر  
-- فكر في استخدام اختصارات المستند (checksums) لتجنب المقارنات المتكررة  
+إذا تم مقارنة نفس أزواج المستندات بشكل متكرر:
+- خزن كائنات `Comparer` في الذاكرة المؤقتة (راقب استهلاك الذاكرة).  
+- احفظ تقارير المقارنة المولدة وأعد استخدامها عندما لا تتغير المدخلات.  
+- استخدم تجزئات الملفات لاكتشاف المحتوى غير المتغير وتجاوز العمل غير الضروري.
 
 ## حالات الاستخدام الواقعية
 
 ### مراجعة المستندات القانونية
+قارن تعديلات العقود، تتبع تغييرات البنود، وولّد تقارير جاهزة للتدقيق.
 
 ```java
 public class LegalDocumentComparison {
@@ -298,9 +308,8 @@ public class LegalDocumentComparison {
 }
 ```
 
-**مثالي لـ:** تتبع تعديل العقود، تدقيق الامتثال القانوني، تحديثات المستندات التنظيمية.
-
 ### سير عمل التدقيق المالي
+تحقق من صحة البيانات ربع السنوية، وسّط تقارير الأقسام، وتأكد من الامتثال التنظيمي.
 
 ```java
 public class FinancialAuditComparison {
@@ -312,9 +321,8 @@ public class FinancialAuditComparison {
 }
 ```
 
-**مثالي لـ:** التحقق من صحة التقارير ربع السنوية، فحوصات التناسق بين الأقسام، التحقق من الامتثال التنظيمي.
-
 ### تطبيقات البحث الأكاديمي
+اكتشف الانتحال، تحقق من تحديثات الاقتباس، وحافظ على تاريخ إصدارات الأوراق البحثية.
 
 ```java
 public class AcademicResearchComparison {
@@ -326,13 +334,10 @@ public class AcademicResearchComparison {
 }
 ```
 
-**مفيد لـ:** أنظمة كشف الانتحال، التحقق من صحة الأوراق البحثية، سير عمل النزاهة الأكاديمية.
-
 ## خيارات التكوين المتقدمة
 
 ### تخصيص إعدادات المقارنة
-
-توفر GroupDocs.Comparison خيارات تخصيص واسعة:
+تتيح لك فئة `CompareOptions` ضبط كيفية اكتشاف الفروقات وعرضها بدقة.
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -346,56 +351,59 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
-### خيارات تنسيق الإخراج
+`GenerateSummaryPage` هو علم منطقي في `CompareOptions`، عندما يُفعَّل، يضيف صفحة ملخص بإحصاءات التغييرات إلى تقرير المقارنة.
 
-يمكنك تخصيص طريقة عرض نتائج المقارنة:
-- **أنماط التمييز** لأنواع التغييرات المختلفة  
-- **صفحات ملخص** مع إحصائيات التغييرات  
-- **تعليقات توضيحية مفصلة** للمستندات المعقدة  
+### خيارات تنسيق الإخراج
+يمكنك الاختيار بين HTML أو PDF أو DOCX لنتيجة المقارنة، ويمكنك تكوين ألوان التظليل، وسُطور نوع التغيير، وصفحات الملخص مع الإحصاءات.
 
 ## دليل استكشاف الأخطاء وإصلاحها
 
 ### رسائل الأخطاء الشائعة والحلول
-
-- **"Document format is not supported"** – تحقق من أن الملف بصيغة `.docx` أو `.doc` صالحة.  
-- **"Password is incorrect"** – اختبر كلمة المرور يدويًا؛ احذر الأحرف الخاصة.  
+- **"Document format is not supported"** – تأكد من أن الملف بصيغة `.docx` أو `.doc` صالحة.  
+- **"Password is incorrect"** – اختبر كلمة المرور يدويًا؛ راقب الأحرف الخاصة.  
 - **"Comparison failed with unknown error"** – تحقق من مساحة القرص، أذونات الكتابة، والذاكرة المتاحة.  
 
-### مشاكل الأداء
+### مشكلات الأداء
+- **Slow comparison times** – الملفات الكبيرة تستغرق وقتًا أطول بطبيعتها؛ فكر في تقسيمها إلى أقسام.  
+- **High memory usage** – راقب الذاكرة heap، أغلق الدفقات بسرعة، وفضّل المعالجة المتسلسلة للدفعات الضخمة.
 
-- **أوقات مقارنة بطيئة** – الملفات الكبيرة تستغرق وقتًا أطول بطبيعتها؛ فكر في تقسيمها إلى أقسام.  
-- **استخدام عالي للذاكرة** – راقب حجم heap، أغلق الموارد فورًا، وعالج المستندات تسلسليًا.  
-
-## الخاتمة
-
-أنت الآن تمتلك كل ما تحتاجه لـ **groupdocs comparison java** لمستندات Word المحمية بكلمة مرور. يفتح هذا النهج القوي إمكانيات جديدة لتدفقات العمل الآلية للمستندات، التحقق من الامتثال، وعمليات التدقيق.
+## الخلاصة
+أصبح لديك الآن نهج كامل وجاهز للإنتاج لتحميل ملفات **load password protected doc** ومقارنتها باستخدام GroupDocs Comparison Java. سواء كنت تبني منصة مراجعة قانونية، أو خط أنابيب أتمتة تدقيق، أو أداة لضمان نزاهة البحث، فإن المكتبة توفر لك نتائج مقارنة آمنة وعالية الدقة دون كتابة المحتوى المفكوك إلى القرص.
 
 ## الأسئلة المتكررة
 
 **س: هل يمكنني مقارنة أكثر من مستندين محميين بكلمة مرور في آن واحد؟**  
-ج: بالتأكيد! استخدم `comparer.add()` عدة مرات؛ كل هدف يمكن أن يكون له كلمة مرور خاصة به.
+A: نعم. استدعِ `comparer.add()` لكل هدف إضافي؛ يمكن لكل استدعاء أن يتضمن `LoadOptions` الخاصة به مع كلمة مرور فريدة.
 
 **س: ماذا يحدث إذا قدمت كلمة مرور غير صحيحة؟**  
-ج: تقوم GroupDocs بإلقاء استثناء توثيق. تحقق من كلمات المرور قبل المعالجة، خاصة في خطوط الأنابيب الآلية.
+A: تقوم GroupDocs بإلقاء استثناء مصادقة. تحقق من صحة كلمات المرور قبل استدعاء المقارنة، خاصةً في خطوط الأنابيب الآلية.
 
 **س: هل تعمل GroupDocs مع مستندات لها كلمات مرور مختلفة؟**  
-ج: نعم، كل مستند يمكن أن يكون له كلمة مرور فريدة محددة في `LoadOptions` الخاصة به.
+A: بالتأكيد. يتم توفير كلمة مرور كل مستند عبر مثيل `LoadOptions` الخاص به.
 
 **س: هل يمكنني مقارنة المستندات دون حفظ النتيجة على القرص؟**  
-ج: نعم، اكتب نتيجة المقارنة إلى أي `OutputStream`، مثل تدفق الذاكرة أو تدفق الشبكة.
+A: نعم. اكتب ناتج المقارنة إلى أي `OutputStream`، مثل `ByteArrayOutputStream` للمعالجة في الذاكرة أو تدفق شبكة للتسليم الفوري.
 
 **س: كيف أتعامل مع المستندات التي لا أعرف كلمة مرورها؟**  
-ج: يجب الحصول على كلمة المرور الصحيحة؛ فكر في دمج مخزن كلمات مرور آمن لسير العمل الآلي.
+A: يجب الحصول على كلمة المرور الصحيحة؛ دمج مخزن آمن (مثل HashiCorp Vault أو Azure Key Vault) لاسترجاع كلمات المرور برمجيًا.
 
 **س: ما هو الحد الأقصى لحجم الملف الذي يمكن لـ GroupDocs التعامل معه؟**  
-ج: يعتمد على حجم heap المتاح في JVM. للملفات التي تزيد عن 100 ميغابايت، زد حجم heap (`-Xmx`) وفكر في المعالجة على أجزاء.
+A: يعتمد على ذاكرة JVM. يتم معالجة ملفات حتى 500 ميغابايت بشكل روتيني باستخدام `-Xmx4g`؛ قد تتطلب الملفات الأكبر معالجة تدفقية أو مقطعية.
 
-**س: هل يمكنني الحصول على إحصائيات مفصلة حول نتائج المقارنة؟**  
-ج: نعم، فعّل `GenerateSummaryPage` في `CompareOptions` للحصول على إحصائيات التغييرات والملخصات.
+**س: هل يمكنني الحصول على إحصاءات تفصيلية حول نتائج المقارنة؟**  
+A: نعم. فعّل `GenerateSummaryPage` في `CompareOptions` للحصول على تفصيل للإدخالات والحذف وتغييرات التنسيق.
 
 **س: هل من الممكن مقارنة المستندات من التخزين السحابي؟**  
-ج: نعم، طالما يمكنك توفير `InputStream` من مزود السحابة الخاص بك، يمكن لـ GroupDocs معالجتها.
+A: نعم. قدم `InputStream` مستمد من مزود السحابة الخاص بك (AWS S3 أو Azure Blob أو Google Cloud Storage) وستتعامل GroupDocs مع المقارنة مباشرة.
 
-**آخر تحديث:** 2026-04-25  
+---
+
+**آخر تحديث:** 2026-12-15  
 **تم الاختبار مع:** GroupDocs.Comparison 25.2  
-**المؤلف:** GroupDocs  
+**المؤلف:** GroupDocs
+
+## دروس ذات صلة
+
+- [تعيين عنوان URL لرخصة Groupdocs Comparison Java](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [دليل مستندات متعددة التدفق لمقارنة Groupdocs Java](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [مقارنة مستندات Word باستخدام Java – مقارنة مستندات Word مع GroupDocs](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

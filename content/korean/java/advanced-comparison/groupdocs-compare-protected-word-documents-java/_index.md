@@ -2,78 +2,100 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: GroupDocs Comparison Java를 사용하여 비밀번호로 보호된 Word 문서를 비교하는 방법을 배워보세요. 이
-  단계별 가이드에서는 여러 Word 파일 비교, 배치 비교 및 일반적인 함정에 대해 다룹니다.
+date: '2026-12-15'
+description: GroupDocs Comparison Java를 사용하여 비밀번호가 보호된 문서를 로드하고 Word 파일을 비교하는 방법을
+  배웁니다. 이 단계별 가이드는 여러 파일, 배치 비교 및 일반적인 함정을 다룹니다.
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: Java로 Word 문서 비교하는 방법
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: Java로 Word 문서 비교 방법
+og_description: GroupDocs Comparison Java를 사용하여 비밀번호가 보호된 문서를 로드하고 Word 파일을 비교하는 방법을
+  배웁니다. 이 가이드는 배치 비교, 다중 파일 처리 및 성능 팁을 보여줍니다.
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: GroupDocs Comparison Java로 비밀번호가 보호된 문서 로드
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – 비밀번호로 보호된 워드 문서 비교
+title: GroupDocs Comparison Java로 비밀번호가 보호된 문서 로드
 type: docs
 url: /ko/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# Java에서 비밀번호로 보호된 Word 문서 비교 방법
+# 비밀번호로 보호된 문서를 GroupDocs Comparison Java로 로드하기
 
 ## 소개
 
-비밀번호로 보호된 Word 문서를 **how to compare word** 비교하려고 시도했지만 막혔던 적이 있나요? 당신만 그런 것이 아닙니다. 대부분의 개발자는 문서 관리 시스템이나 감사 워크플로를 구축할 때 이와 같은 문제에 직면합니다. **이 튜토리얼에서는 GroupDocs Comparison Java를 사용하여 비밀번호로 보호된 Word 문서를 비교하는 방법을 배웁니다**, 법률 검토 도구, 자동 컴플라이언스 검사기 등을 구축하거나 **배치 모드에서 여러 Word 파일을 비교**해야 할 때도 마찬가지입니다.
+비밀번호로 보호된 **문서 파일**을 로드하고 버전 간 변경 사항을 신뢰성 있게 감지해야 한다면, 올바른 곳에 오셨습니다. 많은 법률, 금융, 컴플라이언스 워크플로우에서 문서는 보안을 위해 암호화되지만, 팀은 여전히 삽입, 삭제, 서식 편집을 찾아야 합니다. 이 튜토리얼에서는 GroupDocs Comparison Java를 사용하여 비밀번호로 보호된 Word 문서를 비교하고, 배치 모드에서 여러 파일을 처리하며, 개발자를 흔히 좌절시키는 문제들을 피하는 방법을 단계별로 안내합니다.
 
 ## 빠른 답변
-- **비밀번호로 보호된 Word 비교를 처리하는 라이브러리는 무엇인가요?** GroupDocs.Comparison for Java  
+- **비밀번호로 보호된 Word 비교를 처리하는 라이브러리는?** GroupDocs.Comparison for Java  
 - **프로덕션에 라이선스가 필요합니까?** 예, 전체 라이선스를 사용하면 워터마크와 제한이 제거됩니다  
-- **여러 보호된 파일을 한 번에 비교할 수 있나요?** 물론 — 각 대상에 대해 `comparer.add()`를 사용하세요  
-- **파일 크기에 제한이 있나요?** JVM 힙에 따라 다릅니다; 대형 파일의 경우 `-Xmx`를 늘리세요  
-- **코드에 비밀번호를 직접 작성하는 것을 어떻게 피할 수 있나요?** 환경 변수와 같은 안전한 방법으로 저장하고 `LoadOptions`에 전달하세요
+- **한 번에 여러 보호된 파일을 비교할 수 있나요?** 물론입니다 – 각 대상에 대해 `comparer.add()`를 사용하세요  
+- **파일 크기에 제한이 있나요?** JVM 힙에 따라 다릅니다; 큰 파일은 `-Xmx` 옵션을 늘리세요  
+- **코드에 비밀번호를 직접 작성하지 않으려면?** 환경 변수 등 안전한 저장소에 보관하고 `LoadOptions`에 전달하세요
 
-## 비밀번호 보호와 함께 “how to compare word”란 무엇인가요?
-Word 문서를 비교한다는 것은 두 개 이상의 버전 사이에서 삽입, 삭제, 서식 변경 및 기타 편집을 감지하는 것을 의미합니다. 파일이 암호화된 경우, 라이브러리는 차이를 수행하기 전에 먼저 각 문서를 인증해야 합니다. GroupDocs.Comparison은 이 단계를 추상화하여 수동 복호화 대신 비교 로직에 집중할 수 있게 합니다.
+## 비밀번호로 보호된 문서를 로드하는 것이란?
+비밀번호로 보호된 문서를 로드한다는 것은 올바른 비밀번호를 제공하여 암호화된 Word 파일을 열고, 라이브러리가 내용에 접근할 수 있게 하는 것을 의미합니다. GroupDocs Comparison은 복호화 단계를 추상화하여, 원시 바이트를 직접 다루지 않고도 차이점 로직에 집중할 수 있게 해줍니다.
 
-## 보호된 문서 비교를 위해 GroupDocs Comparison Java를 선택해야 하는 이유는?
-코드에 들어가기 전에, 먼저 눈에 띄는 문제를 짚고 넘어가겠습니다: 왜 문서를 수동으로 복호화하거나 다른 라이브러리를 사용하지 않을까요?
-
-**GroupDocs.Comparison가 뛰어난 이유는 다음과 같습니다:**
-- 비밀번호 인증을 내부적으로 처리합니다 (수동 복호화 불필요)  
-- Word 외에도 다양한 문서 형식을 지원합니다  
-- 하이라이트가 포함된 상세 비교 보고서를 제공합니다  
-- 기존 Java 애플리케이션과 원활하게 통합됩니다  
-- 민감한 문서를 위한 엔터프라이즈 수준 보안을 제공합니다  
-
-**대안보다 GroupDocs를 선택해야 할 경우:**
-- 여러 보호된 문서 형식을 다루고 있습니다  
-- 보안이 최우선입니다 (문서가 디스크에 복호화되지 않음)  
-- 상세 비교 분석이 필요합니다  
-- 프로젝트에 엔터프라이즈 지원이 필요합니다  
+## 보호된 문서 비교를 위해 GroupDocs Comparison Java를 선택해야 하는 이유
+GroupDocs.Comparison은 **50개 이상의 입력 및 출력 형식**을 지원하며, 원본 문서를 메모리 내에서 암호화된 상태로 유지하면서 수백 페이지에 달하는 Word 파일을 처리할 수 있습니다. 엔진은 각 파일을 자동으로 인증하고, 풍부한 HTML 또는 PDF 비교 보고서를 생성하며, 세밀한 변경 통계를 제공합니다—이러한 기능을 수작업으로 구현하기는 매우 어렵습니다.
 
 ## 전제 조건 및 환경 설정
 
-### 필요한 사항
-
-코딩을 시작하기 전에, 다음이 준비되어 있는지 확인하세요:
-
-**필수 요구 사항:**
-- Java Development Kit (JDK) 8 이상  
-- Maven 또는 Gradle 빌드 시스템  
-- IDE (IntelliJ IDEA, Eclipse, 또는 VS Code 등) 사용 가능  
-- Java 스트림 및 파일 처리에 대한 기본 이해  
-
-**선택 사항이지만 도움이 되는 항목:**
-- Maven 의존성 관리에 대한 친숙함  
-- try‑with‑resources 패턴에 대한 이해  
+### 필요 사항
+- JDK 8 이상  
+- Maven 또는 Gradle (예제에서는 Maven 사용)  
+- IntelliJ IDEA, Eclipse, VS Code 중 하나의 IDE  
+- Java I/O 및 try‑with‑resources에 대한 기본 지식  
 
 ### Maven 구성 설정
-
-시작하는 가장 쉬운 방법은 Maven을 사용하는 것입니다. `pom.xml`에 다음을 추가하세요:
+`pom.xml`에 GroupDocs Comparison 의존성을 추가합니다:
 
 ```xml
 <repositories>
@@ -92,23 +114,21 @@ Word 문서를 비교한다는 것은 두 개 이상의 버전 사이에서 삽�
 </dependencies>
 ```
 
-**팁:** 프로젝트를 시작하기 전에 항상 최신 버전을 확인하려면 [GroupDocs releases page](https://releases.groupdocs.com/comparison/java/)를 확인하세요.
+**Pro tip:** 시작하기 전에 항상 최신 버전을 [GroupDocs releases page](https://releases.groupdocs.com/comparison/java/)에서 확인하세요.
 
 ### 라이선스 구성
+평가용 트라이얼 라이선스는 테스트에 사용할 수 있지만, 프로덕션 배포에서는 워터마크를 제거하고 모든 기능을 사용하려면 전체 라이선스가 필요합니다.
 
-평가용으로 라이선스 없이 GroupDocs를 사용할 수 있지만, 워터마크와 기능 제한이 발생합니다. 프로덕션 사용을 위해서는:
+1. **무료 트라이얼** – 빠른 테스트에 적합  
+2. **임시 라이선스** – 개발 단계에서 유용  
+3. **전체 라이선스** – 프로덕션에 필수  
 
-1. **Free Trial** – 테스트 및 소규모 프로젝트에 적합  
-2. **Temporary License** – 개발 단계에 적합  
-3. **Full License** – 프로덕션 배포에 필요  
-
-라이선스는 [GroupDocs purchase page](https://purchase.groupdocs.com/buy)에서 구입하세요.
+키는 [GroupDocs purchase page](https://purchase.groupdocs.com/buy)에서 얻을 수 있습니다.
 
 ## 핵심 구현 가이드
 
-### 첫 번째 보호된 문서 로드
-
-기본부터 시작해 보겠습니다 – 단일 비밀번호 보호 문서를 로드합니다:
+### 첫 번째 보호된 문서 로드하기
+`LoadOptions` 클래스는 비교기가 암호화된 파일을 여는 방법을 지정합니다.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -131,14 +151,13 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**여기서 무슨 일이 일어나고 있나요?**
-- `FileInputStream`을 사용해 보호된 문서를 생성합니다  
-- `LoadOptions`가 비밀번호 인증을 처리합니다  
-- `Comparer` 인스턴스가 작업 준비가 완료되었습니다  
+**무엇이 일어나고 있나요?**  
+- `FileInputStream`이 암호화된 Word 파일을 읽습니다.  
+- `LoadOptions`가 비밀번호를 받아 스트림을 복호화 준비합니다.  
+- 이제 `Comparer` 인스턴스가 하나 이상의 문서를 차이점 분석에 사용할 준비가 되었습니다.
 
-### 전체 문서 비교 워크플로
-
-이제 핵심 단계 – 여러 보호된 문서를 비교합니다:
+### 전체 문서 비교 워크플로우
+소스 문서를 여러 대상 문서와 비교할 수 있으며, 각 대상은 자체 비밀번호를 가질 수 있습니다.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -180,26 +199,23 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**기억해야 할 핵심 포인트:**
-- 각 문서는 서로 다른 비밀번호를 가질 수 있습니다  
-- 비교를 위해 여러 대상 문서를 추가할 수 있습니다  
-- 결과 문서는 모든 차이를 하이라이트하여 표시합니다  
-- 스트림 관리를 위해 항상 try‑with‑resources를 사용하세요  
+**핵심 포인트:**  
+- 각 대상은 자체 `LoadOptions`를 통해 별도 비밀번호를 사용할 수 있습니다.  
+- 결과 비교 문서에는 삽입, 삭제, 서식 변경이 강조 표시됩니다.  
+- try‑with‑resources를 사용하면 모든 스트림이 자동으로 닫혀 메모리 사용량을 최소화합니다.
 
 ## Java에서 Word 파일 일괄 비교
-
-많은 문서 쌍을 자동으로 처리해야 한다면, 위 로직을 루프로 감쌀 수 있습니다. 동일한 `Comparer` 클래스가 각 쌍에 대해 작동하며, **전체 문서 비교 워크플로**에 표시된 패턴을 재사용할 수 있습니다. 메모리 사용량을 낮게 유지하려면 각 반복 후에 리소스를 해제하는 것을 기억하세요.
+수십 개 또는 수백 개의 문서 쌍을 처리해야 할 때는 워크플로우를 루프 안에 넣으세요. 각 반복에서 동일한 `Comparer` 객체를 재사용하되, 각 비교 후 `close()`를 호출(또는 try‑with‑resources에 의존)하여 메모리를 해제하는 것을 잊지 마세요.
 
 ## 일반적인 함정 및 해결책
 
 ### 인증 실패
-
-**문제:** `InvalidPasswordException` 또는 유사한 인증 오류.  
+**문제:** `InvalidPasswordException` 등 오류 발생  
 
 **해결책:**  
-- 비밀번호 철자를 다시 확인하세요 (대소문자 구분!)  
-- 문서가 실제로 비밀번호로 보호되어 있는지 확인하세요  
-- 올바른 `LoadOptions` 생성자를 사용하고 있는지 확인하세요  
+- 비밀번호가 정확하고 대소문자를 구분하는지 확인하세요.  
+- 파일이 실제로 비밀번호로 보호되어 있는지 확인하세요.  
+- 비밀번호 문자열을 받는 올바른 `LoadOptions` 생성자를 사용하세요.
 
 ```java
 // Wrong way
@@ -209,14 +225,13 @@ new LoadOptions(); // No password provided
 new LoadOptions("correct_password");
 ```
 
-### 대형 문서의 메모리 문제
-
-**문제:** 대형 파일을 처리할 때 `OutOfMemoryError` 발생.  
+### 대용량 문서 메모리 문제
+**문제:** 큰 파일을 처리할 때 `OutOfMemoryError` 발생  
 
 **해결책:**  
-- JVM 힙 크기를 늘리세요: `-Xmx4g`  
-- 가능하면 문서를 청크로 처리하세요  
-- 사용 후 스트림을 즉시 닫으세요  
+- JVM 힙을 늘리세요, 예: `-Xmx4g`  
+- 병렬 처리 대신 순차적으로 파일을 처리하세요.  
+- 각 비교 후 스트림을 즉시 닫으세요.
 
 ```java
 // Good practice - explicit resource management
@@ -226,13 +241,12 @@ try (FileInputStream stream = new FileInputStream(path)) {
 ```
 
 ### 파일 경로 문제
-
-**문제:** 경로가 올바르게 보여도 `FileNotFoundException` 발생.  
+**문제:** 경로가 올바른 듯 보여도 `FileNotFoundException` 발생  
 
 **해결책:**  
-- 개발 중에는 절대 경로를 사용하세요  
-- 파일 권한을 확인하세요  
-- 문서 형식이 지원되는지 확인하세요  
+- 개발 단계에서는 절대 경로를 사용하세요.  
+- 파일 시스템 권한을 확인하세요.  
+- 파일 형식이 GroupDocs Comparison에서 지원되는지 확인하세요.
 
 ```java
 // Use File.exists() to debug path issues
@@ -245,8 +259,7 @@ if (!sourceFile.exists()) {
 ## 성능 최적화 모범 사례
 
 ### 메모리 관리
-
-여러 대형 문서를 다룰 때 메모리 관리는 매우 중요해집니다:
+많은 대용량 문서를 비교할 때는 전체 파일을 메모리에 로드하지 않도록 하세요.
 
 ```java
 public class OptimizedComparison {
@@ -267,23 +280,21 @@ public class OptimizedComparison {
 }
 ```
 
-### 일괄 처리 고려 사항
-
-- **순차적으로 처리**하여 메모리 급증을 방지  
-- **각 문서 쌍에 대해 적절한 오류 처리 구현**  
-- **충분한 메모리가 있을 때만 스레드 풀 사용**  
-- **일괄 작업 중 힙 사용량 모니터링**  
+### 일괄 처리 고려사항
+- 힙 사용량을 일정하게 유지하려면 문서를 하나씩 순차적으로 처리하세요.  
+- 단일 실패가 전체 배치를 중단하지 않도록 견고한 오류 처리를 구현하세요.  
+- 충분한 메모리가 있다면 고정 크기 스레드 풀을 사용할 수 있지만, 그렇지 않다면 단일 스레드 실행을 고수하세요.
 
 ### 캐싱 전략
-
-같은 문서를 반복해서 비교한다면:  
-- `Comparer` 인스턴스를 캐시하세요 (하지만 메모리를 유의하세요)  
-- 자주 접근하는 문서 쌍에 대한 비교 결과를 저장하세요  
-- 중복 비교를 피하기 위해 문서 체크섬 사용을 고려하세요  
+같은 문서 쌍을 반복적으로 비교한다면:  
+- `Comparer` 인스턴스를 캐시하되 메모리 사용량을 모니터링하세요.  
+- 입력이 변경되지 않은 경우 생성된 비교 보고서를 재사용하세요.  
+- 파일 체크섬을 사용해 내용이 변하지 않았는지 감지하고 불필요한 작업을 건너뛰세요.
 
 ## 실제 사용 사례
 
 ### 법률 문서 검토
+계약서 개정판을 비교하고 조항 변화를 추적하며 감사 준비가 된 보고서를 생성합니다.
 
 ```java
 public class LegalDocumentComparison {
@@ -295,9 +306,8 @@ public class LegalDocumentComparison {
 }
 ```
 
-**적합한 경우:** 계약 수정 추적, 법률 컴플라이언스 감사, 규제 문서 업데이트.
-
-### 재무 감사 워크플로
+### 재무 감사 워크플로우
+분기별 재무제표를 검증하고 부서별 보고서를 조정하며 규제 준수를 보장합니다.
 
 ```java
 public class FinancialAuditComparison {
@@ -309,9 +319,8 @@ public class FinancialAuditComparison {
 }
 ```
 
-**이상적인 경우:** 분기별 보고서 검증, 부서 간 일관성 검사, 규제 컴플라이언스 검증.
-
-### 학술 연구 응용
+### 학술 연구 적용 사례
+표절을 감지하고 인용 업데이트를 확인하며 연구 논문의 버전 히스토리를 관리합니다.
 
 ```java
 public class AcademicResearchComparison {
@@ -323,13 +332,10 @@ public class AcademicResearchComparison {
 }
 ```
 
-**훌륭한 경우:** 표절 탐지 시스템, 연구 논문 검증, 학술 무결성 워크플로.
-
 ## 고급 구성 옵션
 
-### 비교 설정 맞춤화
-
-GroupDocs.Comparison은 광범위한 맞춤 설정 옵션을 제공합니다:
+### 비교 설정 사용자 정의
+`CompareOptions` 클래스를 사용하면 차이점이 감지되고 표시되는 방식을 세밀하게 조정할 수 있습니다.
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -343,58 +349,59 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
-### 출력 형식 옵션
+`GenerateSummaryPage`는 `CompareOptions`의 부울 플래그로, 활성화하면 비교 보고서에 변경 통계가 포함된 요약 페이지가 추가됩니다.
 
-비교 결과 표시 방식을 맞춤화할 수 있습니다:  
-- **변경 유형별 하이라이트 스타일**  
-- **변경 통계가 포함된 요약 페이지**  
-- **복잡한 문서를 위한 상세 주석**  
+### 출력 형식 옵션
+비교 결과를 HTML, PDF, DOCX 중 선택할 수 있으며, 강조 색상, 변경 유형 전설, 통계가 포함된 요약 페이지 등을 구성할 수 있습니다.
 
 ## 문제 해결 가이드
 
-### 일반 오류 메시지 및 해결책
-
+### 일반적인 오류 메시지 및 해결책
 - **"Document format is not supported"** – 파일이 유효한 `.docx` 또는 `.doc`인지 확인하세요.  
-- **"Password is incorrect"** – 비밀번호를 수동으로 테스트하세요; 특수 문자를 주의하세요.  
-- **"Comparison failed with unknown error"** – 디스크 공간, 쓰기 권한 및 사용 가능한 메모리를 확인하세요.  
+- **"Password is incorrect"** – 비밀번호를 수동으로 테스트하고 특수 문자를 주의하세요.  
+- **"Comparison failed with unknown error"** – 디스크 공간, 쓰기 권한, 사용 가능한 메모리를 확인하세요.
 
 ### 성능 문제
-
-- **비교 속도 저하** – 대형 파일은 자연스럽게 시간이 오래 걸리므로 섹션으로 나누는 것을 고려하세요.  
-- **높은 메모리 사용량** – 힙 크기를 모니터링하고, 리소스를 즉시 닫으며, 문서를 순차적으로 처리하세요.  
+- **비교 속도 느림** – 대용량 파일은 자연히 시간이 오래 걸리므로 섹션별로 나누어 처리하는 것을 고려하세요.  
+- **높은 메모리 사용량** – 힙을 모니터링하고 스트림을 즉시 닫으며, 대규모 배치는 순차 처리로 전환하세요.
 
 ## 결론
-
-이제 비밀번호로 보호된 Word 문서를 **groupdocs comparison java** 로 비교하는 데 필요한 모든 것을 갖추었습니다. 이 강력한 접근 방식은 자동화된 문서 워크플로, 컴플라이언스 검사 및 감사 프로세스의 가능성을 열어줍니다.
+이제 **비밀번호로 보호된 문서**를 로드하고 GroupDocs Comparison Java로 비교하는 완전하고 프로덕션에 적합한 접근 방식을 갖추었습니다. 법률 검토 플랫폼, 감사 자동화 파이프라인, 연구 무결성 도구 등 어떤 용도이든, 라이브러리는 복호화된 내용을 디스크에 저장하지 않고도 안전하고 고품질의 차이 결과를 제공합니다.
 
 ## 자주 묻는 질문
 
-**Q: 한 번에 두 개 이상의 비밀번호 보호 문서를 비교할 수 있나요?**  
-A: 물론입니다! `comparer.add()`를 여러 번 사용하면 각 대상에 고유한 비밀번호를 지정할 수 있습니다.
+**Q: 두 개 이상의 비밀번호로 보호된 문서를 한 번에 비교할 수 있나요?**  
+A: 예. 추가 대상마다 `comparer.add()`를 호출하면 되며, 각 호출에 고유 비밀번호가 포함된 `LoadOptions`를 전달할 수 있습니다.
 
 **Q: 잘못된 비밀번호를 제공하면 어떻게 되나요?**  
-A: GroupDocs는 인증 예외를 발생시킵니다. 특히 자동 파이프라인에서는 처리 전에 비밀번호를 확인하세요.
+A: GroupDocs가 인증 예외를 발생시킵니다. 자동화 파이프라인에서는 비교를 호출하기 전에 비밀번호를 검증하세요.
 
-**Q: 서로 다른 비밀번호를 가진 문서도 GroupDocs가 처리하나요?**  
-A: 예, 각 문서는 해당 `LoadOptions`에 지정된 고유한 비밀번호를 가질 수 있습니다.
+**Q: 서로 다른 비밀번호를 가진 문서도 비교할 수 있나요?**  
+A: 물론입니다. 각 문서의 비밀번호는 별도의 `LoadOptions` 인스턴스로 제공됩니다.
 
-**Q: 결과를 디스크에 저장하지 않고 문서를 비교할 수 있나요?**  
-A: 예, 비교 결과를 메모리 스트림이나 네트워크 스트림과 같은 `OutputStream`에 기록할 수 있습니다.
+**Q: 결과를 디스크에 저장하지 않고 비교할 수 있나요?**  
+A: 예. `OutputStream`(예: `ByteArrayOutputStream`)에 직접 쓰거나 네트워크 스트림으로 바로 전달할 수 있습니다.
 
 **Q: 비밀번호를 모르는 문서는 어떻게 처리하나요?**  
-A: 올바른 비밀번호를 확보해야 합니다; 자동화 워크플로를 위해 보안 비밀번호 금고를 통합하는 것을 고려하세요.
+A: 올바른 비밀번호를 반드시 확보해야 합니다. HashiCorp Vault, Azure Key Vault 등 보안 금고에서 프로그램matically 가져오는 방식을 통합하세요.
 
 **Q: GroupDocs가 처리할 수 있는 최대 파일 크기는 얼마인가요?**  
-A: 사용 가능한 JVM 힙에 따라 다릅니다. 파일이 100 MB를 초과하면 힙을 늘리고(`-Xmx`) 청크 처리을 고려하세요.
+A: JVM 힙에 따라 다릅니다. `-Xmx4g` 환경에서는 500 MB까지 일반적으로 처리 가능하며, 더 큰 파일은 스트리밍이나 청크 처리 방식이 필요할 수 있습니다.
 
 **Q: 비교 결과에 대한 상세 통계를 얻을 수 있나요?**  
-A: 예, `CompareOptions`에서 `GenerateSummaryPage`를 활성화하면 변경 통계와 요약을 얻을 수 있습니다.
+A: 예. `CompareOptions`에서 `GenerateSummaryPage`를 활성화하면 삽입, 삭제, 서식 변경에 대한 상세 통계가 포함된 요약 페이지를 받을 수 있습니다.
 
-**Q: 클라우드 스토리지의 문서도 비교할 수 있나요?**  
-A: 예, 클라우드 제공업체에서 `InputStream`을 제공할 수만 있다면 GroupDocs가 처리합니다.
+**Q: 클라우드 스토리지에 있는 문서도 비교할 수 있나요?**  
+A: 예. AWS S3, Azure Blob, Google Cloud Storage 등에서 가져온 `InputStream`을 제공하면 GroupDocs가 직접 비교를 수행합니다.
 
 ---
 
-**마지막 업데이트:** 2026-04-25  
-**테스트 환경:** GroupDocs.Comparison 25.2  
-**작성자:** GroupDocs  
+**Last Updated:** 2026-12-15  
+**Tested With:** GroupDocs.Comparison 25.2  
+**Author:** GroupDocs
+
+## Related Tutorials
+
+- [Set Groupdocs Comparison License Url Java](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [Java Groupdocs Comparison Multi Stream Document Guide](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [compare word documents java – Java Word Document Comparison with GroupDocs](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

@@ -2,80 +2,102 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: Naučte se, jak používat GroupDocs Comparison Java k porovnávání heslem
-  chráněných dokumentů Word. Tento průvodce krok za krokem pokrývá porovnávání více
-  souborů Word, hromadné porovnávání a běžné úskalí.
+date: '2026-12-15'
+description: Zjistěte, jak načíst dokument chráněný heslem a porovnat soubory Word
+  pomocí GroupDocs Comparison Java. Tento step‑by‑step guide pokrývá multiple files,
+  batch comparison a common pitfalls.
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: Jak porovnat Word dokumenty v Javě
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: Jak porovnat Word dokumenty v Java
+og_description: Zjistěte, jak načíst dokument chráněný heslem a porovnat soubory Word
+  pomocí GroupDocs Comparison Java. Tento guide ukazuje batch comparison, multiple
+  file handling a performance tips.
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: Načíst dokument chráněný heslem pomocí GroupDocs Comparison Java
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – Porovnat Word dokumenty chráněné heslem
+title: Načíst dokument chráněný heslem pomocí GroupDocs Comparison Java
 type: docs
 url: /cs/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# Jak porovnat Word dokumenty (chráněné heslem) v Javě
+# Načíst dokument chráněný heslem pomocí GroupDocs Comparison Java
 
 ## Úvod
 
-Už jste někdy zkoušeli **jak porovnat word** dokumenty, které jsou chráněny heslem, a narazili na překážku? Nejste v tom sami. Většina vývojářů se s tímto konkrétním problémem potýká při tvorbě systémů pro správu dokumentů nebo auditních pracovních postupů. **V tomto tutoriálu se naučíte, jak použít GroupDocs Comparison Java k porovnání chráněných Word dokumentů**, ať už vytváříte nástroj pro právní revizi, automatický kontrolní systém souladů, nebo potřebujete **porovnat více word souborů** v dávkovém režimu.
+Pokud potřebujete **načíst soubory dokumentů chráněné heslem** a spolehlivě detekovat změny mezi verzemi, jste na správném místě. V mnoha právních, finančních a compliance pracovních postupech jsou dokumenty šifrovány pro bezpečnost, ale týmy stále potřebují odhalit vložení, smazání a úpravy formátování. Tento tutoriál vás provede používáním GroupDocs Comparison Java k porovnání dokumentů Word chráněných heslem, zpracování více souborů v dávkovém režimu a vyhnutí se běžným úskalím, která vývojáře zaskočí.
 
 ## Rychlé odpovědi
-- **Která knihovna zvládá porovnání Word dokumentů chráněných heslem?** GroupDocs.Comparison for Java  
+- **Která knihovna zvládá porovnání Word dokumentů chráněných heslem?** GroupDocs.Comparison pro Java  
 - **Potřebuji licenci pro produkci?** Ano, plná licence odstraňuje vodoznaky a omezení  
-- **Mohu porovnat více chráněných souborů najednou?** Rozhodně – použijte `comparer.add()` pro každý cíl  
+- **Mohu porovnávat více chráněných souborů najednou?** Rozhodně – použijte `comparer.add()` pro každý cíl  
 - **Existuje limit velikosti souboru?** Závisí na haldě JVM; pro velké soubory zvyšte `-Xmx`  
-- **Jak se vyhnout zapisování hesel do kódu?** Uložte je bezpečně (např. jako proměnné prostředí) a předávejte do `LoadOptions`
+- **Jak se vyhnout zapisování hesel do kódu?** Uložte je bezpečně (např. jako proměnné prostředí) a předávejte je do `LoadOptions`
 
-## Co je „jak porovnat word“ s ochranou heslem?
-Porovnání Word dokumentů znamená detekci vložení, odstranění, změn formátování a dalších úprav mezi dvěma nebo více verzemi. Když jsou tyto soubory šifrovány, knihovna musí nejprve autentizovat každý dokument před provedením rozdílu. GroupDocs.Comparison tuto fázi abstrahuje, takže se můžete soustředit na logiku porovnání místo ruční dešifrování.
+## Co znamená načíst dokument chráněný heslem?
+Načtení dokumentu chráněného heslem znamená otevření šifrovaného souboru Word zadáním správného hesla, aby knihovna mohla přečíst jeho obsah. GroupDocs Comparison abstrahuje krok dešifrování, takže se můžete soustředit na logiku diffu, aniž byste museli pracovat s raw bajty.
 
 ## Proč zvolit GroupDocs Comparison Java pro porovnání chráněných dokumentů?
-
-Než se ponoříme do kódu, pojďme se vypořádat s očividným problémem: proč neodhalovat dokumenty ručně nebo používat jiné knihovny?
-
-**GroupDocs.Comparison excels because it:**
-- Zpracovává autentizaci hesla interně (není potřeba ruční dešifrování)  
-- Podporuje více formátů dokumentů nad rámec Wordu  
-- Poskytuje podrobné zprávy o porovnání s zvýrazněním  
-- Bezproblémově se integruje s existujícími Java aplikacemi  
-- Nabízí enterprise úroveň zabezpečení pro citlivé dokumenty  
-
-**When to choose GroupDocs over alternatives:**
-- Pracujete s více formáty chráněných dokumentů  
-- Bezpečnost je klíčová (dokumenty se nikdy neodhalují na disk)  
-- Potřebujete podrobné analytické údaje o porovnání  
-- Váš projekt vyžaduje enterprise podporu  
+GroupDocs.Comparison podporuje **více než 50 vstupních a výstupních formátů** a dokáže zpracovat více než stovky stránek Word souborů při zachování původního dokumentu šifrovaného v paměti. Engine automaticky autentizuje každý soubor, generuje bohaté HTML nebo PDF porovnávací zprávy a poskytuje podrobné statistiky změn – funkce, které je obtížné sestavit ručně.
 
 ## Předpoklady a nastavení prostředí
 
 ### Co budete potřebovat
-
-Než začneme kódovat, ujistěte se, že máte:
-
-**Základní požadavky:**
-- Java Development Kit (JDK) 8 nebo vyšší  
-- Maven nebo Gradle build system  
-- IDE (IntelliJ IDEA, Eclipse nebo VS Code jsou skvělé)  
-- Základní pochopení Java streamů a manipulace se soubory  
-
-**Volitelné, ale užitečné:**
-- Znalost správy závislostí v Maven  
-- Pochopení vzoru try‑with‑resources  
+- JDK 8 nebo novější  
+- Maven nebo Gradle (v příkladu použijeme Maven)  
+- IDE jako IntelliJ IDEA, Eclipse nebo VS Code  
+- Základní znalost Java I/O a try‑with‑resources  
 
 ### Nastavení Maven konfigurace
-
-Nejjednodušší způsob, jak začít, je přes Maven. Přidejte toto do vašeho `pom.xml`:
+Přidejte závislost GroupDocs Comparison do svého `pom.xml`:
 
 ```xml
 <repositories>
@@ -94,23 +116,21 @@ Nejjednodušší způsob, jak začít, je přes Maven. Přidejte toto do vašeho
 </dependencies>
 ```
 
-**Tip:** Vždy zkontrolujte [stránku vydání GroupDocs](https://releases.groupdocs.com/comparison/java/) pro nejnovější verzi před zahájením projektu.
+**Tip:** Vždy ověřte nejnovější verzi na [stránce vydání GroupDocs](https://releases.groupdocs.com/comparison/java/) před zahájením práce.
 
 ### Konfigurace licence
+Zkušební licence funguje pro hodnocení, ale produkční nasazení vyžaduje plnou licenci k odstranění vodoznaků a odemknutí všech funkcí.
 
-I když můžete GroupDocs používat bez licence pro hodnocení, narazíte na vodoznaky a omezení funkcí. Pro produkční použití:
+1. **Bezplatná zkušební verze** – ideální pro rychlé testy  
+2. **Dočasná licence** – užitečná během vývoje  
+3. **Plná licence** – povinná pro produkci  
 
-1. **Free Trial** – ideální pro testování a malé projekty  
-2. **Temporary License** – skvělá pro vývojové fáze  
-3. **Full License** – vyžadována pro nasazení do produkce  
-
-Získejte licenci na [stránce nákupu GroupDocs](https://purchase.groupdocs.com/buy).
+Získejte svůj klíč na [stránce nákupu GroupDocs](https://purchase.groupdocs.com/buy).
 
 ## Průvodce hlavní implementací
 
-### Načtení prvního chráněného dokumentu
-
-Začněme základy – načtením jediného dokumentu chráněného heslem:
+### Načtení vašeho prvního chráněného dokumentu
+Třída `LoadOptions` říká komparátoru, jak otevřít šifrovaný soubor.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -133,14 +153,13 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**Co se zde děje?**
-- Vytvoříme `FileInputStream` pro náš chráněný dokument  
-- `LoadOptions` se postará o autentizaci hesla  
-- Instance `Comparer` je připravena k operacím  
+**Co se zde děje?**  
+- `FileInputStream` načte šifrovaný Word soubor.  
+- `LoadOptions` přijme heslo a připraví proud pro dešifrování.  
+- Instance `Comparer` je nyní připravena přijmout jeden nebo více dokumentů k porovnání.
 
 ### Kompletní workflow porovnání dokumentů
-
-Nyní hlavní část – porovnání více chráněných dokumentů:
+Můžete porovnat zdrojový dokument s několika cíli, přičemž každý má své vlastní heslo.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -182,26 +201,23 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**Klíčové body k zapamatování:**
-- Každý dokument může mít jiné heslo  
-- Můžete přidat více cílových dokumentů pro porovnání  
-- Výsledný dokument zobrazuje všechny rozdíly zvýrazněné  
-- Vždy používejte try‑with‑resources pro správnou správu streamů  
+**Klíčové body:**  
+- Každý cíl může mít odlišné heslo pomocí svého vlastního `LoadOptions`.  
+- Výsledný porovnávací dokument obsahuje zvýrazněné vložení, smazání a změny formátování.  
+- Použití try‑with‑resources zaručuje automatické uzavření všech proudů, čímž se udržuje nízká spotřeba paměti.
 
-## Hromadné porovnání Word souborů v Javě
+## Dávkové porovnání Word souborů v Javě
+Když potřebujete zpracovat desítky nebo stovky párů dokumentů, zabalte workflow do smyčky. Znovu použijte stejný objekt `Comparer` pro každou iteraci, ale nezapomeňte po každém porovnání zavolat `close()` (nebo spoléhat na try‑with‑resources), aby se uvolnila paměť.
 
-Pokud potřebujete automaticky zpracovat mnoho párů dokumentů, můžete výše uvedenou logiku zabalit do smyčky. Stejná třída `Comparer` funguje pro každý pár a můžete znovu použít vzor ukázaný v **Complete Document Comparison Workflow**. Nezapomeňte po každé iteraci uvolnit zdroje, aby byl nízký odběr paměti.
-
-## Časté problémy a řešení
+## Běžná úskalí a řešení
 
 ### Selhání autentizace
-
-**Problém:** `InvalidPasswordException` nebo podobné chyby autentizace.  
+**Problém:** `InvalidPasswordException` nebo podobné chyby.  
 
 **Řešení:**  
-- Zkontrolujte pravopis hesla (rozlišuje velká a malá písmena!)  
-- Ověřte, že dokument je skutečně chráněn heslem  
-- Ujistěte se, že používáte správný konstruktor `LoadOptions`  
+- Ověřte, že heslo je správné a rozlišuje velká a malá písmena.  
+- Ujistěte se, že soubor je skutečně chráněn heslem.  
+- Použijte správný konstruktor `LoadOptions`, který přijímá řetězec hesla.
 
 ```java
 // Wrong way
@@ -212,13 +228,12 @@ new LoadOptions("correct_password");
 ```
 
 ### Problémy s pamětí u velkých dokumentů
-
 **Problém:** `OutOfMemoryError` při zpracování velkých souborů.  
 
 **Řešení:**  
-- Zvyšte velikost haldy JVM: `-Xmx4g`  
-- Zpracovávejte dokumenty po částech, pokud je to možné  
-- Okamžitě po použití uzavřete streamy  
+- Zvyšte haldu JVM, např. `-Xmx4g`.  
+- Zpracovávejte soubory sekvenčně místo paralelně.  
+- Okamžitě po každém porovnání uzavřete proudy.
 
 ```java
 // Good practice - explicit resource management
@@ -228,13 +243,12 @@ try (FileInputStream stream = new FileInputStream(path)) {
 ```
 
 ### Problémy s cestou k souboru
-
-**Problém:** `FileNotFoundException` i přes správně vypadající cesty.  
+**Problém:** `FileNotFoundException` i přes zdánlivě správné cesty.  
 
 **Řešení:**  
-- Používejte absolutní cesty během vývoje  
-- Zkontrolujte oprávnění souboru  
-- Ověřte, že formáty dokumentů jsou podporovány  
+- Používejte absolutní cesty během vývoje.  
+- Zkontrolujte oprávnění souborového systému.  
+- Ověřte, že formát souboru je podporován GroupDocs Comparison.
 
 ```java
 // Use File.exists() to debug path issues
@@ -247,8 +261,7 @@ if (!sourceFile.exists()) {
 ## Nejlepší postupy optimalizace výkonu
 
 ### Správa paměti
-
-Při práci s více velkými dokumenty se správa paměti stává klíčovou:
+Při porovnávání mnoha velkých dokumentů se vyhněte načítání celých souborů do paměti.
 
 ```java
 public class OptimizedComparison {
@@ -269,23 +282,21 @@ public class OptimizedComparison {
 }
 ```
 
-### Úvahy o hromadném zpracování
+### Úvahy o dávkovém zpracování
+- Zpracovávejte dokumenty jeden po druhém, aby byla halda stabilní.  
+- Implementujte robustní ošetření chyb, aby jedna selhání neukončila celou dávku.  
+- Používejte pevnou velikost thread poolu jen pokud máte dostatek paměti; jinak zůstaňte u jednovláknového provádění.
 
-- **Zpracovávejte sekvenčně** aby se předešlo špičkám v paměti  
-- **Implementujte správné zpracování chyb** pro každý pár dokumentů  
-- **Používejte thread pooly** pouze pokud máte dostatek paměti  
-- **Monitorujte využití haldy** během hromadných operací  
-
-### Strategie cachování
-
-Pokud opakovaně porovnáváte stejné dokumenty:  
-- Ukládejte instance `Comparer` do cache (ale dbejte na paměť)  
-- Ukládejte výsledky porovnání pro často přistupované páry dokumentů  
-- Zvažte použití kontrolních součtů dokumentů, aby se předešlo zbytečným porovnáním  
+### Strategie kešování
+Pokud jsou stejné páry dokumentů porovnávány opakovaně:  
+- Kešujte instance `Comparer` (sledujte spotřebu paměti).  
+- Ukládejte vygenerované porovnávací zprávy a znovu je použijte, pokud se vstupy nezměnily.  
+- Používejte kontrolní součty souborů k detekci nezměněného obsahu a vynechejte zbytečnou práci.
 
 ## Reálné příklady použití
 
-### Revize právních dokumentů
+### Právní revize dokumentů
+Porovnávejte revize smluv, sledujte změny klauzulí a generujte auditně připravené zprávy.
 
 ```java
 public class LegalDocumentComparison {
@@ -297,9 +308,8 @@ public class LegalDocumentComparison {
 }
 ```
 
-**Ideální pro:** sledování revizí smluv, audity právní shody, aktualizace regulačních dokumentů.
-
-### Pracovní postupy finančních auditů
+### Finanční auditní workflow
+Ověřujte čtvrtletní výkazy, sladíte oddělené zprávy a zajišťujte shodu s regulacemi.
 
 ```java
 public class FinancialAuditComparison {
@@ -311,9 +321,8 @@ public class FinancialAuditComparison {
 }
 ```
 
-**Ideální pro:** ověřování čtvrtletních zpráv, kontrolu konzistence napříč odděleními, ověření souladu s regulacemi.
-
 ### Aplikace v akademickém výzkumu
+Detekujte plagiátorství, ověřujte aktualizace citací a udržujte historii verzí výzkumných prací.
 
 ```java
 public class AcademicResearchComparison {
@@ -325,13 +334,10 @@ public class AcademicResearchComparison {
 }
 ```
 
-**Skvělé pro:** systémy detekce plagiátorství, ověřování výzkumných prací, workflow akademické integrity.
-
 ## Pokročilé možnosti konfigurace
 
 ### Přizpůsobení nastavení porovnání
-
-GroupDocs.Comparison nabízí rozsáhlé možnosti přizpůsobení:
+Třída `CompareOptions` vám umožní jemně doladit, jak jsou rozdíly detekovány a zobrazovány.
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -345,56 +351,59 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
+`GenerateSummaryPage` je boolean příznak v `CompareOptions`, který při povolení přidá souhrnnou stránku se statistikami změn do porovnávací zprávy.
+
 ### Možnosti výstupního formátu
+Můžete zvolit mezi HTML, PDF nebo DOCX pro výsledek porovnání a můžete konfigurovat barvy zvýraznění, legendy typů změn a souhrnné stránky se statistikami.
 
-Můžete přizpůsobit, jak jsou výsledky porovnání zobrazeny:  
-- **Styly zvýraznění** pro různé typy změn  
-- **Stránky souhrnu** se statistikami změn  
-- **Detailní anotace** pro složité dokumenty  
-
-## Průvodce řešením problémů
+## Průvodce řešením potíží
 
 ### Časté chybové zprávy a řešení
-
-- **"Document format is not supported"** – Ověřte, že soubor je platný `.docx` nebo `.doc`.  
-- **"Password is incorrect"** – Otestujte heslo ručně; dejte pozor na speciální znaky.  
-- **"Comparison failed with unknown error"** – Zkontrolujte volné místo na disku, oprávnění k zápisu a dostupnou paměť.  
+- **„Document format is not supported“** – ujistěte se, že soubor je platný `.docx` nebo `.doc`.  
+- **„Password is incorrect“** – otestujte heslo ručně; dejte pozor na speciální znaky.  
+- **„Comparison failed with unknown error“** – ověřte volné místo na disku, oprávnění k zápisu a dostupnou paměť.
 
 ### Problémy s výkonem
-
-- **Pomalejší časy porovnání** – Velké soubory přirozeně trvají déle; zvažte rozdělení na sekce.  
-- **Vysoká spotřeba paměti** – Monitorujte velikost haldy, rychle uzavírejte zdroje a zpracovávejte dokumenty sekvenčně.  
+- **Pomalé časy porovnání** – velké soubory přirozeně trvají déle; zvažte jejich rozdělení na sekce.  
+- **Vysoká spotřeba paměti** – monitorujte haldu, okamžitě uzavírejte proudy a upřednostňujte sekvenční zpracování pro masivní dávky.
 
 ## Závěr
-
-Nyní máte vše potřebné k **groupdocs comparison java** pro Word dokumenty chráněné heslem. Tento výkonný přístup otevírá možnosti pro automatizované workflow dokumentů, kontrolu souladu a auditní procesy.
+Nyní máte kompletní, produkčně připravený přístup k **načtení dokumentů chráněných heslem** a jejich porovnání pomocí GroupDocs Comparison Java. Ať už budujete platformu pro právní revizi, automatizaci auditů nebo nástroj pro integritu výzkumu, knihovna vám poskytne bezpečné, vysoce věrné výsledky diffu, aniž byste kdy zapisovali dešifrovaný obsah na disk.
 
 ## Často kladené otázky
 
 **Q: Mohu porovnat více než dva dokumenty chráněné heslem najednou?**  
-A: Rozhodně! Použijte `comparer.add()` vícekrát; každý cíl může mít své vlastní heslo.
+A: Ano. Zavolejte `comparer.add()` pro každý další cíl; každý volání může obsahovat vlastní `LoadOptions` s unikátním heslem.
 
 **Q: Co se stane, když zadám nesprávné heslo?**  
-A: GroupDocs vyhodí výjimku autentizace. Ověřte hesla před zpracováním, zejména v automatizovaných pipelinech.
+A: GroupDocs vyhodí výjimku autentizace. Ověřte hesla před voláním porovnání, zejména v automatizovaných pipelinech.
 
 **Q: Funguje GroupDocs s dokumenty, které mají různá hesla?**  
-A: Ano, každý dokument může mít své unikátní heslo specifikované ve svém `LoadOptions`.
+A: Rozhodně. Heslo každého dokumentu je předáno prostřednictvím vlastní instance `LoadOptions`.
 
-**Q: Mohu porovnat dokumenty bez uložení výsledku na disk?**  
-A: Ano, můžete výsledek porovnání zapsat do libovolného `OutputStream`, například do paměťového streamu nebo síťového streamu.
+**Q: Mohu porovnávat dokumenty bez ukládání výsledku na disk?**  
+A: Ano. Výstup porovnání můžete zapsat do libovolného `OutputStream`, například `ByteArrayOutputStream` pro zpracování v paměti nebo síťového proudu pro okamžité doručení.
 
-**Q: Jak zacházet s dokumenty, u nichž neznám heslo?**  
-A: Musíte získat správné heslo; zvažte integraci bezpečného úložiště hesel pro automatizované workflow.
+**Q: Jak mám zacházet s dokumenty, u nichž neznám heslo?**  
+A: Musíte získat správné heslo; integrujte bezpečný trezor (např. HashiCorp Vault nebo Azure Key Vault) pro programatické získání hesel.
 
 **Q: Jaká je maximální velikost souboru, kterou GroupDocs zvládne?**  
-A: Závisí na dostupné haldě JVM. Pro soubory >100 MB zvyšte haldu (`-Xmx`) a zvažte zpracování po částech.
+A: Závisí na haldě JVM. S `-Xmx4g` jsou běžně zpracovávány soubory až do 500 MB; větší soubory mohou vyžadovat streamování nebo zpracování po částech.
 
 **Q: Mohu získat podrobné statistiky o výsledcích porovnání?**  
-A: Ano, povolte `GenerateSummaryPage` v `CompareOptions` pro získání statistik změn a souhrnů.
+A: Ano. Aktivujte `GenerateSummaryPage` v `CompareOptions` a získáte rozpis vložení, smazání a změn formátování.
 
-**Q: Je možné porovnat dokumenty z cloudového úložiště?**  
-A: Ano, pokud můžete poskytnout `InputStream` od vašeho cloudového poskytovatele, GroupDocs jej může zpracovat.
+**Q: Je možné porovnávat dokumenty z cloudového úložiště?**  
+A: Ano. Poskytněte `InputStream` získaný z vašeho poskytovatele cloudu (AWS S3, Azure Blob, Google Cloud Storage) a GroupDocs se postará o porovnání přímo.
 
-**Poslední aktualizace:** 2026-04-25  
+---
+
+**Poslední aktualizace:** 2026-12-15  
 **Testováno s:** GroupDocs.Comparison 25.2  
-**Autor:** GroupDocs  
+**Autor:** GroupDocs
+
+## Související tutoriály
+
+- [Set Groupdocs Comparison License Url Java](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [Java Groupdocs Comparison Multi Stream Document Guide](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [compare word documents java – Java Word Document Comparison with GroupDocs](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

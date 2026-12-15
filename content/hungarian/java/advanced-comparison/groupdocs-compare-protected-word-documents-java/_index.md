@@ -2,82 +2,102 @@
 categories:
 - Java Development
 - Document Processing
-date: '2026-04-25'
-description: Tanulja meg, hogyan használja a GroupDocs Comparison Java-t jelszóval
-  védett Word dokumentumok összehasonlításához. Ez a lépésről‑lépésre útmutató a több
-  Word fájl összehasonlítását, a kötegelt összehasonlítást és a gyakori buktatókat
-  tárgyalja.
+date: '2026-12-15'
+description: Ismerje meg, hogyan tölthet be jelszóval védett dokumentumot, és hasonlíthatja
+  össze a Word fájlokat a GroupDocs Comparison Java használatával. Ez a lépésről‑lépésre
+  útmutató több fájlt, batch comparison-t és gyakori hibákat fed le.
 keywords:
-- groupdocs comparison java
+- load password protected doc
 - compare multiple word files
-- password protected word comparison java
-lastmod: '2026-04-25'
-linktitle: Hogyan hasonlítsuk össze a Word dokumentumokat Java‑ban
+- batch compare word docs
+- groupdocs comparison java
+- compare protected word docs
+lastmod: '2026-12-15'
+linktitle: Hogyan hasonlítsuk össze a Word dokumentumokat Java-ban
+og_description: Ismerje meg, hogyan tölthet be jelszóval védett dokumentumot, és hasonlíthatja
+  össze a Word fájlokat a GroupDocs Comparison Java használatával. Ez az útmutató
+  bemutatja a batch comparison-t, a multiple file handling-et és a performance tips-et.
+og_image_alt: Tutorial showing how to load password protected doc and compare Word
+  files using GroupDocs Comparison Java
+og_title: Jelszóval védett dokumentum betöltése a GroupDocs Comparison Java segítségével
+schemas:
+- author: GroupDocs
+  dateModified: '2026-12-15'
+  description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  headline: Load password protected doc with GroupDocs Comparison Java
+  type: TechArticle
+- description: Learn how to load password protected doc and compare Word files using
+    GroupDocs Comparison Java. This step‑by‑step guide covers multiple files, batch
+    comparison, and common pitfalls.
+  name: Load password protected doc with GroupDocs Comparison Java
+  steps:
+  - name: '**Free trial** – ideal for quick tests'
+    text: '**Free trial** – ideal for quick tests'
+  - name: '**Temporary license** – useful during development'
+    text: '**Temporary license** – useful during development'
+  - name: '**Full license** – mandatory for production'
+    text: '**Full license** – mandatory for production'
+  type: HowTo
+- questions:
+  - answer: Yes. Call `comparer.add()` for each additional target; each call can include
+      its own `LoadOptions` with a unique password.
+    question: Can I compare more than two password‑protected documents at once?
+  - answer: GroupDocs throws an authentication exception. Validate passwords before
+      invoking the comparison, especially in automated pipelines.
+    question: What happens if I provide an incorrect password?
+  - answer: Absolutely. Each document’s password is supplied via its own `LoadOptions`
+      instance.
+    question: Does GroupDocs work with documents that have different passwords?
+  - answer: Yes. Write the comparison output to any `OutputStream`, such as a `ByteArrayOutputStream`
+      for in‑memory processing or a network stream for immediate delivery.
+    question: Can I compare documents without saving the result to disk?
+  - answer: You must obtain the correct password; integrate a secure vault (e.g.,
+      HashiCorp Vault or Azure Key Vault) to retrieve passwords programmatically.
+    question: How do I handle documents where I don't know the password?
+  type: FAQPage
 tags:
 - groupdocs
 - java
 - document-comparison
 - password-protected
 - word-documents
-title: GroupDocs Comparison Java – Jelszóval védett Word dokumentumok összehasonlítása
+title: Jelszóval védett dokumentum betöltése a GroupDocs Comparison Java segítségével
 type: docs
 url: /hu/java/advanced-comparison/groupdocs-compare-protected-word-documents-java/
 weight: 1
 ---
 
-# Hogyan hasonlítsunk össze Word dokumentumokat (jelszóval védett) Java-ban
+# Jelszóval védett dokumentum betöltése a GroupDocs Comparison Java-val
 
 ## Bevezetés
 
-Próbálta már **how to compare word** jelszóval védett dokumentumok összehasonlítását, és elakadt? Nem egyedül van. A legtöbb fejlesztő ezzel a kihívással küzd dokumentumkezelő rendszerek vagy audit munkafolyamatok építésekor. **Ebben az oktatóanyagban megtanulja, hogyan használja a GroupDocs Comparison Java-t jelszóval védett Word dokumentumok összehasonlításához**, legyen szó jogi felülvizsgálati eszközről, automatizált megfelelőség-ellenőrzőről, vagy **több Word fájl** kötegelt módon történő összehasonlításáról.
+Ha **jelszóval védett dokumentumot** kell betöltenie, és megbízhatóan szeretné észlelni a verziók közötti változásokat, a megfelelő helyen jár. Sok jogi, pénzügyi és megfelelőségi munkafolyamatban a dokumentumok titkosítva vannak a biztonság érdekében, de a csapatoknak mégis fel kell ismerniük a beszúrásokat, törléseket és formázási módosításokat. Ez az oktatóanyag végigvezet a GroupDocs Comparison Java használatán jelszóval védett Word dokumentumok összehasonlításához, több fájl kötegelt módú kezeléséhez, és a fejlesztőket gyakran érintő buktatók elkerüléséhez.
 
 ## Gyors válaszok
 - **Melyik könyvtár kezeli a jelszóval védett Word összehasonlítást?** GroupDocs.Comparison for Java  
-- **Szükségem van licencre a termeléshez?** Yes, a full license removes watermarks and limits  
-- **Lehet több védett fájlt egyszerre összehasonlítani?** Absolutely – use `comparer.add()` for each target  
-- **Van korlátozás a fájlméretre?** Depends on JVM heap; increase `-Xmx` for large files  
-- **Hogyan kerülhetem el a jelszavak kódba írását?** Store them securely (e.g., environment variables) and pass to `LoadOptions`
+- **Szükségem van licencre a termeléshez?** Igen, egy teljes licenc eltávolítja a vízjeleket és a korlátozásokat  
+- **Több védett fájlt össze tudok hasonlítani egyszerre?** Teljesen – használja a `comparer.add()`-t minden célhoz  
+- **Van korlátozás a fájlméretre?** A JVM heap-től függ; növelje a `-Xmx`-et nagy fájlok esetén  
+- **Hogyan kerülhetem el a jelszavak kódba írását?** Tárolja őket biztonságosan (pl. környezeti változók) és adja át a `LoadOptions`-nek  
 
-## Mi az a “how to compare word” jelszóvédelemmel?
-
-A Word dokumentumok összehasonlítása azt jelenti, hogy észleljük a beszúrásokat, törléseket, formázási változásokat és egyéb szerkesztéseket két vagy több verzió között. Ha a fájlok titkosítottak, a könyvtárnak először hitelesítenie kell minden dokumentumot, mielőtt a diffet elvégezné. A GroupDocs.Comparison ezt a lépést absztrahálja, így a manuális visszafejtés helyett a összehasonlítási logikára koncentrálhat.
+## Mi a jelszóval védett dokumentum betöltése?
+A jelszóval védett dokumentum betöltése azt jelenti, hogy egy titkosított Word fájlt a megfelelő jelszó megadásával nyit meg, hogy a könyvtár el tudja olvasni a tartalmát. A GroupDocs Comparison elrejti a dekódolási lépést, így Ön a diff logikára koncentrálhat anélkül, hogy a nyers bájtokkal kellene foglalkoznia.
 
 ## Miért válassza a GroupDocs Comparison Java-t védett dokumentumok összehasonlításához?
+A GroupDocs.Comparison **50+ bemeneti és kimeneti formátumot** támogat, és képes több száz oldalas Word fájlok feldolgozására, miközben az eredeti dokumentum titkosítva marad a memóriában. A motor automatikusan hitelesíti minden fájlt, gazdag HTML vagy PDF összehasonlítási jelentéseket generál, és részletes változásstatisztikákat biztosít – olyan funkciókat, amelyeket kézzel nehéz összeállítani.
 
-Mielőtt a kódba merülnénk, nézzük meg a nyilvánvaló kérdést: miért ne csak manuálisan fejtsük vissza a dokumentumokat vagy használjunk más könyvtárakat?
-
-**GroupDocs.Comparison kiváló, mert:**
-- Belsőleg kezeli a jelszó hitelesítést (nincs szükség manuális visszafejtésre)  
-- Több dokumentumformátumot támogat a Wordön kívül  
-- Részletes összehasonlítási jelentéseket biztosít kiemelésekkel  
-- Zökkenőmentesen integrálódik a meglévő Java alkalmazásokba  
-- Vállalati szintű biztonságot nyújt érzékeny dokumentumok számára  
-
-**Mikor válassza a GroupDocs-ot a többi alternatíva helyett:**
-- Több védett dokumentumformátummal dolgozik  
-- A biztonság elsődleges (a dokumentumok soha nem kerülnek visszafejtésre a lemezen)  
-- Részletes összehasonlítási elemzésekre van szüksége  
-- Projektje vállalati támogatást igényel  
-
-## Előkövetelmények és környezet beállítása
+## Előfeltételek és környezet beállítása
 
 ### Amire szüksége lesz
-
-Mielőtt elkezdenénk kódolni, győződjön meg róla, hogy rendelkezik a következőkkel:
-
-**Alapvető követelmények:**
-- Java Development Kit (JDK) 8 vagy újabb  
-- Maven vagy Gradle build rendszer  
-- IDE (IntelliJ IDEA, Eclipse vagy VS Code nagyszerű)  
-- Alapvető ismeretek a Java streamekről és fájlkezelésről  
-
-**Opcionális, de hasznos:**
-- Maven függőségkezelés ismerete  
-- try‑with‑resources minták megértése  
+- JDK 8 vagy újabb  
+- Maven vagy Gradle (a példában Maven-t használunk)  
+- Egy IDE, például IntelliJ IDEA, Eclipse vagy VS Code  
+- Alapvető Java I/O és try‑with‑resources ismeretek  
 
 ### Maven konfiguráció beállítása
-
-A legegyszerűbb mód a Maven használata. Adja hozzá ezt a `pom.xml`-hez:
+Adja hozzá a GroupDocs Comparison függőséget a `pom.xml`-hez:
 
 ```xml
 <repositories>
@@ -96,23 +116,21 @@ A legegyszerűbb mód a Maven használata. Adja hozzá ezt a `pom.xml`-hez:
 </dependencies>
 ```
 
-**Pro tipp:** Mindig ellenőrizze a [GroupDocs releases page](https://releases.groupdocs.com/comparison/java/) legújabb verzióját, mielőtt elkezdené a projektet.
+**Pro tipp:** Mindig ellenőrizze a legújabb verziót a [GroupDocs kiadási oldal](https://releases.groupdocs.com/comparison/java/) előtt, hogy elkezdje.
 
 ### Licenc konfiguráció
+A próbaverzió elegendő a kiértékeléshez, de a termelési környezetekhez teljes licenc szükséges a vízjelek eltávolításához és az összes funkció feloldásához.
 
-Habár a GroupDocs-ot licenc nélkül is használhatja értékelésre, vízjelek és funkciókorlátozások jelentkeznek. Termeléshez:
+1. **Ingyenes próba** – ideális gyors tesztekhez  
+2. **Ideiglenes licenc** – hasznos fejlesztés közben  
+3. **Teljes licenc** – kötelező a termeléshez  
 
-1. **Ingyenes próba** – tökéletes teszteléshez és kis projektekhez  
-2. **Ideiglenes licenc** – nagyszerű fejlesztési fázisokhoz  
-3. **Teljes licenc** – szükséges a termelési telepítéshez  
-
-Szerezze be licencét a [GroupDocs purchase page](https://purchase.groupdocs.com/buy) oldalról.
+Szerezze be a kulcsot a [GroupDocs vásárlási oldal](https://purchase.groupdocs.com/buy) segítségével.
 
 ## Alapvető megvalósítási útmutató
 
 ### Az első védett dokumentum betöltése
-
-Kezdjük az alapokkal – egyetlen jelszóval védett dokumentum betöltése:
+A `LoadOptions` osztály megmondja a comparernek, hogyan nyissa meg a titkosított fájlt.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -135,14 +153,13 @@ public class BasicProtectedDocumentLoad {
 }
 ```
 
-**Mi történik itt?**
-- Létrehozzuk a `FileInputStream`-et a védett dokumentumunkhoz  
-- A `LoadOptions` gondoskodik a jelszó hitelesítésről  
-- A `Comparer` példány készen áll a műveletekre  
+**Mi történik itt?**  
+- Egy `FileInputStream` olvassa a titkosított Word fájlt.  
+- A `LoadOptions` megkapja a jelszót, és előkészíti a streamet a dekódoláshoz.  
+- A `Comparer` példány most már készen áll egy vagy több dokumentum fogadására a diff-hez.
 
-### Teljes dokumentum-összehasonlítási munkafolyamat
-
-Most jön a fő rész – több védett dokumentum összehasonlítása:
+### Teljes dokumentum-összehasonlítás munkafolyamat
+Összehasonlíthat egy forrásdokumentumot több céllel, mindegyik saját jelszóval.
 
 ```java
 import com.groupdocs.comparison.Comparer;
@@ -184,26 +201,23 @@ public class CompleteDocumentComparison {
 }
 ```
 
-**Fontos pontok, amiket meg kell jegyezni:**
-- Minden dokumentumnak más jelszava lehet  
-- Több cél dokumentumot is hozzáadhat az összehasonlításhoz  
-- Az eredménydokumentum minden különbséget kiemelve mutat  
-- Mindig használjon try‑with‑resources-t a megfelelő stream kezeléshez  
+**Fontos pontok:**  
+- Minden cél külön jelszót használhat a saját `LoadOptions`-én keresztül.  
+- A kapott összehasonlítási dokumentum kiemeli a beszúrásokat, törléseket és formázási változásokat.  
+- A try‑with‑resources használata garantálja, hogy minden stream automatikusan bezáródik, így alacsony marad a memóriahasználat.
 
-## Kötegelt Word fájlok összehasonlítása Java-ban
-
-Ha sok dokumentumpárt kell automatikusan feldolgozni, a fenti logikát egy ciklusba csomagolhatja. Ugyanaz a `Comparer` osztály működik minden párra, és újra felhasználhatja a **Teljes dokumentum-összehasonlítási munkafolyamat**-ban bemutatott mintát. Ne felejtse el felszabadítani az erőforrásokat minden iteráció után, hogy alacsony maradjon a memóriahasználat.
+## Tömeges Word fájlok összehasonlítása Java-ban
+Ha tucat vagy akár száz dokumentumpárt kell feldolgozni, csomagolja a munkafolyamatot egy ciklusba. Használja ugyanazt a `Comparer` objektumot minden iterációhoz, de ne felejtse el meghívni a `close()`-t (vagy támaszkodjon a try‑with‑resources-re) minden összehasonlítás után a memória felszabadításához.
 
 ## Gyakori buktatók és megoldások
 
 ### Hitelesítési hibák
-
-**Probléma:** `InvalidPasswordException` vagy hasonló hitelesítési hibák.  
+**Probléma:** `InvalidPasswordException` vagy hasonló hibák.  
 
 **Megoldások:**  
-- Ellenőrizze újra a jelszó helyesírását (kis- és nagybetű érzékeny!)  
-- Győződjön meg róla, hogy a dokumentum valóban jelszóval védett  
-- Bizonyosodjon meg arról, hogy a megfelelő `LoadOptions` konstruktort használja  
+- Ellenőrizze, hogy a jelszó helyes és kis‑nagybetű érzékeny.  
+- Győződjön meg arról, hogy a fájl valóban jelszóval védett.  
+- Használja a megfelelő `LoadOptions` konstruktort, amely jelszó‑stringet fogad.
 
 ```java
 // Wrong way
@@ -214,13 +228,12 @@ new LoadOptions("correct_password");
 ```
 
 ### Memória problémák nagy dokumentumoknál
-
-**Probléma:** `OutOfMemoryError` nagy fájlok feldolgozásakor.  
+**Probléma:** `OutOfMemoryError` nagy fájlok kezelésekor.  
 
 **Megoldások:**  
-- Növelje a JVM heap méretét: `-Xmx4g`  
-- Ha lehetséges, dolgozza fel a dokumentumokat darabokban  
-- Zárja be a stream-eket azonnal használat után  
+- Növelje a JVM heap-et, például `-Xmx4g`.  
+- Fájlokat sorban dolgozza fel, ne párhuzamosan.  
+- Zárja be a streamet azonnal minden összehasonlítás után.
 
 ```java
 // Good practice - explicit resource management
@@ -230,13 +243,12 @@ try (FileInputStream stream = new FileInputStream(path)) {
 ```
 
 ### Fájlútvonal problémák
-
-**Probléma:** `FileNotFoundException` a helyesnek tűnő útvonalak ellenére.  
+**Probléma:** `FileNotFoundException` látszólag helyes útvonalak ellenére.  
 
 **Megoldások:**  
-- Fejlesztés közben használjon abszolút útvonalakat  
-- Ellenőrizze a fájl jogosultságokat  
-- Győződjön meg arról, hogy a dokumentumformátumok támogatottak  
+- Fejlesztés közben használjon abszolút útvonalakat.  
+- Ellenőrizze a fájlrendszer jogosultságait.  
+- Győződjön meg arról, hogy a fájlformátum támogatott a GroupDocs Comparison által.
 
 ```java
 // Use File.exists() to debug path issues
@@ -249,8 +261,7 @@ if (!sourceFile.exists()) {
 ## Teljesítményoptimalizálás legjobb gyakorlatai
 
 ### Memóriakezelés
-
-Több nagy dokumentummal dolgozva a memóriakezelés kulcsfontosságú lesz:
+Sok nagy dokumentum összehasonlításakor kerülje el a teljes fájlok memóriába töltését.
 
 ```java
 public class OptimizedComparison {
@@ -271,23 +282,21 @@ public class OptimizedComparison {
 }
 ```
 
-### Kötegelt feldolgozás szempontjai
-
-- **Folyamat sequential módon** a memóriahullámok elkerülése érdekében  
-- **Megfelelő hibakezelés implementálása** minden dokumentumpárra  
-- **Thread pool-ok használata** csak akkor, ha elegendő memória áll rendelkezésre  
-- **Heap használat monitorozása** a kötegelt műveletek során  
+### Tömeges feldolgozási szempontok
+- Dokumentumokat egyesével dolgozzon fel, hogy a heap állandó maradjon.  
+- Alkalmazzon robusztus hibakezelést, hogy egyetlen hiba ne állítsa le az egész köteget.  
+- Fix méretű szálkészletet csak akkor használjon, ha bőven van memória; egyébként maradjon egy szálas végrehajtásnál.
 
 ### Gyorsítótárazási stratégiák
-
-Ha ugyanazokat a dokumentumokat ismételten hasonlítja össze:  
-- Cache-elje a `Comparer` példányokat (de legyen óvatos a memóriahasználattal)  
-- Tárolja a összehasonlítási eredményeket a gyakran elérhető dokumentumpárokhoz  
-- Fontolja meg a dokumentum ellenőrzőösszegének használatát a felesleges összehasonlítások elkerülésére  
+Ha ugyanazokat a dokumentumpárokat gyakran hasonlítja össze:  
+- Gyorsítótárazza a `Comparer` példányokat (figyelje a memóriafogyasztást).  
+- Tárolja a generált összehasonlítási jelentéseket, és használja újra őket, ha a bemenetek nem változtak.  
+- Használjon fájl‑checksum‑eket a változatlan tartalom felismeréséhez, így elkerülve a felesleges munkát.
 
 ## Valós példák
 
-### Jogi dokumentum felülvizsgálat
+### Jogi dokumentum áttekintés
+Szerződésváltozatok összehasonlítása, klauzula‑változások nyomon követése, audit‑kész jelentések generálása.
 
 ```java
 public class LegalDocumentComparison {
@@ -299,9 +308,8 @@ public class LegalDocumentComparison {
 }
 ```
 
-**Ideális:** szerződés felülvizsgálati nyomon követés, jogi megfelelőségi auditok, szabályozási dokumentum frissítések.
-
 ### Pénzügyi audit munkafolyamatok
+Negyedéves kimutatások ellenőrzése, részleg‑jelentések egyeztetése, szabályozási megfelelőség biztosítása.
 
 ```java
 public class FinancialAuditComparison {
@@ -313,9 +321,8 @@ public class FinancialAuditComparison {
 }
 ```
 
-**Ideális:** negyedéves jelentés validálás, részlegek közötti konzisztencia ellenőrzés, szabályozási megfelelőség ellenőrzése.
-
-### Akadémiai kutatási alkalmazások
+### Tudományos kutatási alkalmazások
+Plágium felismerése, idézés‑frissítések ellenőrzése, kutatási anyagok verziótörténetének fenntartása.
 
 ```java
 public class AcademicResearchComparison {
@@ -327,13 +334,10 @@ public class AcademicResearchComparison {
 }
 ```
 
-**Kiváló:** plágiumdetektáló rendszerek, kutatási dolgozat validálás, akadémiai integritás munkafolyamatok.
-
-## Speciális konfigurációs beállítások
+## Haladó konfigurációs beállítások
 
 ### Összehasonlítási beállítások testreszabása
-
-A GroupDocs.Comparison kiterjedt testreszabási lehetőségeket kínál:
+A `CompareOptions` osztály lehetővé teszi a különböző változások felismerésének és megjelenítésének finomhangolását.
 
 ```java
 import com.groupdocs.comparison.options.CompareOptions;
@@ -347,58 +351,57 @@ options.setGenerateSummaryPage(true);
 comparer.compare(outputStream, options);
 ```
 
-### Kimeneti formátum beállítások
+A `GenerateSummaryPage` egy logikai jelző a `CompareOptions`‑ban, amely engedélyezve egy összegző oldalt ad a változásstatisztikákkal a jelentéshez.
 
-Testreszabhatja, hogyan jelennek meg az összehasonlítási eredmények:  
-- **Kiemelési stílusok** a különböző változástípusokhoz  
-- **Összefoglaló oldalak** változási statisztikákkal  
-- **Részletes annotációk** összetett dokumentumokhoz  
+### Kimeneti formátum opciók
+Választhat HTML, PDF vagy DOCX formátumot az összehasonlítás eredményéhez, és konfigurálhatja a kiemelés színeit, a változástípus‑magyarázatot, valamint az összegző oldalakat statisztikákkal.
 
 ## Hibaelhárítási útmutató
 
 ### Gyakori hibaüzenetek és megoldások
-
-- **"Document format is not supported"** – Ellenőrizze, hogy a fájl érvényes `.docx` vagy `.doc`.  
-- **"Password is incorrect"** – Tesztelje a jelszót manuálisan; ügyeljen a speciális karakterekre.  
-- **"Comparison failed with unknown error"** – Ellenőrizze a lemezterületet, írási jogosultságokat és a rendelkezésre álló memóriát.  
+- **"A dokumentum formátuma nem támogatott"** – ellenőrizze, hogy a fájl érvényes `.docx` vagy `.doc`.  
+- **"A jelszó helytelen"** – tesztelje a jelszót manuálisan; figyeljen a speciális karakterekre.  
+- **"Az összehasonlítás ismeretlen hibával meghiúsult"** – ellenőrizze a lemezterületet, írási jogosultságokat és a rendelkezésre álló memóriát.
 
 ### Teljesítmény problémák
+- **Lassú összehasonlítási idők** – nagy fájlok természetesen több időt igényelnek; fontolja meg a szekciókra bontást.  
+- **Magas memóriahasználat** – figyelje a heap-et, zárja be a streamet időben, és nagy kötegek esetén részesítse előnyben a soros feldolgozást.
 
-- **Lassú összehasonlítási idők** – A nagy fájlok természetesen tovább tartanak; fontolja meg a szakaszokra bontást.  
-- **Magas memóriahasználat** – Figyelje a heap méretét, gyorsan zárja le az erőforrásokat, és dolgozza fel a dokumentumokat sorban.  
+## Következtetés
+Most már rendelkezik egy teljes, termelés‑kész megközelítéssel a **jelszóval védett dokumentumok** betöltéséhez és összehasonlításához a GroupDocs Comparison Java segítségével. Legyen szó jogi felülvizsgálati platformról, audit automatizálási csővezetről vagy kutatási integritás eszközről, a könyvtár biztonságos, magas pontosságú diff eredményeket biztosít anélkül, hogy a dekódolt tartalmat lemezre írná.
 
-## Összegzés
+## Gyakran ismételt kérdések
 
-Most már minden szükséges információja megvan a **groupdocs comparison java** használatához jelszóval védett Word dokumentumokhoz. Ez a hatékony megközelítés lehetőségeket nyit meg automatizált dokumentum munkafolyamatok, megfelelőség ellenőrzés és audit folyamatok számára.
+**K: Össze tudok hasonlítani több mint két jelszóval védett dokumentumot egyszerre?**  
+V: Igen. Hívja a `comparer.add()`-t minden további célhoz; minden hívás tartalmazhat saját `LoadOptions`-t egyedi jelszóval.
 
-## Gyakran Ismételt Kérdések
+**K: Mi történik, ha hibás jelszót adok meg?**  
+V: A GroupDocs hitelesítési kivételt dob. Ellenőrizze a jelszavakat az összehasonlítás meghívása előtt, különösen automatizált folyamatokban.
 
-**Q: Lehet több mint két jelszóval védett dokumentumot egyszerre összehasonlítani?**  
-A: Teljesen! Használja a `comparer.add()`-t többször; minden cél dokumentumnak saját jelszava lehet.
+**K: A GroupDocs működik különböző jelszavakkal ellátott dokumentumokkal?**  
+V: Teljesen. Minden dokumentum jelszavát a saját `LoadOptions` példányával adja meg.
 
-**Q: Mi történik, ha helytelen jelszót ad meg?**  
-A: A GroupDocs hitelesítési kivételt dob. Ellenőrizze a jelszavakat a feldolgozás előtt, különösen automatizált folyamatokban.
+**K: Össze tudok hasonlítani dokumentumokat anélkül, hogy az eredményt lemezre menteném?**  
+V: Igen. Írja az összehasonlítás kimenetét bármely `OutputStream`-be, például `ByteArrayOutputStream`-be memória alapú feldolgozáshoz vagy hálózati stream-be az azonnali kézbesítéshez.
 
-**Q: A GroupDocs működik olyan dokumentumokkal, amelyek különböző jelszavakkal rendelkeznek?**  
-A: Igen, minden dokumentum saját, egyedi jelszóval rendelkezhet, amely a megfelelő `LoadOptions`-ban van megadva.
+**K: Hogyan kezelem azokat a dokumentumokat, amelyek jelszavát nem ismerem?**  
+V: Meg kell szerezni a helyes jelszót; integráljon egy biztonságos tárolót (pl. HashiCorp Vault vagy Azure Key Vault) a jelszavak programozott lekéréséhez.
 
-**Q: Összehasonlíthatok dokumentumokat anélkül, hogy a eredményt lemezre menteném?**  
-A: Igen, az összehasonlítási eredményt bármely `OutputStream`-be írhatja, például memória stream-be vagy hálózati stream-be.
+**K: Mi a maximális fájlméret, amelyet a GroupDocs kezelni tud?**  
+V: Ez a JVM heap-től függ. A 500 MB-ig terjedő fájlok rendszeresen feldolgozhatók `-Xmx4g` beállítással; nagyobb fájlokhoz streaming vagy darabolt feldolgozás szükséges.
 
-**Q: Hogyan kezeljek olyan dokumentumokat, amelyek jelszava ismeretlen?**  
-A: Meg kell szereznie a helyes jelszót; fontolja meg egy biztonságos jelszó-tár integrálását automatizált munkafolyamatokhoz.
+**K: Kaphatok részletes statisztikákat az összehasonlítás eredményeiről?**  
+V: Igen. Engedélyezze a `GenerateSummaryPage`-t a `CompareOptions`‑ban, hogy részletes bontást kapjon a beszúrásokról, törlésekről és formázási változásokról.
 
-**Q: Mi a maximális fájlméret, amelyet a GroupDocs kezelni tud?**  
-A: A rendelkezésre álló JVM heap méretétől függ. 100 MB-nál nagyobb fájlok esetén növelje a heap-et (`-Xmx`) és fontolja meg a darabolt feldolgozást.
+**K: Lehetséges-e a dokumentumok összehasonlítása felhő tárolóból?**  
+V: Igen. Adjon meg egy `InputStream`‑et, amely a felhőszolgáltatójától (AWS S3, Azure Blob, Google Cloud Storage) származik, és a GroupDocs közvetlenül kezeli az összehasonlítást.
 
-**Q: Kaphatok részletes statisztikákat az összehasonlítási eredményekről?**  
-A: Igen, engedélyezze a `GenerateSummaryPage`-t a `CompareOptions`-ban a változási statisztikák és összefoglalók lekéréséhez.
+**Last Updated:** 2026-12-15  
+**Tested With:** GroupDocs.Comparison 25.2  
+**Author:** GroupDocs
 
-**Q: Lehet dokumentumokat összehasonlítani felhő tárolóból?**  
-A: Igen, amennyiben tud biztosítani egy `InputStream`-et a felhőszolgáltatójától, a GroupDocs képes feldolgozni azt.
+## Kapcsolódó oktatóanyagok
 
----
-
-**Utolsó frissítés:** 2026-04-25  
-**Tesztelve:** GroupDocs.Comparison 25.2  
-**Szerző:** GroupDocs  
+- [GroupDocs Comparison licenc URL beállítása Java-ban](/comparison/java/licensing-configuration/set-groupdocs-comparison-license-url-java/)
+- [Java GroupDocs Comparison több streames dokumentum útmutató](/comparison/java/advanced-comparison/java-groupdocs-comparison-multi-stream-document-guide/)
+- [Word dokumentumok összehasonlítása Java – Java Word dokumentum összehasonlítás a GroupDocs-szal](/comparison/java/basic-comparison/word-document-comparison-groupdocs-java/)

@@ -1,27 +1,27 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
-description: Leer de GroupDocs.Comparison API-tutorial voor .NET en Java, waarin wordt
-  getoond hoe u Word-, PDF-, Excel- en andere documenten kunt vergelijken met hoge
-  nauwkeurigheid en snelle prestaties.
+date: 2026-12-31
+description: Leer de GroupDocs.Comparison API tutorial voor .NET en Java, waarin wordt
+  getoond hoe u Word, PDF, Excel en andere documenten kunt vergelijken met high accuracy
+  en fast performance.
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
-linktitle: GroupDocs.Comparison-tutorials & voorbeelden
-og_description: Leer de GroupDocs.Comparison API-tutorial voor .NET en Java, waarin
-  wordt getoond hoe u Word-, PDF-, Excel- en andere documenten kunt vergelijken met
-  hoge nauwkeurigheid en snelle prestaties.
+lastmod: 2026-12-31
+linktitle: GroupDocs.Comparison Tutorials & Examples
+og_description: Leer de GroupDocs.Comparison API tutorial voor .NET en Java, waarin
+  wordt getoond hoe u Word, PDF, Excel en andere documenten kunt vergelijken met high
+  accuracy en fast performance.
 og_image_alt: Developer guide banner for GroupDocs.Comparison API showing document
   comparison workflow
-og_title: GroupDocs.Comparison API-tutorial – documenten vergelijken in .NET en Java
+og_title: GroupDocs.Comparison API tutorial – documenten vergelijken in .NET en Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -48,167 +48,165 @@ tags:
 - .net tutorial
 - java tutorial
 - api guide
-title: 'GroupDocs.Comparison API-tutorial: documenten vergelijken in .NET en Java'
+title: 'GroupDocs.Comparison API tutorial: documenten vergelijken in .NET en Java'
 type: docs
 url: /nl/
 weight: 11
 ---
 
-# GroupDocs.Comparison handleiding: documenten vergelijken in .NET Java
+# GroupDocs.Comparison API tutorial: documenten vergelijken in .NET Java
 
-![GroupDocs.Comparison banner](./groupdocs-comparison-net.svg)
-[GroupDocs.Comparison banner](./groupdocs-comparison-net.svg)
+![GroupDocs.Comparison-banner](./groupdocs-comparison-net.svg)
+[GroupDocs.Comparison-banner](./groupdocs-comparison-net.svg)
 
-Welkom bij de **complete gids voor documentvergelijking** met de **GroupDocs.Comparison API**. In deze GroupDocs.Comparison API handleiding ontdek je hoe je programmatisch Word, PDF, Excel, PowerPoint, afbeeldingen en vele andere formaten kunt vergelijken vanuit zowel .NET- als Java-omgevingen. De handleiding leidt je door de installatie, kernconcepten, prestatietips en praktijkvoorbeelden, zodat je vandaag nog betrouwbare diff-functionaliteit aan je applicaties kunt toevoegen.
+Welcome to the **complete guide to document comparison** with the **GroupDocs.Comparison API**. In this GroupDocs.Comparison API tutorial you’ll discover how to programmatically compare Word, PDF, Excel, PowerPoint, images and many other formats from both .NET and Java environments. The tutorial walks you through setup, core concepts, performance tips, and real‑world use cases so you can add reliable diff functionality to your applications today.
 
 ## Snelle antwoorden
-- **Wat doet de GroupDocs.Comparison API?** Het detecteert en markeert wijzigingen tussen twee documenten van hetzelfde of verschillende formaten.  
-- **Welke platforms worden ondersteund?** .NET (Framework, .NET Core, .NET 5/6) en Java (8+).  
-- **Heb ik een licentie nodig voor ontwikkeling?** Een gratis proefversie is geschikt voor evaluatie; een commerciële licentie is vereist voor productie.  
-- **Kan ik wachtwoord‑beveiligde bestanden vergelijken?** Ja – de API accepteert wachtwoorden om beveiligde documenten te openen.  
-- **Is er een manier om visuele voorbeeldweergaven te genereren?** Absoluut, de API kan naast‑elkaar of overlay voorbeeldafbeeldingen van het vergelijkingsresultaat maken.  
-- **Hoe kan ik volledige mappen vergelijken?** Gebruik de map‑vergelijkingsfunctie om meerdere bestanden in één oproep te verwerken, perfect voor batchvalidatie.  
+- **What does GroupDocs.Comparison API do?** It detects and highlights changes between two documents of the same or different formats.  
+- **Which platforms are supported?** .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
+- **Do I need a license for development?** A free trial works for evaluation; a commercial license is required for production.  
+- **Can I compare password‑protected files?** Yes – the API accepts passwords for opening secured documents.  
+- **Is there a way to generate visual previews?** Absolutely, the API can create side‑by‑side or overlay preview images of the comparison result.  
+- **How can I compare entire folders?** Use the folder‑comparison feature to process multiple files in one call, perfect for batch validation.  
 
-## Wat is de GroupDocs.Comparison API?
-GroupDocs.Comparison API is een verzameling .NET- en Java‑bibliotheken waarmee je programmatisch de inhoud, lay-out en opmaak van twee documenten kunt vergelijken. Het ondersteunt meer dan 100 bestandstypen, levert een gedetailleerd wijzigingslogboek en kan het resultaat exporteren als een nieuw document, afbeelding of PDF. De API werkt zonder Microsoft Office of andere software van derden, waardoor hij ideaal is voor server‑side verwerking.
+## Wat is GroupDocs.Comparison API?
+GroupDocs.Comparison API is a collection of .NET and Java libraries that let you programmatically compare the content, layout and formatting of two documents. It supports over 100 file types, delivers a detailed change log, and can output the result as a new document, image or PDF. The API works without requiring Microsoft Office or other third‑party software, making it ideal for server‑side processing.
 
 ## Waarom GroupDocs.Comparison API gebruiken?
-GroupDocs.Comparison API verwerkt documenten met een streaming‑architectuur die het geheugengebruik onder de 50 MB houdt, zelfs voor PDF‑bestanden van 500 pagina’s, en kan duizenden bestanden in een map vergelijken in minder dan 3 seconden per 100‑pagina document. Het biedt **meer dan 50 invoer‑ en uitvoerformaten**, **99 % nauwkeurigheid bij wijzigingsdetectie**, ingebouwde wachtwoordafhandeling en volledige aanpassing van visuele diff‑stijlen — waardoor het een snellere, veiligere alternatief is voor handmatige review‑tools.
+GroupDocs.Comparison API processes documents with a streaming architecture that keeps memory usage under 50 MB even for 500‑page PDFs, and it can compare thousands of files in a folder with less than 3 seconds per 100‑page document. It offers **50+ input and output formats**, **99 % change‑detection accuracy**, built‑in password handling, and full customization of visual diff styles—making it a faster, more secure alternative to manual review tools.
 
 ## Hoe gaat GroupDocs.Comparison API om met grote documenten?
-`LoadOptions` laat je het laadgedrag van documenten configureren, zoals het inschakelen van de geheugenbesparende modus.  
-GroupDocs.Comparison API leest bronbestanden in kleine stukjes, waardoor het geheugengebruik onder de 50 MB blijft, ongeacht de documentgrootte. De ingebouwde map‑vergelijking verwerkt bestanden sequentieel, waardoor duizenden documenten kunnen worden vergeleken zonder de bronnen uit te putten. Je kunt ook de `LoadOptions` `EnableMemorySaving`‑vlag inschakelen om het RAM‑gebruik verder te verlagen terwijl je volledige nauwkeurigheid van de diff behoudt.
+LoadOptions is a configuration object that controls how documents are read into memory. By enabling its `EnableMemorySaving` flag, the API streams files in small chunks, guaranteeing memory consumption stays below 50 MB regardless of size. This streaming approach also powers the folder‑comparison feature, allowing you to process thousands of documents sequentially without exhausting server resources.
 
 ## Hoe twee documenten vergelijken met GroupDocs.Comparison API?
-`Comparer` is de hoofdklasse die documentvergelijking uitvoert.  
-Laad je bron- en doelbestanden met de `Comparer`‑klasse, roep `Compare` aan en sla vervolgens het resultaat op met `Save`. De `Comparer`‑klasse is het kernonderdeel dat het laden, de diff‑berekening en de outputgeneratie coördineert. Deze drie‑stappen‑stroom — laden, vergelijken, opslaan — dekt 99 % van de vergelijkingsscenario's en werkt voor elk ondersteund formaat, waardoor een duidelijke en onderhoudbare implementatie voor ontwikkelaars wordt geboden.
+The `Comparer` class is the core component that orchestrates loading, diff calculation and output generation. First, instantiate a `Comparer` with the source and target files, then call `Compare` to produce a diff document, and finally call `Save` to write the result to disk or a stream. This three‑step flow—load, compare, save—covers 99 % of comparison scenarios and works for any supported format, providing a clear and maintainable implementation for developers.
 
 ## Welke bestandsformaten ondersteunt GroupDocs.Comparison API?
-GroupDocs.Comparison API ondersteunt **meer dan 50 invoer‑ en uitvoerformaten**, waaronder DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU en nog veel meer. De API detecteert elk formaat automatisch, waardoor pre‑conversie overbodig is en een naadloze vergelijking over diverse bestandstypen wordt gegarandeerd.
+GroupDocs.Comparison API supports **50+ input and output formats**, including DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU and many more. The API automatically detects each format, eliminating the need for pre‑conversion and ensuring seamless comparison across diverse file types.
 
 ## Waarom GroupDocs.Comparison API kiezen boven andere vergelijkingshulpmiddelen?
-GroupDocs.Comparison API levert toonaangevende nauwkeurigheid (99 % wijzigingsdetectie) over meer dan 100 formaten, verwerkt 500‑pagina documenten in minder dan 3 seconden, en bevat ingebouwde beveiliging voor wachtwoord‑beveiligde bestanden. Het vereist geen externe software zoals Microsoft Office, biedt uitgebreide aanpassingsmogelijkheden en levert robuuste API’s voor zowel .NET als Java, waardoor het een superieure keuze is voor enterprise‑grade documentvergelijking.
+GroupDocs.Comparison API delivers industry‑leading accuracy (99 % change detection) across more than 100 formats, processes 500‑page documents in under 3 seconds, and includes built‑in security for password‑protected files. It requires no external software such as Microsoft Office, offers extensive customization options, and provides robust APIs for both .NET and Java, making it a superior choice for enterprise‑grade document comparison.
 
-## GroupDocs.Comparison voor .NET‑tutorials
+## GroupDocs.Comparison voor .NET-tutorials
 
 {{% alert color="primary" %}}
-Beheers documentvergelijking in je .NET‑applicaties met onze stapsgewijze tutorials. Leer hoe je professionele documentvergelijkingsfuncties voor Word, PDF, Excel en andere formaten implementeert met C#. Onze op ontwikkelaars gerichte handleidingen behandelen alles van basisinstallatie tot geavanceerde integratiescenario's.
+Master document comparison in your .NET applications with our step‑by‑step tutorials. Learn how to implement professional document comparison features for Word, PDF, Excel, and other formats using C#. Our developer‑focused guides cover everything from basic setup to advanced integration scenarios.
 {{% /alert %}}
 
-### Essentiële .NET‑tutorials
+### Essentiële .NET-tutorials
 
 <div class="row">
 <div class="col-md-6">
 
 #### Aan de slag
-- [Quick Start Guide](./net/quick-start/) – Stel in en voer je eerste vergelijking uit in enkele minuten.  
-- [Installation & Setup](./net/getting-started/) – Configureer je ontwikkelomgeving.  
-- [Licensing Options](./net/licensing-configuration/) – Begrijp licentie‑ en implementatieopties.
+- [Quick Start Guide](./net/quick-start/) – Set up and run your first comparison in minutes.  
+- [Installation & Setup](./net/getting-started/) – Configure your development environment.  
+- [Licensing Options](./net/licensing-configuration/) – Understand licensing and deployment options.
 
 #### Kernfunctionaliteit
-- [Document Loading](./net/document-loading/) – Leer verschillende manieren om documenten te laden.  
-- [Basic Comparison](./net/basic-comparison/) – Implementeer eenvoudige vergelijkingsbewerkingen.  
-- [Advanced Comparison](./net/advanced-comparison/) – Beheers complexe vergelijkingsscenario's.  
-- [Change Management](./net/change-management/) – Accepteer of wijs specifieke wijzigingen af.
+- [Document Loading](./net/document-loading/) – Learn different ways to load documents.  
+- [Basic Comparison](./net/basic-comparison/) – Implement simple comparison operations.  
+- [Advanced Comparison](./net/advanced-comparison/) – Master complex comparison scenarios.  
+- [Change Management](./net/change-management/) – Accept or reject specific changes.
 
 </div>
 <div class="col-md-6">
 
 #### Geavanceerde functies
-- [Preview Generation](./net/preview-generation/) – Maak visuele voorbeeldweergaven van vergelijkingsresultaten.  
-- [Metadata Management](./net/metadata-management/) – Beheer documenteigenschappen.  
-- [Security & Protection](./net/security-protection/) – Werk met beveiligde documenten.  
-- [Comparison Options](./net/comparison-options/) – Pas het vergelijkingsgedrag aan.
+- [Preview Generation](./net/preview-generation/) – Create visual previews of comparison results.  
+- [Metadata Management](./net/metadata-management/) – Control document properties.  
+- [Security & Protection](./net/security-protection/) – Work with protected documents.  
+- [Comparison Options](./net/comparison-options/) – Customize comparison behavior.
 
 #### Gespecialiseerde vergelijkingen
-- [Image Comparison](./net/image-comparison/) – Vergelijk afbeeldingen met pixel‑perfecte nauwkeurigheid.  
-- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – Vergelijk volledige mappen.  
-- [Document Information](./net/document-information/) – Haal documentmetadata op en analyseer deze.
+- [Image Comparison](./net/image-comparison/) – Compare images with pixel‑perfect accuracy.  
+- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – Compare entire directories.  
+- [Document Information](./net/document-information/) – Extract and analyze document metadata.
 
 </div>
 </div>
 
-## GroupDocs.Comparison voor Java‑tutorials
+## GroupDocs.Comparison voor Java-tutorials
 
 {{% alert color="primary" %}}
-Implementeer krachtige documentvergelijkingsmogelijkheden in je Java‑applicaties met onze uitgebreide tutorials. Leer hoe je GroupDocs.Comparison voor Java integreert in enterprise‑systemen, webapplicaties en desktopsoftware met duidelijke, praktische voorbeelden.
+Implement powerful document comparison capabilities in your Java applications with our comprehensive tutorials. Learn to integrate GroupDocs.Comparison for Java into enterprise systems, web applications, and desktop software with clear, practical examples.
 {{% /alert %}}
 
-### Essentiële Java‑tutorials
+### Essentiële Java-tutorials
 
 <div class="row">
 <div class="col-md-6">
 
 #### Aan de slag
-- [Licensing Options](./java/licensing-configuration) – Begrijp licenties voor implementatie.
+- [Licensing Options](./java/licensing-configuration) – Understand deployment licensing.
 
 #### Kernfunctionaliteit
-- [Document Loading](./java/document-loading/) – Laad documenten uit verschillende bronnen.  
-- [Basic Comparison](./java/basic-comparison/) – Implementeer fundamentele vergelijking.  
-- [Advanced Comparison](./java/advanced-comparison/) – Behandel complexe vergelijkingsscenario's.
+- [Document Loading](./java/document-loading/) – Load documents from various sources.  
+- [Basic Comparison](./java/basic-comparison/) – Implement fundamental comparison.  
+- [Advanced Comparison](./java/advanced-comparison/) – Handle complex comparison scenarios.
 
 </div>
 <div class="col-md-6">
 
 #### Geavanceerde functies
-- [Preview Generation](./java/preview-generation/) – Genereer visuele vergelijkingsvoorbeelden.  
-- [Metadata Management](./java/metadata-management/) – Beheer documentmetadata.  
-- [Security & Protection](./java/security-protection/) – Vergelijk beveiligde documenten.  
-- [Comparison Options](./java/comparison-options/) – Stel de vergelijkingsinstellingen nauwkeurig af.  
-- [Document Information](./java/document-information) – Haal metadata op en toon deze.
+- [Preview Generation](./java/preview-generation/) – Generate visual comparison previews.  
+- [Metadata Management](./java/metadata-management/) – Control document metadata.  
+- [Security & Protection](./java/security-protection/) – Compare protected documents.  
+- [Comparison Options](./java/comparison-options/) – Fine‑tune comparison settings.  
+- [Document Information](./java/document-information) – Extract and display metadata.
 
 </div>
 </div>
 
 ## Ondersteunde documentformaten
 
-GroupDocs.Comparison ondersteunt een breed scala aan documentformaten:
+GroupDocs.Comparison supports a wide range of document formats:
 
 | Categorie | Formaten |
-|-----------|----------|
+|----------|---------|
 | **Tekstverwerking** | DOCX, DOC, ODT, RTF, TXT |
 | **Werkbladen** | XLSX, XLS, ODS, CSV |
 | **Presentaties** | PPTX, PPT, ODP |
-| **PDF‑documenten** | PDF, PDF/A |
+| **PDF-documenten** | PDF, PDF/A |
 | **Afbeeldingen** | JPG, PNG, BMP, GIF, TIFF |
 | **E‑mail** | EML, MSG |
 | **En nog veel meer…** | HTML, EPUB, DJVU |
 
 ## Ontwikkelaarshulpmiddelen
 
-- [API Documentation](https://reference.groupdocs.com/comparison/) – Gedetailleerde API‑referenties.  
-- [GitHub Examples](https://github.com/groupdocs-comparison/) – Repository met code‑voorbeelden.  
-- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – Laatste updates en tutorials.  
-- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – Krijg hulp van onze experts.  
-- [Download Free Trial](https://releases.groupdocs.com/comparison) – Probeer de API zonder licentie.  
-- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – Verkrijg een tijdelijke licentie voor testdoeleinden.
+- [API Documentation](https://reference.groupdocs.com/comparison/) – Detailed API references.  
+- [GitHub Examples](https://github.com/groupdocs-comparison/) – Repository of code examples.  
+- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – Latest updates and tutorials.  
+- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – Get help from our experts.  
+- [Download Free Trial](https://releases.groupdocs.com/comparison) – Try the API without a license.  
+- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – Obtain a short‑term license for testing.
 
-## Veelvoorkomende use‑cases voor GroupDocs.Comparison API
-- **Juridische documentreview** – Markeer snel wijzigingen tussen contractversies.  
-- **Financiële rapportage** – Detecteer wijzigingen in Excel‑ of PDF‑overzichten vóór publicatie.  
-- **Content‑managementsystemen** – Bied eindgebruikers visuele diff‑tools voor Word‑ of PowerPoint‑bestanden.  
-- **Geautomatiseerde QA** – Vergelijk gegenereerde PDF’s met basistemplates in CI‑pipelines.  
-- **Regelgeving‑naleving** – Verifieer dat beleidsdocumenten niet onbedoeld zijn gewijzigd.
+## Veelvoorkomende gebruikssituaties voor GroupDocs.Comparison API
+- **Legal document review** – Quickly highlight changes between contract revisions.  
+- **Financial reporting** – Detect alterations in Excel or PDF statements before publishing.  
+- **Content management systems** – Provide end‑users with visual diff tools for Word or PowerPoint files.  
+- **Automated QA** – Compare generated PDFs against baseline templates in CI pipelines.  
+- **Regulatory compliance** – Verify that policy documents have not been unintentionally modified.
 
 ## Veelgestelde vragen
 
-**Q:** Kan ik de GroupDocs.Comparison API gebruiken in een commercieel product?  
-**A:** Ja, een geldige commerciële licentie is vereist voor productie‑implementaties. Een gratis proefversie is beschikbaar voor evaluatie.
+**Q:** Can I use the GroupDocs.Comparison API in a commercial product?  
+**A:** Yes, a valid commercial license is required for production deployments. A free trial is available for evaluation.
 
-**Q:** Ondersteunt de API wachtwoord‑beveiligde bestanden?  
-**A:** Absoluut. Je kunt het documentwachtwoord opgeven bij het laden van de bronbestanden.
+**Q:** Does the API support password‑protected files?  
+**A:** Absolutely. You can supply the document password when loading the source files.
 
-**Q:** Welke .NET‑versies zijn compatibel?  
-**A:** De API werkt met .NET Framework 4.5+, .NET Core 3.1+, .NET 5 en .NET 6+.
+**Q:** Which .NET versions are compatible?  
+**A:** The API works with .NET Framework 4.5+, .NET Core 3.1+, .NET 5, and .NET 6+.
 
-**Q:** Hoe gaat de API om met grote documenten of bulk‑mapvergelijkingen?  
-**A:** Het gebruikt streaming en geoptimaliseerde algoritmen om het geheugengebruik laag te houden, en je kunt volledige mappen vergelijken met de map‑vergelijkingsfunctie.
+**Q:** How does the API handle large documents or bulk folder comparisons?  
+**A:** It uses streaming and optimized algorithms to keep memory usage low, and you can compare entire directories with the folder‑comparison feature.
 
-**Q:** Is er een manier om de visuele stijl van de vergelijkingsoutput aan te passen?  
-**A:** Ja, de Comparison Options laten je kleuren, opmaakstijlen en outputformaten definiëren voor de gegenereerde diff.
+**Q:** Is there a way to customize the visual style of the comparison output?  
+**A:** Yes, the Comparison Options let you define colors, markup styles, and output formats for the generated diff.
 
 ---
 
-**Laatst bijgewerkt:** 2026-10-21  
-**Getest met:** GroupDocs.Comparison 24.0 (latest stable)  
-**Auteur:** GroupDocs
+**Last Updated:** 2026-12-31  
+**Tested With:** GroupDocs.Comparison 24.0 (latest stable)  
+**Author:** GroupDocs

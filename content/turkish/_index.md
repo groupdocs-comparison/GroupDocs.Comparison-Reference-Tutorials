@@ -1,27 +1,27 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
+date: 2026-12-31
 description: GroupDocs.Comparison API öğreticisini .NET ve Java için öğrenin; Word,
   PDF, Excel ve diğer belgeleri yüksek doğruluk ve hızlı performansla nasıl karşılaştıracağınızı
   gösterir.
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
+lastmod: 2026-12-31
 linktitle: GroupDocs.Comparison Öğreticileri ve Örnekleri
 og_description: GroupDocs.Comparison API öğreticisini .NET ve Java için öğrenin; Word,
   PDF, Excel ve diğer belgeleri yüksek doğruluk ve hızlı performansla nasıl karşılaştıracağınızı
   gösterir.
 og_image_alt: Developer guide banner for GroupDocs.Comparison API showing document
   comparison workflow
-og_title: GroupDocs.Comparison API öğreticisi – .NET ve Java’da belgeleri karşılaştırma
+og_title: GroupDocs.Comparison API öğreticisi – .NET ve Java'da belgeleri karşılaştırın
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -48,7 +48,7 @@ tags:
 - .net tutorial
 - java tutorial
 - api guide
-title: 'GroupDocs.Comparison API öğreticisi: .NET ve Java’da belgeleri karşılaştırma'
+title: 'GroupDocs.Comparison API öğreticisi: .NET ve Java''da belgeleri karşılaştırın'
 type: docs
 url: /tr/
 weight: 11
@@ -56,43 +56,41 @@ weight: 11
 
 # GroupDocs.Comparison API öğreticisi: .NET ve Java'da belgeleri karşılaştırma
 
-![GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
-[GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
+![GroupDocs.Comparison Afişi](./groupdocs-comparison-net.svg)
+[GroupDocs.Comparison Afişi](./groupdocs-comparison-net.svg)
 
-Welcome to the **belge karşılaştırma için tam kılavuz** with the **GroupDocs.Comparison API**. In this GroupDocs.Comparison API tutorial you’ll discover how to programmatically compare Word, PDF, Excel, PowerPoint, images and many other formats from both .NET and Java environments. The tutorial walks you through setup, core concepts, performance tips, and real‑world use cases so you can add reliable diff functionality to your applications today.
+GroupDocs.Comparison API ile **belge karşılaştırma için tam rehbere** hoş geldiniz. Bu GroupDocs.Comparison API öğreticisinde, .NET ve Java ortamlarından Word, PDF, Excel, PowerPoint, görüntüler ve birçok diğer formatı programlı olarak nasıl karşılaştıracağınızı keşfedeceksiniz. Öğretici, kurulum, temel kavramlar, performans ipuçları ve gerçek dünya kullanım senaryolarını adım adım anlatır, böylece uygulamalarınıza güvenilir fark işlevi ekleyebilirsiniz.
 
-## Hızlı yanıtlar
-- **GroupDocs.Comparison API ne yapar?** It detects and highlights changes between two documents of the same or different formats.  
-- **Hangi platformlar destekleniyor?** .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
-- **Geliştirme için lisansa ihtiyacım var mı?** A free trial works for evaluation; a commercial license is required for production.  
-- **Şifre korumalı dosyaları karşılaştırabilir miyim?** Yes – the API accepts passwords for opening secured documents.  
-- **Görsel ön izlemeler oluşturmanın bir yolu var mı?** Absolutely, the API can create side‑by‑side or overlay preview images of the comparison result.  
-- **Tüm klasörleri nasıl karşılaştırabilirim?** Use the folder‑comparison feature to process multiple files in one call, perfect for batch validation.  
+## Hızlı cevaplar
+- **GroupDocs.Comparison API ne yapar?** İki belge arasındaki aynı ya da farklı formatlardaki değişiklikleri algılar ve vurgular.  
+- **Hangi platformlar destekleniyor?** .NET (Framework, .NET Core, .NET 5/6) ve Java (8+).  
+- **Geliştirme için lisansa ihtiyacım var mı?** Değerlendirme için ücretsiz deneme çalışır; üretim için ticari lisans gereklidir.  
+- **Şifre korumalı dosyaları karşılaştırabilir miyim?** Evet – API, güvenli belgeleri açmak için şifre kabul eder.  
+- **Görsel önizlemeler oluşturmanın bir yolu var mı?** Kesinlikle, API karşılaştırma sonucunun yan yana veya üst üste önizleme görüntülerini oluşturabilir.  
+- **Tüm klasörleri nasıl karşılaştırabilirim?** Bir çağrıda birden çok dosyayı işlemek için klasör‑karşılaştırma özelliğini kullanın, toplu doğrulama için mükemmeldir.  
 
 ## GroupDocs.Comparison API nedir?
-GroupDocs.Comparison API is a collection of .NET and Java libraries that let you programmatically compare the content, layout and formatting of two documents. It supports over 100 file types, delivers a detailed change log, and can output the result as a new document, image or PDF. The API works without requiring Microsoft Office or other third‑party software, making it ideal for server‑side processing.
+GroupDocs.Comparison API, iki belgenin içeriğini, düzenini ve biçimlendirmesini programlı olarak karşılaştırmanıza olanak tanıyan .NET ve Java kütüphanelerinin bir koleksiyonudur. 100'den fazla dosya türünü destekler, ayrıntılı bir değişiklik günlüğü sunar ve sonucu yeni bir belge, görüntü veya PDF olarak çıktı verebilir. API, Microsoft Office veya diğer üçüncü‑taraf yazılımlara ihtiyaç duymadan çalışır, bu da sunucu‑tarafı işleme için idealdir.
 
 ## Neden GroupDocs.Comparison API kullanmalısınız?
-GroupDocs.Comparison API processes documents with a streaming architecture that keeps memory usage under 50 MB even for 500‑page PDFs, and it can compare thousands of files in a folder with less than 3 seconds per 100‑page document. It offers **50+ input and output formats**, **99 % change‑detection accuracy**, built‑in password handling, and full customization of visual diff styles—making it a faster, more secure alternative to manual review tools.
+GroupDocs.Comparison API, 500 sayfalık PDF'lerde bile bellek kullanımını 50 MB'nin altında tutan bir akış mimarisiyle belgeleri işler ve 100 sayfalık bir belge başına 3 saniyeden az sürede bir klasördeki binlerce dosyayı karşılaştırabilir. **50+ giriş ve çıkış formatı**, **%99 değişiklik tespit doğruluğu**, yerleşik şifre yönetimi ve görsel fark stillerinin tam özelleştirilebilmesi sunar—manuel inceleme araçlarına göre daha hızlı ve daha güvenli bir alternatif sağlar.
 
-## GroupDocs.Comparison API büyük belgeleri nasıl işler?
-`LoadOptions` lets you configure document loading behavior, such as enabling memory‑saving mode.  
-GroupDocs.Comparison API reads source files in small chunks, keeping memory consumption below 50 MB regardless of document size. The built‑in folder‑comparison processes files sequentially, enabling comparison of thousands of documents without exhausting resources. You can also enable the `LoadOptions` `EnableMemorySaving` flag to further reduce RAM usage while preserving full‑accuracy diff results.
+## GroupDocs.Comparison API büyük belgeleri nasıl yönetir?
+LoadOptions, belgelerin belleğe nasıl okunacağını kontrol eden bir yapılandırma nesnesidir. `EnableMemorySaving` bayrağını etkinleştirerek, API dosyaları küçük parçalar halinde akış olarak okur ve bellek tüketiminin boyuta bakılmaksızın 50 MB'nin altında kalmasını garanti eder. Bu akış yaklaşımı aynı zamanda klasör‑karşılaştırma özelliğini de destekler, böylece sunucu kaynaklarını tüketmeden binlerce belgeyi sıralı olarak işleyebilirsiniz.
 
-## GroupDocs.Comparison API kullanarak iki belgeyi nasıl karşılaştırabilirsiniz?
-`Comparer` is the main class that performs document comparison.  
-Load your source and target files with the `Comparer` class, call `Compare`, and then save the result with `Save`. The `Comparer` class is the core component that orchestrates loading, diff calculation and output generation. This three‑step flow—load, compare, save—covers 99 % of comparison scenarios and works for any supported format, providing a clear and maintainable implementation for developers.
+## GroupDocs.Comparison API ile iki belgeyi nasıl karşılaştırırsınız?
+`Comparer` sınıfı, yükleme, fark hesaplama ve çıktı üretimini yöneten temel bileşendir. İlk olarak, kaynak ve hedef dosyalarla bir `Comparer` örneği oluşturun, ardından fark belgesi üretmek için `Compare` metodunu çağırın ve son olarak sonucu diske veya bir akışa yazmak için `Save` metodunu kullanın. Bu üç adımlı akış—yükle, karşılaştır, kaydet—%99 karşılaştırma senaryosunu kapsar ve desteklenen herhangi bir formatta çalışır, geliştiriciler için net ve sürdürülebilir bir uygulama sağlar.
 
 ## GroupDocs.Comparison API hangi dosya formatlarını destekler?
-GroupDocs.Comparison API supports **50+ input and output formats**, including DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU and many more. The API automatically detects each format, eliminating the need for pre‑conversion and ensuring seamless comparison across diverse file types.
+GroupDocs.Comparison API, **50+ giriş ve çıkış formatı** destekler; DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU ve daha birçok formatı içerir. API, her formatı otomatik olarak algılar, ön‑dönüşüm ihtiyacını ortadan kaldırır ve çeşitli dosya türleri arasında sorunsuz karşılaştırma sağlar.
 
-## Neden GroupDocs.Comparison API diğer karşılaştırma araçlarına tercih edilmeli?
-GroupDocs.Comparison API delivers industry‑leading accuracy (99 % change detection) across more than 100 formats, processes 500‑page documents in under 3 seconds, and includes built‑in security for password‑protected files. It requires no external software such as Microsoft Office, offers extensive customization options, and provides robust APIs for both .NET and Java, making it a superior choice for enterprise‑grade document comparison.
+## Neden GroupDocs.Comparison API diğer karşılaştırma araçlarından tercih edilmeli?
+GroupDocs.Comparison API, 100'den fazla formatta sektör lideri doğruluk (%99 değişiklik tespiti) sunar, 500 sayfalık belgeleri 3 saniyenin altında işler ve şifre korumalı dosyalar için yerleşik güvenlik içerir. Microsoft Office gibi harici bir yazılım gerektirmez, kapsamlı özelleştirme seçenekleri sunar ve .NET ile Java için güçlü API'ler sağlar, bu da kurumsal düzeyde belge karşılaştırması için üstün bir seçim olmasını sağlar.
 
 ## .NET için GroupDocs.Comparison öğreticileri
 
 {{% alert color="primary" %}}
-Master document comparison in your .NET applications with our step‑by‑step tutorials. Learn how to implement professional document comparison features for Word, PDF, Excel, and other formats using C#. Our developer‑focused guides cover everything from basic setup to advanced integration scenarios.
+.NET uygulamalarınızda belge karşılaştırmasını uzmanlıkla gerçekleştirin, adım adım öğreticilerimizle. Word, PDF, Excel ve diğer formatlar için profesyonel belge karşılaştırma özelliklerini C# kullanarak nasıl uygulayacağınızı öğrenin. Geliştiricilere yönelik rehberlerimiz temel kurulumdan gelişmiş entegrasyon senaryolarına kadar her şeyi kapsar.
 {{% /alert %}}
 
 ### Temel .NET öğreticileri
@@ -100,30 +98,30 @@ Master document comparison in your .NET applications with our step‑by‑step t
 <div class="row">
 <div class="col-md-6">
 
-#### Başlarken
-- [Quick Start Guide](./net/quick-start/) – Set up and run your first comparison in minutes.  
-- [Installation & Setup](./net/getting-started/) – Configure your development environment.  
-- [Licensing Options](./net/licensing-configuration/) – Understand licensing and deployment options.
+#### Başlangıç
+- [Hızlı Başlangıç Kılavuzu](./net/quick-start/) – Dakikalar içinde ilk karşılaştırmanızı kurun ve çalıştırın.  
+- [Kurulum & Ayarlar](./net/getting-started/) – Geliştirme ortamınızı yapılandırın.  
+- [Lisanslama Seçenekleri](./net/licensing-configuration/) – Lisanslama ve dağıtım seçeneklerini anlayın.
 
 #### Temel işlevsellik
-- [Document Loading](./net/document-loading/) – Learn different ways to load documents.  
-- [Basic Comparison](./net/basic-comparison/) – Implement simple comparison operations.  
-- [Advanced Comparison](./net/advanced-comparison/) – Master complex comparison scenarios.  
-- [Change Management](./net/change-management/) – Accept or reject specific changes.
+- [Belge Yükleme](./net/document-loading/) – Belgeleri yüklemenin farklı yollarını öğrenin.  
+- [Temel Karşılaştırma](./net/basic-comparison/) – Basit karşılaştırma işlemlerini uygulayın.  
+- [Gelişmiş Karşılaştırma](./net/advanced-comparison/) – Karmaşık karşılaştırma senaryolarında uzmanlaşın.  
+- [Değişiklik Yönetimi](./net/change-management/) – Belirli değişiklikleri kabul edin veya reddedin.
 
 </div>
 <div class="col-md-6">
 
 #### Gelişmiş özellikler
-- [Preview Generation](./net/preview-generation/) – Create visual previews of comparison results.  
-- [Metadata Management](./net/metadata-management/) – Control document properties.  
-- [Security & Protection](./net/security-protection/) – Work with protected documents.  
-- [Comparison Options](./net/comparison-options/) – Customize comparison behavior.
+- [Önizleme Oluşturma](./net/preview-generation/) – Karşılaştırma sonuçlarının görsel önizlemelerini oluşturun.  
+- [Meta Veri Yönetimi](./net/metadata-management/) – Belge özelliklerini kontrol edin.  
+- [Güvenlik & Koruma](./net/security-protection/) – Korunan belgelerle çalışın.  
+- [Karşılaştırma Seçenekleri](./net/comparison-options/) – Karşılaştırma davranışını özelleştirin.
 
-#### Uzmanlaşmış karşılaştırmalar
-- [Image Comparison](./net/image-comparison/) – Compare images with pixel‑perfect accuracy.  
-- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – Compare entire directories.  
-- [Document Information](./net/document-information/) – Extract and analyze document metadata.
+#### Uzmanlaştırılmış karşılaştırmalar
+- [Görüntü Karşılaştırma](./net/image-comparison/) – Görüntüleri piksel‑tam doğrulukla karşılaştırın.  
+- [Belge ve Klasör Karşılaştırması](./net/documents-and-folder-comparison/) – Tüm dizinleri karşılaştırın.  
+- [Belge Bilgileri](./net/document-information/) – Belge meta verilerini çıkarın ve analiz edin.
 
 </div>
 </div>
@@ -131,7 +129,7 @@ Master document comparison in your .NET applications with our step‑by‑step t
 ## Java için GroupDocs.Comparison öğreticileri
 
 {{% alert color="primary" %}}
-Implement powerful document comparison capabilities in your Java applications with our comprehensive tutorials. Learn to integrate GroupDocs.Comparison for Java into enterprise systems, web applications, and desktop software with clear, practical examples.
+Java uygulamalarınızda güçlü belge karşılaştırma yeteneklerini kapsamlı öğreticilerimizle uygulayın. GroupDocs.Comparison for Java'ı kurumsal sistemlere, web uygulamalarına ve masaüstü yazılımlara net ve pratik örneklerle entegre etmeyi öğrenin.
 {{% /alert %}}
 
 ### Temel Java öğreticileri
@@ -139,30 +137,30 @@ Implement powerful document comparison capabilities in your Java applications wi
 <div class="row">
 <div class="col-md-6">
 
-#### Başlarken
-- [Licensing Options](./java/licensing-configuration) – Understand deployment licensing.
+#### Başlangıç
+- [Lisanslama Seçenekleri](./java/licensing-configuration) – Dağıtım lisanslamasını anlayın.
 
 #### Temel işlevsellik
-- [Document Loading](./java/document-loading/) – Load documents from various sources.  
-- [Basic Comparison](./java/basic-comparison/) – Implement fundamental comparison.  
-- [Advanced Comparison](./java/advanced-comparison/) – Handle complex comparison scenarios.
+- [Belge Yükleme](./java/document-loading/) – Belgeleri çeşitli kaynaklardan yükleyin.  
+- [Temel Karşılaştırma](./java/basic-comparison/) – Temel karşılaştırmayı uygulayın.  
+- [Gelişmiş Karşılaştırma](./java/advanced-comparison/) – Karmaşık karşılaştırma senaryolarını yönetin.
 
 </div>
 <div class="col-md-6">
 
 #### Gelişmiş özellikler
-- [Preview Generation](./java/preview-generation/) – Generate visual comparison previews.  
-- [Metadata Management](./java/metadata-management/) – Control document metadata.  
-- [Security & Protection](./java/security-protection/) – Compare protected documents.  
-- [Comparison Options](./java/comparison-options/) – Fine‑tune comparison settings.  
-- [Document Information](./java/document-information) – Extract and display metadata.
+- [Önizleme Oluşturma](./java/preview-generation/) – Görsel karşılaştırma önizlemeleri oluşturun.  
+- [Meta Veri Yönetimi](./java/metadata-management/) – Belge meta verilerini kontrol edin.  
+- [Güvenlik & Koruma](./java/security-protection/) – Korunan belgeleri karşılaştırın.  
+- [Karşılaştırma Seçenekleri](./java/comparison-options/) – Karşılaştırma ayarlarını ince ayar yapın.  
+- [Belge Bilgileri](./java/document-information) – Meta verileri çıkarın ve gösterin.
 
 </div>
 </div>
 
 ## Desteklenen belge formatları
 
-GroupDocs.Comparison supports a wide range of document formats:
+GroupDocs.Comparison, geniş bir belge formatları yelpazesini destekler:
 
 | Kategori | Formatlar |
 |----------|-----------|
@@ -170,45 +168,43 @@ GroupDocs.Comparison supports a wide range of document formats:
 | **Elektronik tablolar** | XLSX, XLS, ODS, CSV |
 | **Sunumlar** | PPTX, PPT, ODP |
 | **PDF belgeleri** | PDF, PDF/A |
-| **Görseller** | JPG, PNG, BMP, GIF, TIFF |
+| **Görüntüler** | JPG, PNG, BMP, GIF, TIFF |
 | **E-posta** | EML, MSG |
 | **Ve daha fazlası…** | HTML, EPUB, DJVU |
 
 ## Geliştirici kaynakları
 
-- [API Documentation](https://reference.groupdocs.com/comparison/) – Detailed API references.  
-- [GitHub Examples](https://github.com/groupdocs-comparison/) – Repository of code examples.  
-- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – Latest updates and tutorials.  
-- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – Get help from our experts.  
-- [Download Free Trial](https://releases.groupdocs.com/comparison) – Try the API without a license.  
-- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – Obtain a short‑term license for testing.
+- [API Belgeleri](https://reference.groupdocs.com/comparison/) – Ayrıntılı API referansları.  
+- [GitHub Örnekleri](https://github.com/groupdocs-comparison/) – Kod örnekleri deposu.  
+- [Geliştirici Blogu](https://blog.groupdocs.com/category/comparison/) – En son güncellemeler ve öğreticiler.  
+- [Ücretsiz Destek Forumu](https://forum.groupdocs.com/c/comparison/) – Uzmanlarımızdan yardım alın.  
+- [Ücretsiz Deneme İndir](https://releases.groupdocs.com/comparison) – Lisans olmadan API'yi deneyin.  
+- [Geçici Lisans Al](https://purchase.groupdocs.com/temporary-license) – Test için kısa vadeli lisans edinin.
 
 ## GroupDocs.Comparison API için yaygın kullanım senaryoları
-- **Legal document review** – Quickly highlight changes between contract revisions.  
-- **Financial reporting** – Detect alterations in Excel or PDF statements before publishing.  
-- **Content management systems** – Provide end‑users with visual diff tools for Word or PowerPoint files.  
-- **Automated QA** – Compare generated PDFs against baseline templates in CI pipelines.  
-- **Regulatory compliance** – Verify that policy documents have not been unintentionally modified.
+- **Hukuki belge incelemesi** – Sözleşme revizyonları arasındaki değişiklikleri hızlıca vurgulayın.  
+- **Finansal raporlama** – Yayınlamadan önce Excel veya PDF beyanlarındaki değişiklikleri tespit edin.  
+- **İçerik yönetim sistemleri** – Kullanıcılara Word veya PowerPoint dosyaları için görsel fark araçları sunun.  
+- **Otomatik QA** – CI boru hatlarında oluşturulan PDF'leri temel şablonlarla karşılaştırın.  
+- **Regülasyon uyumu** – Politika belgelerinin istem dışı değiştirilmediğini doğrulayın.
 
-## Sıkça Sorulan Sorular
+## Sıkça sorulan sorular
 
-**Q:** Can I use the GroupDocs.Comparison API in a commercial product?  
-**A:** Yes, a valid commercial license is required for production deployments. A free trial is available for evaluation.
+**Q:** GroupDocs.Comparison API'yi ticari bir üründe kullanabilir miyim?  
+**A:** Evet, üretim dağıtımları için geçerli bir ticari lisans gereklidir. Değerlendirme için ücretsiz deneme mevcuttur.
 
-**Q:** Does the API support password‑protected files?  
-**A:** Absolutely. You can supply the document password when loading the source files.
+**Q:** API şifre korumalı dosyaları destekliyor mu?  
+**A:** Kesinlikle. Kaynak dosyaları yüklerken belge şifresini sağlayabilirsiniz.
 
-**Q:** Which .NET versions are compatible?  
-**A:** The API works with .NET Framework 4.5+, .NET Core 3.1+, .NET 5, and .NET 6+.
+**Q:** Hangi .NET sürümleri uyumludur?  
+**A:** API, .NET Framework 4.5+, .NET Core 3.1+, .NET 5 ve .NET 6+ ile çalışır.
 
-**Q:** How does the API handle large documents or bulk folder comparisons?  
-**A:** It uses streaming and optimized algorithms to keep memory usage low, and you can compare entire directories with the folder‑comparison feature.
+**Q:** API büyük belgeleri veya toplu klasör karşılaştırmalarını nasıl yönetir?  
+**A:** Bellek kullanımını düşük tutmak için akış ve optimize algoritmalar kullanır ve klasör‑karşılaştırma özelliğiyle tüm dizinleri karşılaştırabilirsiniz.
 
-**Q:** Is there a way to customize the visual style of the comparison output?  
-**A:** Yes, the Comparison Options let you define colors, markup styles, and output formats for the generated diff.
+**Q:** Karşılaştırma çıktısının görsel stilini özelleştirmenin bir yolu var mı?  
+**A:** Evet, Karşılaştırma Seçenekleri, oluşturulan fark için renkleri, işaretleme stillerini ve çıktı formatlarını tanımlamanıza olanak verir.
 
----
-
-**Son Güncelleme:** 2026-10-21  
-**Test Edilen Sürüm:** GroupDocs.Comparison 24.0 (latest stable)  
+**Son Güncelleme:** 2026-12-31  
+**Test Edilen:** GroupDocs.Comparison 24.0 (latest stable)  
 **Yazar:** GroupDocs

@@ -1,25 +1,25 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
-description: تعرّف على دليل GroupDocs.Comparison API لـ .NET و Java، الذي يوضح كيفية
-  مقارنة مستندات Word و PDF و Excel وغيرها بدقة عالية وأداء سريع.
+date: 2026-12-31
+description: تعلم دليل GroupDocs.Comparison API لـ .NET و Java، والذي يوضح كيفية مقارنة
+  مستندات Word و PDF و Excel وغيرها بدقة عالية وأداء سريع.
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
+lastmod: 2026-12-31
 linktitle: دروس وأمثلة GroupDocs.Comparison
-og_description: تعرّف على دليل GroupDocs.Comparison API لـ .NET و Java، الذي يوضح
-  كيفية مقارنة مستندات Word و PDF و Excel وغيرها بدقة عالية وأداء سريع.
+og_description: تعلم دليل GroupDocs.Comparison API لـ .NET و Java، والذي يوضح كيفية
+  مقارنة مستندات Word و PDF و Excel وغيرها بدقة عالية وأداء سريع.
 og_image_alt: Developer guide banner for GroupDocs.Comparison API showing document
   comparison workflow
-og_title: دليل GroupDocs.Comparison API – مقارنة المستندات في .NET و Java
+og_title: دليل GroupDocs.Comparison API – مقارنة المستندات في .NET Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -46,51 +46,48 @@ tags:
 - .net tutorial
 - java tutorial
 - api guide
-title: 'دليل GroupDocs.Comparison API: مقارنة المستندات في .NET و Java'
+title: 'دليل GroupDocs.Comparison API: مقارنة المستندات في .NET Java'
 type: docs
 url: /ar/
 weight: 11
 ---
 
-# دليل API لمقارنة المستندات في .NET و Java
+# دليل GroupDocs.Comparison API: مقارنة المستندات في .NET Java
 
-![شعار GroupDocs.Comparison](./groupdocs-comparison-net.svg)
-[شعار GroupDocs.Comparison](./groupdocs-comparison-net.svg)
+![GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
+[GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
 
-مرحبًا بك في **الدليل الكامل لمقارنة المستندات** باستخدام **GroupDocs.Comparison API**. في هذا الدليل ستكتشف كيفية مقارنة ملفات Word و PDF و Excel و PowerPoint والصور والعديد من الصيغ الأخرى برمجيًا من بيئتي .NET و Java. يمر الدليل عبر الإعداد، المفاهيم الأساسية، نصائح الأداء، وحالات الاستخدام الواقعية حتى تتمكن من إضافة وظيفة مقارنة موثوقة إلى تطبيقاتك اليوم.
+مرحبًا بك في **الدليل الكامل لمقارنة المستندات** باستخدام **GroupDocs.Comparison API**. في هذا الدليل ستكتشف كيفية مقارنة مستندات Word و PDF و Excel و PowerPoint والصور والعديد من الصيغ الأخرى برمجيًا من بيئات .NET و Java. يشرح الدليل الإعداد، المفاهيم الأساسية، نصائح الأداء، وحالات الاستخدام الواقعية حتى تتمكن من إضافة وظيفة مقارنة موثوقة إلى تطبيقاتك اليوم.
 
 ## إجابات سريعة
-- **What does GroupDocs.Comparison API do?** يكتشف ويبرز التغييرات بين مستندين من نفس الصيغة أو صيغ مختلفة.  
-- **Which platforms are supported?** .NET (Framework, .NET Core, .NET 5/6) و Java (8+).  
-- **Do I need a license for development?** نسخة تجريبية مجانية تكفي للتقييم؛ يلزم الحصول على ترخيص تجاري للإنتاج.  
-- **Can I compare password‑protected files?** نعم – يقبل الـ API كلمات مرور لفتح المستندات المحمية.  
-- **Is there a way to generate visual previews?** بالتأكيد، يمكن للـ API إنشاء صور معاينة جنبًا إلى جنب أو متراكبة لنتيجة المقارنة.  
-- **How can I compare entire folders?** استخدم ميزة مقارنة المجلدات لمعالجة ملفات متعددة في طلب واحد، مثالية للتحقق الدفعي.  
+- **ما الذي يفعله GroupDocs.Comparison API؟** يكتشف ويسلط الضوء على التغييرات بين مستندين من نفس الصيغة أو صيغ مختلفة.  
+- **ما المنصات المدعومة؟** .NET (Framework, .NET Core, .NET 5/6) و Java (8+).  
+- **هل أحتاج إلى ترخيص للتطوير؟** النسخة التجريبية المجانية تكفي للتقييم؛ يلزم ترخيص تجاري للإنتاج.  
+- **هل يمكنني مقارنة الملفات المحمية بكلمة مرور؟** نعم – يقبل الـ API كلمات المرور لفتح المستندات المحمية.  
+- **هل هناك طريقة لإنشاء معاينات بصرية؟** بالتأكيد، يمكن للـ API إنشاء صور معاينة جنبًا إلى جنب أو متراكبة لنتيجة المقارنة.  
+- **كيف يمكنني مقارنة مجلدات كاملة؟** استخدم ميزة مقارنة المجلدات لمعالجة ملفات متعددة في طلب واحد، وهو مثالي للتحقق الدفعي.  
 
 ## ما هو GroupDocs.Comparison API؟
-GroupDocs.Comparison API هو مجموعة من مكتبات .NET و Java تتيح لك مقارنة محتوى وتخطيط وتنسيق مستندين برمجيًا. يدعم أكثر من 100 نوع ملف، يقدم سجل تغييرات مفصل، ويمكنه إخراج النتيجة كمستند جديد أو صورة أو PDF. يعمل الـ API دون الحاجة إلى Microsoft Office أو أي برنامج طرف ثالث، مما يجعله مثاليًا للمعالجة على الخادم.
+GroupDocs.Comparison API هي مجموعة من مكتبات .NET و Java تتيح لك مقارنة محتوى وتخطيط وتنسيق مستندين برمجيًا. تدعم أكثر من 100 نوع ملف، وتوفر سجل تغييرات مفصل، ويمكنها إخراج النتيجة كمستند جديد أو صورة أو PDF. يعمل الـ API دون الحاجة إلى Microsoft Office أو أي برنامج طرف ثالث، مما يجعله مثاليًا للمعالجة على الخادم.
 
 ## لماذا تستخدم GroupDocs.Comparison API؟
-يعالج GroupDocs.Comparison API المستندات باستخدام بنية تدفقية تحافظ على استهلاك الذاكرة تحت 50 ميغابايت حتى لملفات PDF ذات 500 صفحة، ويمكنه مقارنة آلاف الملفات في مجلد بأقل من 3 ثوانٍ لكل مستند من 100 صفحة. يقدم **أكثر من 50 صيغة إدخال وإخراج**، **دقة اكتشاف تغييرات 99 %**، معالجة مدمجة لكلمات المرور، وتخصيص كامل لأنماط الفرق البصري—مما يجعله بديلًا أسرع وأكثر أمانًا لأدوات المراجعة اليدوية.
+يعالج GroupDocs.Comparison API المستندات باستخدام بنية تدفقية تحافظ على استهلاك الذاكرة أقل من 50 ميغابايت حتى لملفات PDF التي تصل إلى 500 صفحة، ويمكنه مقارنة آلاف الملفات في مجلد بأقل من 3 ثوانٍ لكل مستند من 100 صفحة. يقدم **أكثر من 50 صيغة إدخال وإخراج**، **دقة اكتشاف تغييرات بنسبة 99 %**، معالجة مدمجة لكلمات المرور، وتخصيص كامل لأنماط الفروقات البصرية—مما يجعله بديلاً أسرع وأكثر أمانًا لأدوات المراجعة اليدوية.
 
 ## كيف يتعامل GroupDocs.Comparison API مع المستندات الكبيرة؟
-`LoadOptions` يتيح لك تكوين سلوك تحميل المستند، مثل تمكين وضع توفير الذاكرة.  
-يقرأ GroupDocs.Comparison API الملفات المصدرية على شكل قطع صغيرة، مما يحافظ على استهلاك الذاكرة أقل من 50 ميغابايت بغض النظر عن حجم المستند. عملية مقارنة المجلد المدمجة تعالج الملفات تسلسليًا، مما يتيح مقارنة آلاف المستندات دون استنزاف الموارد. يمكنك أيضًا تمكين علم `LoadOptions` `EnableMemorySaving` لتقليل استهلاك الذاكرة أكثر مع الحفاظ على نتائج فرق دقيقة بالكامل.
+LoadOptions هو كائن تكوين يتحكم في طريقة قراءة المستندات إلى الذاكرة. من خلال تمكين علم `EnableMemorySaving`، يقوم الـ API بتدفق الملفات على قطع صغيرة، مما يضمن بقاء استهلاك الذاكرة أقل من 50 ميغابايت بغض النظر عن الحجم. يتيح هذا النهج التدفقي أيضًا ميزة مقارنة المجلدات، مما يسمح بمعالجة آلاف المستندات بشكل متسلسل دون استنزاف موارد الخادم.
 
-## كيف تقارن مستندين باستخدام GroupDocs.Comparison API؟
-`Comparer` هو الفئة الرئيسية التي تقوم بمقارنة المستندات.  
-حمّل ملفات المصدر والهدف باستخدام فئة `Comparer`، استدعِ `Compare`، ثم احفظ النتيجة باستخدام `Save`. فئة `Comparer` هي المكوّن الأساسي الذي ينسق التحميل، حساب الفرق، وتوليد الإخراج. هذا التدفق الثلاثي—تحميل، مقارنة، حفظ—يغطي 99 % من سيناريوهات المقارنة ويعمل مع أي صيغة مدعومة، موفرًا تنفيذًا واضحًا وقابلًا للصيانة للمطورين.
+## كيفية مقارنة مستندين باستخدام GroupDocs.Comparison API؟
+فئة `Comparer` هي المكوّن الأساسي الذي ينسق عملية التحميل، حساب الفروقات وتوليد المخرجات. أولاً، أنشئ كائن `Comparer` مع ملفات المصدر والهدف، ثم استدعِ `Compare` لإنشاء مستند الفروقات، وأخيرًا استدعِ `Save` لكتابة النتيجة إلى القرص أو إلى تدفق. يغطي هذا التدفق المكوّن من ثلاث خطوات—التحميل، المقارنة، الحفظ—99 % من سيناريوهات المقارنة ويعمل مع أي صيغة مدعومة، مما يوفر تنفيذًا واضحًا وقابلًا للصيانة للمطورين.
 
-## ما هي صيغ الملفات التي يدعمها GroupDocs.Comparison API؟
-GroupDocs.Comparison API يدعم **أكثر من 50 صيغة إدخال وإخراج**، بما في ذلك DOCX، DOC، ODT، RTF، TXT، XLSX، XLS، ODS، CSV، PPTX، PPT، ODP، PDF، PDF/A، JPG، PNG، BMP، GIF، TIFF، EML، MSG، HTML، EPUB، DJVU والعديد غيرها. يكتشف الـ API كل صيغة تلقائيًا، مما يلغي الحاجة إلى تحويل مسبق ويضمن مقارنة سلسة عبر أنواع ملفات متنوعة.
+## ما صيغ الملفات التي يدعمها GroupDocs.Comparison API؟
+يدعم GroupDocs.Comparison API **أكثر من 50 صيغة إدخال وإخراج**، بما في ذلك DOCX، DOC، ODT، RTF، TXT، XLSX، XLS، ODS، CSV، PPTX، PPT، ODP، PDF، PDF/A، JPG، PNG، BMP، GIF، TIFF، EML، MSG، HTML، EPUB، DJVU وغيرها الكثير. يكتشف الـ API كل صيغة تلقائيًا، مما يلغي الحاجة إلى تحويل مسبق ويضمن مقارنة سلسة عبر أنواع الملفات المتنوعة.
 
 ## لماذا تختار GroupDocs.Comparison API على أدوات المقارنة الأخرى؟
-يقدم GroupDocs.Comparison API دقة رائدة في الصناعة (99 % اكتشاف تغييرات) عبر أكثر من 100 صيغة، يعالج مستندات من 500 صفحة في أقل من 3 ثوانٍ، ويتضمن أمانًا مدمجًا للملفات المحمية بكلمة مرور. لا يتطلب أي برنامج خارجي مثل Microsoft Office، يوفر خيارات تخصيص واسعة، ويقدم واجهات برمجة تطبيقات قوية لكل من .NET و Java، مما يجعله خيارًا متفوقًا للمقارنة على مستوى المؤسسات.
+يقدم GroupDocs.Comparison API دقة رائدة في الصناعة (اكتشاف تغييرات بنسبة 99 %) عبر أكثر من 100 صيغة، يعالج مستندات من 500 صفحة في أقل من 3 ثوانٍ، ويتضمن أمانًا مدمجًا للملفات المحمية بكلمة مرور. لا يتطلب أي برنامج خارجي مثل Microsoft Office، ويوفر خيارات تخصيص واسعة، ويقدم واجهات برمجة تطبيقات قوية لكل من .NET و Java، مما يجعله خيارًا متفوقًا لمقارنة المستندات على مستوى المؤسسات.
 
 ## دروس GroupDocs.Comparison لـ .NET
-
 {{% alert color="primary" %}}
-إتقان مقارنة المستندات في تطبيقات .NET الخاصة بك من خلال دروسنا خطوة بخطوة. تعلم كيفية تنفيذ ميزات مقارنة مستندات احترافية لـ Word و PDF و Excel وغيرها باستخدام C#. تغطي أدلّتنا الموجهة للمطورين كل شيء من الإعداد الأساسي إلى سيناريوهات التكامل المتقدمة.
+تحكم في مقارنة المستندات في تطبيقات .NET الخاصة بك من خلال دروسنا خطوة بخطوة. تعلم كيفية تنفيذ ميزات مقارنة مستندات احترافية لـ Word و PDF و Excel وغيرها باستخدام C#. تغطي أدلتنا الموجهة للمطورين كل شيء من الإعداد الأساسي إلى سيناريوهات التكامل المتقدمة.
 {{% /alert %}}
 
 ### دروس .NET الأساسية
@@ -99,37 +96,36 @@ GroupDocs.Comparison API يدعم **أكثر من 50 صيغة إدخال وإخ�
 <div class="col-md-6">
 
 #### البدء
-- [دليل البدء السريع](./net/quick-start/) – قم بإعداد وتشغيل أول مقارنة لك في دقائق.  
-- [التثبيت والإعداد](./net/getting-started/) – ضبط بيئة التطوير الخاصة بك.  
-- [خيارات الترخيص](./net/licensing-configuration/) – فهم تراخيص النشر والخيارات.
+- [Quick Start Guide](./net/quick-start/) – إعداد وتشغيل أول مقارنة لك في دقائق.  
+- [Installation & Setup](./net/getting-started/) – تكوين بيئة التطوير الخاصة بك.  
+- [Licensing Options](./net/licensing-configuration/) – فهم خيارات الترخيص والنشر.
 
 #### الوظائف الأساسية
-- [تحميل المستند](./net/document-loading/) – تعلّم طرق مختلفة لتحميل المستندات.  
-- [المقارنة الأساسية](./net/basic-comparison/) – تنفيذ عمليات مقارنة بسيطة.  
-- [المقارنة المتقدمة](./net/advanced-comparison/) – إتقان سيناريوهات المقارنة المعقدة.  
-- [إدارة التغييرات](./net/change-management/) – قبول أو رفض تغييرات محددة.
+- [Document Loading](./net/document-loading/) – تعلم طرق مختلفة لتحميل المستندات.  
+- [Basic Comparison](./net/basic-comparison/) – تنفيذ عمليات مقارنة بسيطة.  
+- [Advanced Comparison](./net/advanced-comparison/) – إتقان سيناريوهات المقارنة المعقدة.  
+- [Change Management](./net/change-management/) – قبول أو رفض تغييرات محددة.
 
 </div>
 <div class="col-md-6">
 
 #### الميزات المتقدمة
-- [إنشاء معاينات](./net/preview-generation/) – إنشاء معاينات بصرية لنتائج المقارنة.  
-- [إدارة البيانات الوصفية](./net/metadata-management/) – التحكم في خصائص المستند.  
-- [الأمان والحماية](./net/security-protection/) – التعامل مع المستندات المحمية.  
-- [خيارات المقارنة](./net/comparison-options/) – تخصيص سلوك المقارنة.
+- [Preview Generation](./net/preview-generation/) – إنشاء معاينات بصرية لنتائج المقارنة.  
+- [Metadata Management](./net/metadata-management/) – التحكم في خصائص المستند.  
+- [Security & Protection](./net/security-protection/) – التعامل مع المستندات المحمية.  
+- [Comparison Options](./net/comparison-options/) – تخصيص سلوك المقارنة.
 
 #### المقارنات المتخصصة
-- [مقارنة الصور](./net/image-comparison/) – مقارنة الصور بدقة بكسل‑إلى‑بكسل.  
-- [مقارنة المستندات والمجلدات](./net/documents-and-folder-comparison/) – مقارنة أدلة كاملة.  
-- [معلومات المستند](./net/document-information/) – استخراج وتحليل بيانات المستند الوصفية.
+- [Image Comparison](./net/image-comparison/) – مقارنة الصور بدقة بكسل مثالية.  
+- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – مقارنة الدلائل بالكامل.  
+- [Document Information](./net/document-information/) – استخراج وتحليل بيانات تعريف المستند.
 
 </div>
 </div>
 
 ## دروس GroupDocs.Comparison لـ Java
-
 {{% alert color="primary" %}}
-نفّذ قدرات مقارنة المستندات القوية في تطبيقات Java الخاصة بك من خلال دروسنا الشاملة. تعلم دمج GroupDocs.Comparison for Java في الأنظمة المؤسسية، التطبيقات الويب، وبرمجيات سطح المكتب بأمثلة واضحة وعملية.
+نفّذ قدرات مقارنة المستندات القوية في تطبيقات Java الخاصة بك من خلال دروسنا الشاملة. تعلم دمج GroupDocs.Comparison لـ Java في أنظمة المؤسسات، تطبيقات الويب، وبرامج سطح المكتب باستخدام أمثلة واضحة وعملية.
 {{% /alert %}}
 
 ### دروس Java الأساسية
@@ -138,27 +134,28 @@ GroupDocs.Comparison API يدعم **أكثر من 50 صيغة إدخال وإخ�
 <div class="col-md-6">
 
 #### البدء
-- [خيارات الترخيص](./java/licensing-configuration) – فهم تراخيص النشر.
+- [Licensing Options](./java/licensing-configuration) – فهم ترخيص النشر.
 
 #### الوظائف الأساسية
-- [تحميل المستند](./java/document-loading/) – تحميل المستندات من مصادر مختلفة.  
-- [المقارنة الأساسية](./java/basic-comparison/) – تنفيذ مقارنة أساسية.  
-- [المقارنة المتقدمة](./java/advanced-comparison/) – معالجة سيناريوهات مقارنة معقدة.
+- [Document Loading](./java/document-loading/) – تحميل المستندات من مصادر مختلفة.  
+- [Basic Comparison](./java/basic-comparison/) – تنفيذ مقارنة أساسية.  
+- [Advanced Comparison](./java/advanced-comparison/) – معالجة سيناريوهات مقارنة معقدة.
 
 </div>
 <div class="col-md-6">
 
 #### الميزات المتقدمة
-- [إنشاء معاينات](./java/preview-generation/) – توليد معاينات بصرية للمقارنة.  
-- [إدارة البيانات الوصفية](./java/metadata-management/) – التحكم في بيانات المستند الوصفية.  
-- [الأمان والحماية](./java/security-protection/) – مقارنة المستندات المحمية.  
-- [خيارات المقارنة](./java/comparison-options/) – ضبط إعدادات المقارنة بدقة.  
-- [معلومات المستند](./java/document-information) – استخراج وعرض البيانات الوصفية.
+- [Preview Generation](./java/preview-generation/) – إنشاء معاينات بصرية للمقارنة.  
+- [Metadata Management](./java/metadata-management/) – التحكم ببيانات تعريف المستند.  
+- [Security & Protection](./java/security-protection/) – مقارنة المستندات المحمية.  
+- [Comparison Options](./java/comparison-options/) – ضبط إعدادات المقارنة بدقة.  
+- [Document Information](./java/document-information) – استخراج وعرض بيانات التعريف.
 
 </div>
 </div>
 
 ## صيغ المستندات المدعومة
+يدعم GroupDocs.Comparison مجموعة واسعة من صيغ المستندات:
 
 | الفئة | الصيغ |
 |----------|---------|
@@ -168,41 +165,41 @@ GroupDocs.Comparison API يدعم **أكثر من 50 صيغة إدخال وإخ�
 | **مستندات PDF** | PDF, PDF/A |
 | **الصور** | JPG, PNG, BMP, GIF, TIFF |
 | **البريد الإلكتروني** | EML, MSG |
-| **والمزيد…** | HTML, EPUB, DJVU |
+| **وغيرها الكثير…** | HTML, EPUB, DJVU |
 
 ## موارد المطورين
-
-- [توثيق API](https://reference.groupdocs.com/comparison/) – مراجع API المفصلة.  
-- [أمثلة GitHub](https://github.com/groupdocs-comparison/) – مستودع أمثلة الشيفرة.  
-- [مدونة المطورين](https://blog.groupdocs.com/category/comparison/) – أحدث التحديثات والدروس.  
-- [منتدى الدعم المجاني](https://forum.groupdocs.com/c/comparison/) – احصل على مساعدة من خبرائنا.  
-- [تحميل نسخة تجريبية مجانية](https://releases.groupdocs.com/comparison) – جرّب الـ API دون ترخيص.  
-- [الحصول على ترخيص مؤقت](https://purchase.groupdocs.com/temporary-license) – احصل على ترخيص قصير الأجل للاختبار.
+- [API Documentation](https://reference.groupdocs.com/comparison/) – مراجع API التفصيلية.  
+- [GitHub Examples](https://github.com/groupdocs-comparison/) – مستودع أمثلة الشيفرة.  
+- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – أحدث التحديثات والدروس.  
+- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – احصل على مساعدة من خبرائنا.  
+- [Download Free Trial](https://releases.groupdocs.com/comparison) – جرّب الـ API دون ترخيص.  
+- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – احصل على ترخيص مؤقت للاختبار.
 
 ## حالات الاستخدام الشائعة لـ GroupDocs.Comparison API
-- **مراجعة المستندات القانونية** – إبراز التغييرات بسرعة بين إصدارات العقود.  
-- **التقارير المالية** – اكتشاف التعديلات في جداول Excel أو بيانات PDF قبل النشر.  
-- **أنظمة إدارة المحتوى** – توفير أدوات فرق بصري للمستخدمين النهائيين لملفات Word أو PowerPoint.  
-- **اختبار الجودة الآلي** – مقارنة ملفات PDF المولدة مع القوالب الأساسية في خطوط CI.  
-- **الامتثال التنظيمي** – التحقق من عدم تعديل وثائق السياسات عن غير قصد.
+- **مراجعة المستندات القانونية** – تسليط الضوء بسرعة على التغييرات بين إصدارات العقود.  
+- **التقارير المالية** – اكتشاف التغييرات في بيانات Excel أو PDF قبل النشر.  
+- **أنظمة إدارة المحتوى** – توفير أدوات فرق بصرية للمستخدمين النهائيين لملفات Word أو PowerPoint.  
+- **اختبار الجودة الآلي** – مقارنة ملفات PDF المُنشأة مع القوالب الأساسية في خطوط CI.  
+- **الامتثال التنظيمي** – التحقق من أن مستندات السياسات لم تُعدّل عن غير قصد.
 
 ## الأسئلة المتكررة
+**س:** هل يمكنني استخدام GroupDocs.Comparison API في منتج تجاري؟  
+**ج:** نعم، يلزم وجود ترخيص تجاري صالح للنشر في بيئات الإنتاج. تتوفر نسخة تجريبية مجانية للتقييم.
 
-**Q:** هل يمكنني استخدام GroupDocs.Comparison API في منتج تجاري؟  
-**A:** نعم، يلزم الحصول على ترخيص تجاري صالح للنشر في بيئات الإنتاج. تتوفر نسخة تجريبية مجانية للتقييم.
+**س:** هل يدعم الـ API الملفات المحمية بكلمة مرور؟  
+**ج:** بالتأكيد. يمكنك توفير كلمة مرور المستند عند تحميل ملفات المصدر.
 
-**Q:** هل يدعم الـ API الملفات المحمية بكلمة مرور؟  
-**A:** بالتأكيد. يمكنك تمرير كلمة مرور المستند عند تحميل الملفات المصدرية.
+**س:** ما إصدارات .NET المتوافقة؟  
+**ج:** يعمل الـ API مع .NET Framework 4.5+، .NET Core 3.1+، .NET 5، و .NET 6+.
 
-**Q:** أي إصدارات .NET متوافقة؟  
-**A:** يعمل الـ API مع .NET Framework 4.5+، .NET Core 3.1+، .NET 5، و .NET 6+.
+**س:** كيف يتعامل الـ API مع المستندات الكبيرة أو مقارنة المجلدات الجماعية؟  
+**ج:** يستخدم التدفق وخوارزميات محسّنة للحفاظ على استهلاك الذاكرة منخفضًا، ويمكنك مقارنة الدلائل بالكامل باستخدام ميزة مقارنة المجلدات.
 
-**Q:** كيف يتعامل الـ API مع المستندات الكبيرة أو مقارنة مجلدات دفعة؟  
-**A:** يستخدم تدفقًا وخوارزميات محسّنة للحفاظ على استهلاك الذاكرة منخفضًا، ويمكنك مقارنة أدلة كاملة باستخدام ميزة مقارنة المجلدات.
+**س:** هل هناك طريقة لتخصيص النمط البصري لمخرجات المقارنة؟  
+**ج:** نعم، تتيح لك خيارات المقارنة تحديد الألوان، أنماط العلامات، وصيغ الإخراج للفرق المُنشأ.
 
-**Q:** هل هناك طريقة لتخصيص النمط البصري لإخراج المقارنة؟  
-**A:** نعم، تتيح لك خيارات المقارنة تحديد الألوان، أنماط العلامات، وصيغ الإخراج للفرق المولد.
+---
 
-**آخر تحديث:** 2026-10-21  
+**آخر تحديث:** 2026-12-31  
 **تم الاختبار مع:** GroupDocs.Comparison 24.0 (latest stable)  
 **المؤلف:** GroupDocs

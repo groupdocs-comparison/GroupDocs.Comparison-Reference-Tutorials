@@ -1,15 +1,15 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
+date: 2026-12-31
 description: GroupDocs.Comparison API のチュートリアル（.NET と Java 用）を学び、Word、PDF、Excel などのドキュメントを高精度かつ高速に比較する方法をご紹介します。
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
+lastmod: 2026-12-31
 linktitle: GroupDocs.Comparison チュートリアルとサンプル
 og_description: GroupDocs.Comparison API のチュートリアル（.NET と Java 用）を学び、Word、PDF、Excel
   などのドキュメントを高精度かつ高速に比較する方法をご紹介します。
@@ -18,7 +18,7 @@ og_image_alt: Developer guide banner for GroupDocs.Comparison API showing docume
 og_title: GroupDocs.Comparison API チュートリアル – .NET と Java でドキュメントを比較
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -56,72 +56,69 @@ weight: 11
 ![GroupDocs.Comparison バナー](./groupdocs-comparison-net.svg)
 [GroupDocs.Comparison バナー](./groupdocs-comparison-net.svg)
 
-**GroupDocs.Comparison API** を使用した **ドキュメント比較の完全ガイド** へようこそ。  
-この GroupDocs.Comparison API チュートリアルでは、.NET と Java の両環境から、Word、PDF、Excel、PowerPoint、画像、その他多数のフォーマットをプログラムで比較する方法を学びます。チュートリアルでは、セットアップ、基本概念、パフォーマンスのコツ、実際のユースケースを順に解説し、信頼性の高い差分機能をすぐにアプリケーションに組み込めるようにします。
+**ドキュメント比較の完全ガイド**へようこそ **GroupDocs.Comparison API** と共に。この GroupDocs.Comparison API チュートリアルでは、.NET と Java の両環境から Word、PDF、Excel、PowerPoint、画像、その他多数のフォーマットをプログラムで比較する方法を学びます。チュートリアルはセットアップ、コア概念、パフォーマンスのコツ、実際のユースケースを順に案内し、今日からアプリケーションに信頼できる差分機能を追加できるようにします。
 
 ## クイック回答
-- **GroupDocs.Comparison API は何をしますか？** 同じまたは異なる形式の 2 つのドキュメント間の変更を検出し、ハイライトします。  
-- **対応プラットフォームは？** .NET（Framework、.NET Core、.NET 5/6）および Java（8 以上）。  
-- **開発にライセンスは必要ですか？** 無料トライアルで評価できますが、本番環境では商用ライセンスが必要です。  
+- **GroupDocs.Comparison API は何をしますか？** 同じまたは異なる形式の2つのドキュメント間の変更を検出しハイライトします。  
+- **どのプラットフォームがサポートされていますか？** .NET（Framework、.NET Core、.NET 5/6）および Java（8+）。  
+- **開発にライセンスは必要ですか？** 評価用の無料トライアルが利用可能です。商用利用には商用ライセンスが必要です。  
 - **パスワード保護されたファイルを比較できますか？** はい – API は保護されたドキュメントを開くためのパスワードを受け付けます。  
-- **ビジュアルプレビューを生成する方法はありますか？** もちろん、API は比較結果の並列またはオーバーレイプレビュー画像を作成できます。  
-- **フォルダー全体を比較するには？** フォルダー比較機能を使用して、1 回の呼び出しで複数ファイルを処理でき、バッチ検証に最適です。  
+- **ビジュアルプレビューを生成する方法はありますか？** もちろん、API は比較結果のサイドバイサイドまたはオーバーレイプレビュー画像を作成できます。  
+- **フォルダー全体を比較するには？** フォルダー比較機能を使用して、1回の呼び出しで複数ファイルを処理でき、バッチ検証に最適です。  
 
-## GroupDocs.Comparison API とは何ですか？
-GroupDocs.Comparison API は、.NET と Java のライブラリのコレクションで、2 つのドキュメントのコンテンツ、レイアウト、書式をプログラムで比較できます。100 以上のファイルタイプをサポートし、詳細な変更ログを提供し、結果を新しいドキュメント、画像、または PDF として出力できます。Microsoft Office やその他のサードパーティソフトウェアを必要とせずに動作するため、サーバーサイド処理に最適です。
+## GroupDocs.Comparison API とは？
+GroupDocs.Comparison API は、.NET と Java のライブラリコレクションで、2つのドキュメントの内容、レイアウト、書式をプログラムで比較できます。100 以上のファイルタイプをサポートし、詳細な変更ログを提供し、結果を新しいドキュメント、画像、または PDF として出力できます。Microsoft Office やサードパーティ製ソフトウェアを必要とせずに動作し、サーバーサイド処理に最適です。
 
-## なぜ GroupDocs.Comparison API を使用するのですか？
-GroupDocs.Comparison API はストリーミングアーキテクチャでドキュメントを処理し、500 ページの PDF でもメモリ使用量を 50 MB 未満に抑え、フォルダー内の数千ファイルを 100 ページのドキュメントあたり 3 秒未満で比較できます。**50 以上の入力および出力フォーマット**、**99 % の変更検出精度**、組み込みのパスワード処理、ビジュアル差分スタイルの完全カスタマイズを提供し、手動レビュー工具に比べて高速かつ安全な代替手段となります。
+## なぜ GroupDocs.Comparison API を使用するのか？
+GroupDocs.Comparison API はストリーミング アーキテクチャでドキュメントを処理し、500 ページの PDF でもメモリ使用量を 50 MB 未満に抑え、100 ページのドキュメントを 3 秒未満で比較できます。**50 以上の入力・出力形式**、**99 % の変更検出精度**、組み込みのパスワード処理、ビジュアル差分スタイルの完全カスタマイズを提供し、手動レビュー ツールに比べて高速で安全な代替手段となります。
 
 ## GroupDocs.Comparison API は大きなドキュメントをどのように処理しますか？
-`LoadOptions` を使用すると、メモリ節約モードの有効化など、ドキュメントの読み込み動作を構成できます。  
-GroupDocs.Comparison API はソースファイルを小さなチャンクで読み取り、ドキュメントサイズに関係なくメモリ消費を 50 MB 未満に抑えます。組み込みのフォルダー比較はファイルを順次処理し、リソースを使い果たすことなく数千のドキュメントを比較できます。また、`LoadOptions` の `EnableMemorySaving` フラグを有効にすると、完全な精度の差分結果を保ちつつ RAM 使用量をさらに削減できます。
+LoadOptions はドキュメントのメモリ読み込み方法を制御する構成オブジェクトです。`EnableMemorySaving` フラグを有効にすると、API はファイルを小さなチャンクでストリーミングし、サイズに関係なくメモリ消費を 50 MB 以下に保ちます。このストリーミング方式はフォルダー比較機能も支え、サーバーリソースを枯渇させることなく数千のドキュメントを順次処理できます。
 
-## GroupDocs.Comparison API を使用して 2 つのドキュメントを比較する方法
-`Comparer` はドキュメント比較を実行する主要クラスです。  
-`Comparer` クラスでソースとターゲットのファイルをロードし、`Compare` を呼び出して、`Save` で結果を保存します。`Comparer` クラスはロード、差分計算、出力生成を統括するコアコンポーネントです。この「ロード → 比較 → 保存」の 3 ステップフローは比較シナリオの 99 % をカバーし、サポートされているすべてのフォーマットで動作し、開発者にとって明確で保守しやすい実装を提供します。
+## GroupDocs.Comparison API を使用して2つのドキュメントを比較する方法は？
+`Comparer` クラスは、読み込み、差分計算、出力生成を統括するコア コンポーネントです。まずソースとターゲットのファイルで `Comparer` をインスタンス化し、`Compare` を呼び出して差分ドキュメントを生成し、最後に `Save` で結果をディスクまたはストリームに書き込みます。この「読み込み → 比較 → 保存」の3ステップ フローは比較シナリオの 99 % をカバーし、すべてのサポート形式で動作し、開発者にとって明確で保守しやすい実装を提供します。
 
-## GroupDocs.Comparison API がサポートするファイル形式は何ですか？
-GroupDocs.Comparison API は **50 以上の入力および出力フォーマット** をサポートし、DOCX、DOC、ODT、RTF、TXT、XLSX、XLS、ODS、CSV、PPTX、PPT、ODP、PDF、PDF/A、JPG、PNG、BMP、GIF、TIFF、EML、MSG、HTML、EPUB、DJVU など多数を含みます。API は各フォーマットを自動的に検出し、事前変換の必要を排除し、さまざまなファイルタイプ間でシームレスな比較を実現します。
+## GroupDocs.Comparison API がサポートするファイル形式は？
+GroupDocs.Comparison API は **50 以上の入力・出力形式** をサポートし、DOCX、DOC、ODT、RTF、TXT、XLSX、XLS、ODS、CSV、PPTX、PPT、ODP、PDF、PDF/A、JPG、PNG、BMP、GIF、TIFF、EML、MSG、HTML、EPUB、DJVU など多数を網羅しています。API は各形式を自動検出し、事前変換の手間を省き、さまざまなファイルタイプ間でシームレスに比較できます。
 
-## 他の比較ツールと比べて GroupDocs.Comparison API を選ぶ理由は何ですか？
-GroupDocs.Comparison API は 100 以上のフォーマットで業界トップクラスの精度（99 % の変更検出）を提供し、500 ページのドキュメントを 3 秒未満で処理し、パスワード保護ファイル向けの組み込みセキュリティも備えています。Microsoft Office などの外部ソフトウェアは不要で、豊富なカスタマイズオプションを提供し、.NET と Java の両方に対して堅牢な API を提供するため、エンタープライズ向けのドキュメント比較に最適な選択肢です。
+## 他の比較ツールと比べて GroupDocs.Comparison API を選ぶ理由は？
+GroupDocs.Comparison API は 100 以上の形式で業界トップクラスの精度（99 % の変更検出）を実現し、500 ページのドキュメントを 3 秒未満で処理し、パスワード保護ファイルの組み込みセキュリティも提供します。Microsoft Office などの外部ソフトは不要で、豊富なカスタマイズオプションと .NET と Java の両方に対応した堅牢な API を備えているため、エンタープライズ向けドキュメント比較に最適です。
 
 ## .NET 用 GroupDocs.Comparison チュートリアル
 
 {{% alert color="primary" %}}
-.NET アプリケーションでドキュメント比較をマスターするためのステップバイステップチュートリアルです。C# を使用して Word、PDF、Excel、その他のフォーマット向けのプロフェッショナルなドキュメント比較機能の実装方法を学びます。開発者向けガイドは、基本セットアップから高度な統合シナリオまで網羅しています。
+ステップバイステップのチュートリアルで .NET アプリケーションにドキュメント比較機能をマスターしましょう。C# を使用して Word、PDF、Excel、その他の形式向けのプロフェッショナルな比較機能を実装する方法を学べます。開発者向けガイドは基本セットアップから高度な統合シナリオまで網羅しています。
 {{% /alert %}}
 
-### 必須 .NET チュートリアル
+### 必要な .NET チュートリアル
 
 <div class="row">
 <div class="col-md-6">
 
 #### はじめに
-- [Quick Start Guide](./net/quick-start/) – 数分で最初の比較を設定し、実行します。  
-- [Installation & Setup](./net/getting-started/) – 開発環境を構成します。  
-- [Licensing Options](./net/licensing-configuration/) – ライセンスとデプロイオプションを理解します。
+- [クイックスタートガイド](./net/quick-start/) – 数分で最初の比較を設定し実行します。  
+- [インストールとセットアップ](./net/getting-started/) – 開発環境を構成します。  
+- [ライセンスオプション](./net/licensing-configuration/) – ライセンスとデプロイオプションを理解します。
 
 #### コア機能
-- [Document Loading](./net/document-loading/) – ドキュメントのロード方法を学びます。  
-- [Basic Comparison](./net/basic-comparison/) – シンプルな比較操作を実装します。  
-- [Advanced Comparison](./net/advanced-comparison/) – 複雑な比較シナリオをマスターします。  
-- [Change Management](./net/change-management/) – 特定の変更を受け入れるか拒否します。
+- [ドキュメントの読み込み](./net/document-loading/) – ドキュメントを読み込むさまざまな方法を学びます。  
+- [基本比較](./net/basic-comparison/) – シンプルな比較操作を実装します。  
+- [高度な比較](./net/advanced-comparison/) – 複雑な比較シナリオをマスターします。  
+- [変更管理](./net/change-management/) – 特定の変更を受け入れまたは拒否します。
 
 </div>
 <div class="col-md-6">
 
 #### 高度な機能
-- [Preview Generation](./net/preview-generation/) – 比較結果のビジュアルプレビューを作成します。  
-- [Metadata Management](./net/metadata-management/) – ドキュメントのプロパティを制御します。  
-- [Security & Protection](./net/security-protection/) – 保護されたドキュメントを扱います。  
-- [Comparison Options](./net/comparison-options/) – 比較動作をカスタマイズします。
+- [プレビュー生成](./net/preview-generation/) – 比較結果のビジュアルプレビューを作成します。  
+- [メタデータ管理](./net/metadata-management/) – ドキュメントのプロパティを制御します。  
+- [セキュリティと保護](./net/security-protection/) – 保護されたドキュメントを扱います。  
+- [比較オプション](./net/comparison-options/) – 比較動作をカスタマイズします。
 
 #### 専門的な比較
-- [Image Comparison](./net/image-comparison/) – 画像をピクセル単位の正確さで比較します。  
-- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – ディレクトリ全体を比較します。  
-- [Document Information](./net/document-information/) – ドキュメントメタデータを抽出・分析します。
+- [画像比較](./net/image-comparison/) – ピクセル単位の精度で画像を比較します。  
+- [ドキュメントとフォルダーの比較](./net/documents-and-folder-comparison/) – ディレクトリ全体を比較します。  
+- [ドキュメント情報](./net/document-information/) – ドキュメントのメタデータを抽出・分析します。
 
 </div>
 </div>
@@ -129,42 +126,42 @@ GroupDocs.Comparison API は 100 以上のフォーマットで業界トップ�
 ## Java 用 GroupDocs.Comparison チュートリアル
 
 {{% alert color="primary" %}}
-Java アプリケーションに強力なドキュメント比較機能を実装するための包括的なチュートリアルです。実践的な例を通じて、エンタープライズシステム、Web アプリケーション、デスクトップソフトウェアに GroupDocs.Comparison for Java を統合する方法を学びます。
+包括的なチュートリアルで Java アプリケーションに強力なドキュメント比較機能を実装しましょう。GroupDocs.Comparison for Java をエンタープライズシステム、Web アプリ、デスクトップソフトに統合する方法を、明快で実践的な例と共に学べます。
 {{% /alert %}}
 
-### 必須 Java チュートリアル
+### 必要な Java チュートリアル
 
 <div class="row">
 <div class="col-md-6">
 
 #### はじめに
-- [Licensing Options](./java/licensing-configuration) – デプロイ時のライセンスを理解します。
+- [ライセンスオプション](./java/licensing-configuration) – デプロイ時のライセンスを理解します。
 
 #### コア機能
-- [Document Loading](./java/document-loading/) – さまざまなソースからドキュメントをロードします。  
-- [Basic Comparison](./java/basic-comparison/) – 基本的な比較を実装します。  
-- [Advanced Comparison](./java/advanced-comparison/) – 複雑な比較シナリオに対応します。
+- [ドキュメントの読み込み](./java/document-loading/) – 様々なソースからドキュメントを読み込みます。  
+- [基本比較](./java/basic-comparison/) – 基本的な比較を実装します。  
+- [高度な比較](./java/advanced-comparison/) – 複雑な比較シナリオを処理します。
 
 </div>
 <div class="col-md-6">
 
 #### 高度な機能
-- [Preview Generation](./java/preview-generation/) – ビジュアル比較プレビューを生成します。  
-- [Metadata Management](./java/metadata-management/) – ドキュメントメタデータを制御します。  
-- [Security & Protection](./java/security-protection/) – 保護されたドキュメントを比較します。  
-- [Comparison Options](./java/comparison-options/) – 比較設定を微調整します。  
-- [Document Information](./java/document-information) – メタデータを抽出し表示します。
+- [プレビュー生成](./java/preview-generation/) – ビジュアル比較プレビューを生成します。  
+- [メタデータ管理](./java/metadata-management/) – ドキュメントのメタデータを制御します。  
+- [セキュリティと保護](./java/security-protection/) – 保護されたドキュメントを比較します。  
+- [比較オプション](./java/comparison-options/) – 比較設定を微調整します。  
+- [ドキュメント情報](./java/document-information) – メタデータを抽出・表示します。
 
 </div>
 </div>
 
 ## サポートされているドキュメント形式
 
-GroupDocs.Comparison は幅広いドキュメント形式をサポートしています。
+GroupDocs.Comparison は幅広いドキュメント形式をサポートしています:
 
-| カテゴリ | フォーマット |
-|----------|--------------|
-| **文書処理** | DOCX, DOC, ODT, RTF, TXT |
+| カテゴリ | 形式 |
+|----------|---------|
+| **ワードプロセッシング** | DOCX, DOC, ODT, RTF, TXT |
 | **スプレッドシート** | XLSX, XLS, ODS, CSV |
 | **プレゼンテーション** | PPTX, PPT, ODP |
 | **PDF ドキュメント** | PDF, PDF/A |
@@ -172,41 +169,42 @@ GroupDocs.Comparison は幅広いドキュメント形式をサポートして�
 | **メール** | EML, MSG |
 | **その他多数…** | HTML, EPUB, DJVU |
 
-## 開発者向けリソース
+## 開発者リソース
 
-- [API Documentation](https://reference.groupdocs.com/comparison/) – 詳細な API リファレンス。  
-- [GitHub Examples](https://github.com/groupdocs-comparison/) – コード例のリポジトリ。  
-- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – 最新の更新情報とチュートリアル。  
-- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – エキスパートからサポートを受け取れます。  
-- [Download Free Trial](https://releases.groupdocs.com/comparison) – ライセンスなしで API を試せます。  
-- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – テスト用の短期ライセンスを取得します。
+- [API ドキュメント](https://reference.groupdocs.com/comparison/) – 詳細な API リファレンス。  
+- [GitHub サンプル](https://github.com/groupdocs-comparison/) – コード例のリポジトリ。  
+- [開発者ブログ](https://blog.groupdocs.com/category/comparison/) – 最新の更新情報とチュートリアル。  
+- [無料サポートフォーラム](https://forum.groupdocs.com/c/comparison/) – エキスパートからサポートを受け取れます。  
+- [無料トライアルをダウンロード](https://releases.groupdocs.com/comparison) – ライセンスなしで API を試せます。  
+- [一時ライセンスを取得](https://purchase.groupdocs.com/temporary-license) – テスト用の短期ライセンスを取得します。
 
-## GroupDocs.Comparison API の一般的なユースケース
+## GroupDocs.Comparison API の一般的な使用例
+
 - **法務文書レビュー** – 契約改訂間の変更を迅速にハイライトします。  
 - **財務報告** – 公開前に Excel や PDF のステートメントの変更を検出します。  
-- **コンテンツ管理システム** – エンドユーザーに Word や PowerPoint ファイル用のビジュアル差分ツールを提供します。  
+- **コンテンツ管理システム** – エンドユーザーに Word や PowerPoint ファイルのビジュアル差分ツールを提供します。  
 - **自動化 QA** – CI パイプラインで生成された PDF をベースラインテンプレートと比較します。  
-- **規制遵守** – ポリシードキュメントが意図せず変更されていないことを確認します。  
+- **規制遵守** – ポリシードキュメントが意図せず変更されていないことを確認します。
 
 ## よくある質問
 
 **Q:** GroupDocs.Comparison API を商用製品で使用できますか？  
-**A:** はい、本番環境でのデプロイには有効な商用ライセンスが必要です。評価用に無料トライアルが利用可能です。
+**A:** はい、商用環境での導入には有効な商用ライセンスが必要です。評価用に無料トライアルが利用可能です。
 
 **Q:** API はパスワード保護されたファイルをサポートしていますか？  
-**A:** もちろんです。ソースファイルをロードする際にドキュメントのパスワードを指定できます。
+**A:** もちろんです。ソースファイルを読み込む際にパスワードを指定できます。
 
-**Q:** 対応している .NET バージョンはどれですか？  
-**A:** .NET Framework 4.5 以上、.NET Core 3.1 以上、.NET 5、.NET 6 以上で動作します。
+**Q:** .NET のどのバージョンに対応していますか？  
+**A:** API は .NET Framework 4.5 以降、.NET Core 3.1 以降、.NET 5、.NET 6 以降で動作します。
 
 **Q:** API は大きなドキュメントや大量のフォルダー比較をどのように処理しますか？  
 **A:** ストリーミングと最適化されたアルゴリズムを使用してメモリ使用量を低く抑え、フォルダー比較機能でディレクトリ全体を比較できます。
 
-**Q:** 比較出力のビジュアルスタイルをカスタマイズする方法はありますか？  
-**A:** はい、Comparison Options で生成された差分の色、マークアップスタイル、出力フォーマットを定義できます。
+**Q:** 比較結果のビジュアルスタイルをカスタマイズする方法はありますか？  
+**A:** はい、比較オプションで生成された差分の色、マークアップスタイル、出力形式を定義できます。
 
 ---
 
-**最終更新日:** 2026-10-21  
-**テスト環境:** GroupDocs.Comparison 24.0 (latest stable)  
+**最終更新日:** 2026-12-31  
+**テスト環境:** GroupDocs.Comparison 24.0 (最新の安定版)  
 **作者:** GroupDocs

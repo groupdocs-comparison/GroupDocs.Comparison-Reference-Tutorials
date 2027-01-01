@@ -1,17 +1,17 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
+date: 2026-12-31
 description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
   how to compare Word, PDF, Excel and other documents with high accuracy and fast
   performance.
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
+lastmod: 2026-12-31
 linktitle: GroupDocs.Comparison Tutorials & Examples
 og_description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
   how to compare Word, PDF, Excel and other documents with high accuracy and fast
@@ -21,7 +21,7 @@ og_image_alt: Developer guide banner for GroupDocs.Comparison API showing docume
 og_title: GroupDocs.Comparison API tutorial – compare docs in .NET Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -63,7 +63,7 @@ Welcome to the **complete guide to document comparison** with the **GroupDocs.Co
 
 ## Quick answers
 - **What does GroupDocs.Comparison API do?** It detects and highlights changes between two documents of the same or different formats.  
-- **Which platforms are supported?** .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
+- **Which platforms are supported?** .NET (Framework, .NET Core, .NET 5/6) and Java (8+).  
 - **Do I need a license for development?** A free trial works for evaluation; a commercial license is required for production.  
 - **Can I compare password‑protected files?** Yes – the API accepts passwords for opening secured documents.  
 - **Is there a way to generate visual previews?** Absolutely, the API can create side‑by‑side or overlay preview images of the comparison result.  
@@ -76,12 +76,10 @@ GroupDocs.Comparison API is a collection of .NET and Java libraries that let you
 GroupDocs.Comparison API processes documents with a streaming architecture that keeps memory usage under 50 MB even for 500‑page PDFs, and it can compare thousands of files in a folder with less than 3 seconds per 100‑page document. It offers **50+ input and output formats**, **99 % change‑detection accuracy**, built‑in password handling, and full customization of visual diff styles—making it a faster, more secure alternative to manual review tools.
 
 ## How does GroupDocs.Comparison API handle large documents?
-`LoadOptions` lets you configure document loading behavior, such as enabling memory‑saving mode.  
-GroupDocs.Comparison API reads source files in small chunks, keeping memory consumption below 50 MB regardless of document size. The built‑in folder‑comparison processes files sequentially, enabling comparison of thousands of documents without exhausting resources. You can also enable the `LoadOptions` `EnableMemorySaving` flag to further reduce RAM usage while preserving full‑accuracy diff results.
+LoadOptions is a configuration object that controls how documents are read into memory. By enabling its `EnableMemorySaving` flag, the API streams files in small chunks, guaranteeing memory consumption stays below 50 MB regardless of size. This streaming approach also powers the folder‑comparison feature, allowing you to process thousands of documents sequentially without exhausting server resources.
 
 ## How to compare two documents using GroupDocs.Comparison API?
-`Comparer` is the main class that performs document comparison.  
-Load your source and target files with the `Comparer` class, call `Compare`, and then save the result with `Save`. The `Comparer` class is the core component that orchestrates loading, diff calculation and output generation. This three‑step flow—load, compare, save—covers 99 % of comparison scenarios and works for any supported format, providing a clear and maintainable implementation for developers.
+The `Comparer` class is the core component that orchestrates loading, diff calculation and output generation. First, instantiate a `Comparer` with the source and target files, then call `Compare` to produce a diff document, and finally call `Save` to write the result to disk or a stream. This three‑step flow—load, compare, save—covers 99 % of comparison scenarios and works for any supported format, providing a clear and maintainable implementation for developers.
 
 ## What file formats does GroupDocs.Comparison API support?
 GroupDocs.Comparison API supports **50+ input and output formats**, including DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU and many more. The API automatically detects each format, eliminating the need for pre‑conversion and ensuring seamless comparison across diverse file types.
@@ -209,6 +207,6 @@ GroupDocs.Comparison supports a wide range of document formats:
 
 ---
 
-**Last Updated:** 2026-10-21  
+**Last Updated:** 2026-12-31  
 **Tested With:** GroupDocs.Comparison 24.0 (latest stable)  
 **Author:** GroupDocs

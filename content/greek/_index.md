@@ -1,27 +1,27 @@
 ---
 additionalTitle: GroupDocs API References
-date: 2026-10-21
+date: 2026-12-31
 description: Μάθετε τον οδηγό API GroupDocs.Comparison για .NET και Java, που δείχνει
-  πώς να συγκρίνετε έγγραφα Word, PDF, Excel και άλλα με υψηλή ακρίβεια και γρήγορη
-  απόδοση.
+  πώς να συγκρίνετε αρχεία Word, PDF, Excel και άλλα έγγραφα με υψηλή ακρίβεια και
+  γρήγορη απόδοση.
 is_root: true
 keywords:
 - groupdocs comparison api tutorial
-- document comparison .net
-- compare pdf java
+- compare documents .net
+- document comparison java
 - groupdocs api guide
 - compare word documents
-lastmod: 2026-10-21
+lastmod: 2026-12-31
 linktitle: Οδηγοί & Παραδείγματα GroupDocs.Comparison
 og_description: Μάθετε τον οδηγό API GroupDocs.Comparison για .NET και Java, που δείχνει
-  πώς να συγκρίνετε έγγραφα Word, PDF, Excel και άλλα με υψηλή ακρίβεια και γρήγορη
-  απόδοση.
+  πώς να συγκρίνετε αρχεία Word, PDF, Excel και άλλα έγγραφα με υψηλή ακρίβεια και
+  γρήγορη απόδοση.
 og_image_alt: Developer guide banner for GroupDocs.Comparison API showing document
   comparison workflow
 og_title: Οδηγός API GroupDocs.Comparison – σύγκριση εγγράφων σε .NET και Java
 schemas:
 - author: GroupDocs
-  dateModified: '2026-10-21'
+  dateModified: '2026-12-31'
   description: Learn the GroupDocs.Comparison API tutorial for .NET and Java, showing
     how to compare Word, PDF, Excel and other documents with high accuracy and fast
     performance.
@@ -54,156 +54,159 @@ url: /el/
 weight: 11
 ---
 
-# Οδηγός API GroupDocs.Comparison: σύγκριση εγγράφων σε .NET Java
+# Οδηγός GroupDocs.Comparison API: σύγκριση εγγράφων σε .NET Java
 
-![GroupDocs.Comparison Διαφημιστικό](./groupdocs-comparison-net.svg)
-[GroupDocs.Comparison Διαφημιστικό](./groupdocs-comparison-net.svg)
+![GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
+[GroupDocs.Comparison Banner](./groupdocs-comparison-net.svg)
 
-Καλώς ήρθατε στον **πλήρη οδηγό σύγκρισης εγγράφων** με το **GroupDocs.Comparison API**. Σε αυτόν τον οδηγό API GroupDocs.Comparison θα ανακαλύψετε πώς να συγκρίνετε προγραμματιστικά Word, PDF, Excel, PowerPoint, εικόνες και πολλές άλλες μορφές τόσο από περιβάλλοντα .NET όσο και Java. Ο οδηγός σας καθοδηγεί μέσω της εγκατάστασης, των βασικών εννοιών, συμβουλών απόδοσης και πραγματικών περιπτώσεων χρήσης, ώστε να προσθέσετε αξιόπιστη λειτουργία diff στις εφαρμογές σας σήμερα.
+Καλώς ήρθατε στον **πλήρη οδηγό σύγκρισης εγγράφων** με το **GroupDocs.Comparison API**. Σε αυτόν τον οδηγό GroupDocs.Comparison API θα ανακαλύψετε πώς να συγκρίνετε προγραμματιστικά Word, PDF, Excel, PowerPoint, εικόνες και πολλές άλλες μορφές τόσο από περιβάλλοντα .NET όσο και Java. Ο οδηγός σας καθοδηγεί μέσα από τη ρύθμιση, τις βασικές έννοιες, συμβουλές απόδοσης και πραγματικά σενάρια χρήσης, ώστε να προσθέσετε αξιόπιστη λειτουργία diff στις εφαρμογές σας σήμερα.
 
 ## Γρήγορες απαντήσεις
 - **Τι κάνει το GroupDocs.Comparison API;** Ανιχνεύει και επισημαίνει αλλαγές μεταξύ δύο εγγράφων του ίδιου ή διαφορετικού τύπου.  
-- **Ποιες πλατφόρμες υποστηρίζονται;** .NET (Framework, .NET Core, .NET 5/6) και Java (8+).  
+- **Ποιες πλατφόρμες υποστηρίζονται;** .NET (Framework, .NET Core, .NET 5/6) και Java (8+).  
 - **Χρειάζομαι άδεια για ανάπτυξη;** Μια δωρεάν δοκιμή λειτουργεί για αξιολόγηση· απαιτείται εμπορική άδεια για παραγωγή.  
-- **Μπορώ να συγκρίνω αρχεία με προστασία κωδικού;** Ναι – το API δέχεται κωδικούς για το άνοιγμα ασφαλισμένων εγγράφων.  
+- **Μπορώ να συγκρίνω αρχεία με κωδικό πρόσβασης;** Ναι – το API δέχεται κωδικούς για το άνοιγμα ασφαλισμένων εγγράφων.  
 - **Υπάρχει τρόπος δημιουργίας οπτικών προεπισκοπήσεων;** Απόλυτα, το API μπορεί να δημιουργήσει εικόνες προεπισκόπησης πλάι‑πλάι ή επικάλυψης του αποτελέσματος σύγκρισης.  
-- **Πώς μπορώ να συγκρίνω ολόκληρους φακέλους;** Χρησιμοποιήστε τη λειτουργία σύγκρισης φακέλων για επεξεργασία πολλαπλών αρχείων σε μία κλήση, ιδανική για μαζική επικύρωση.  
+- **Πώς μπορώ να συγκρίνω ολόκληρους φακέλους;** Χρησιμοποιήστε τη λειτουργία σύγκρισης φακέλων για επεξεργασία πολλαπλών αρχείων σε μία κλήση, ιδανική για μαζική επαλήθευση.  
 
 ## Τι είναι το GroupDocs.Comparison API;
-Το GroupDocs.Comparison API είναι μια συλλογή βιβλιοθηκών .NET και Java που σας επιτρέπει να συγκρίνετε προγραμματιστικά το περιεχόμενο, τη διάταξη και τη μορφοποίηση δύο εγγράφων. Υποστηρίζει πάνω από 100 τύπους αρχείων, παρέχει λεπτομερές αρχείο αλλαγών και μπορεί να εξάγει το αποτέλεσμα ως νέο έγγραφο, εικόνα ή PDF. Το API λειτουργεί χωρίς την ανάγκη Microsoft Office ή άλλου λογισμικού τρίτων, καθιστώντας το ιδανικό για επεξεργασία στο διακομιστή.
+Το GroupDocs.Comparison API είναι μια συλλογή βιβλιοθηκών .NET και Java που σας επιτρέπει να συγκρίνετε προγραμματιστικά το περιεχόμενο, τη διάταξη και τη μορφοποίηση δύο εγγράφων. Υποστηρίζει πάνω από 100 τύπους αρχείων, παρέχει λεπτομερή ημερολόγιο αλλαγών και μπορεί να εξάγει το αποτέλεσμα ως νέο έγγραφο, εικόνα ή PDF. Το API λειτουργεί χωρίς να απαιτεί Microsoft Office ή άλλο λογισμικό τρίτων, καθιστώντας το ιδανικό για επεξεργασία στο διακομιστή.
 
 ## Γιατί να χρησιμοποιήσετε το GroupDocs.Comparison API;
-Το GroupDocs.Comparison API επεξεργάζεται έγγραφα με αρχιτεκτονική ροής που διατηρεί τη χρήση μνήμης κάτω από 50 MB ακόμη και για PDF 500 σελίδων, και μπορεί να συγκρίνει χιλιάδες αρχεία σε έναν φάκελο με λιγότερο από 3 δευτερόλεπτα ανά έγγραφο 100 σελίδων. Προσφέρει **πάνω από 50 μορφές εισόδου και εξόδου**, **ακρίβεια ανίχνευσης αλλαγών 99 %**, ενσωματωμένη διαχείριση κωδικών και πλήρη προσαρμογή των οπτικών στυλ diff—καθιστώντας το μια πιο γρήγορη, ασφαλέστερη εναλλακτική λύση στα εργαλεία χειροκίνητης ανασκόπησης.
+Το GroupDocs.Comparison API επεξεργάζεται έγγραφα με αρχιτεκτονική streaming που διατηρεί τη χρήση μνήμης κάτω από 50 MB ακόμη και για PDF 500 σελίδων, και μπορεί να συγκρίνει χιλιάδες αρχεία σε φάκελο με λιγότερο από 3 δευτερόλεπτα ανά έγγραφο 100 σελίδων. Προσφέρει **50+ μορφές εισόδου και εξόδου**, **99 % ακρίβεια ανίχνευσης αλλαγών**, ενσωματωμένη διαχείριση κωδικών πρόσβασης και πλήρη προσαρμογή στυλ οπτικής διαφοράς—κάτι που το καθιστά ταχύτερο και πιο ασφαλές από τα εργαλεία χειροκίνητης επανεξέτασης.
 
-## Πώς το GroupDocs.Comparison API διαχειρίζεται μεγάλα έγγραφα;
-`LoadOptions` σας επιτρέπει να διαμορφώσετε τη συμπεριφορά φόρτωσης εγγράφων, όπως η ενεργοποίηση της λειτουργίας εξοικονόμησης μνήμης.`  
-Το GroupDocs.Comparison API διαβάζει τα αρχεία προέλευσης σε μικρά τμήματα, διατηρώντας τη χρήση μνήμης κάτω από 50 MB ανεξαρτήτως μεγέθους εγγράφου. Η ενσωματωμένη σύγκριση φακέλων επεξεργάζεται τα αρχεία διαδοχικά, επιτρέποντας τη σύγκριση χιλιάδων εγγράφων χωρίς εξάντληση πόρων. Μπορείτε επίσης να ενεργοποιήσετε τη σημαία `LoadOptions` `EnableMemorySaving` για περαιτέρω μείωση της χρήσης RAM διατηρώντας τα πλήρη ακριβή αποτελέσματα diff.
+## Πώς διαχειρίζεται το GroupDocs.Comparison API μεγάλα έγγραφα;
+Το LoadOptions είναι ένα αντικείμενο διαμόρφωσης που ελέγχει πώς τα έγγραφα διαβάζονται στη μνήμη. Ενεργοποιώντας τη σημαία `EnableMemorySaving`, το API διαβάζει τα αρχεία σε μικρά τμήματα, εξασφαλίζοντας ότι η κατανάλωση μνήμης παραμένει κάτω από 50 MB ανεξάρτητα από το μέγεθος. Αυτή η προσέγγιση streaming τροφοδοτεί επίσης τη λειτουργία σύγκρισης φακέλων, επιτρέποντάς σας να επεξεργάζεστε χιλιάδες έγγραφα διαδοχικά χωρίς εξάντληση των πόρων του διακομιστή.
 
 ## Πώς να συγκρίνετε δύο έγγραφα χρησιμοποιώντας το GroupDocs.Comparison API;
-`Comparer` είναι η κύρια κλάση που εκτελεί τη σύγκριση εγγράφων.  
-Φορτώστε τα αρχεία προέλευσης και προορισμού με την κλάση `Comparer`, καλέστε `Compare` και στη συνέχεια αποθηκεύστε το αποτέλεσμα με `Save`. Η κλάση `Comparer` είναι το βασικό στοιχείο που συντονίζει τη φόρτωση, τον υπολογισμό diff και τη δημιουργία εξόδου. Αυτή η ροή τριών βημάτων—φόρτωση, σύγκριση, αποθήκευση—καλύπτει το 99 % των σεναρίων σύγκρισης και λειτουργεί για οποιαδήποτε υποστηριζόμενη μορφή, παρέχοντας μια σαφή και συντηρήσιμη υλοποίηση για προγραμματιστές.
+Η κλάση `Comparer` είναι το κύριο στοιχείο που συντονίζει τη φόρτωση, τον υπολογισμό diff και τη δημιουργία εξόδου. Πρώτα, δημιουργήστε ένα αντικείμενο `Comparer` με τα αρχεία προέλευσης και προορισμού, στη συνέχεια καλέστε `Compare` για να παραγάγετε ένα έγγραφο diff, και τέλος καλέστε `Save` για να γράψετε το αποτέλεσμα σε δίσκο ή ροή. Αυτή η τριπλή ροή—φόρτωση, σύγκριση, αποθήκευση—καλύπτει το 99 % των σεναρίων σύγκρισης και λειτουργεί για οποιαδήποτε υποστηριζόμενη μορφή, παρέχοντας μια σαφή και συντηρήσιμη υλοποίηση για προγραμματιστές.
 
-## Ποιοι τύποι αρχείων υποστηρίζει το GroupDocs.Comparison API;
-Το GroupDocs.Comparison API υποστηρίζει **πάνω από 50 μορφές εισόδου και εξόδου**, συμπεριλαμβανομένων των DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU και πολλών άλλων. Το API ανιχνεύει αυτόματα κάθε μορφή, εξαλείφοντας την ανάγκη προ‑μετατροπής και εξασφαλίζοντας αδιάλειπτη σύγκριση μεταξύ διαφορετικών τύπων αρχείων.
+## Ποιες μορφές αρχείων υποστηρίζει το GroupDocs.Comparison API;
+Το GroupDocs.Comparison API υποστηρίζει **50+ μορφές εισόδου και εξόδου**, συμπεριλαμβανομένων των DOCX, DOC, ODT, RTF, TXT, XLSX, XLS, ODS, CSV, PPTX, PPT, ODP, PDF, PDF/A, JPG, PNG, BMP, GIF, TIFF, EML, MSG, HTML, EPUB, DJVU και πολλών άλλων. Το API ανιχνεύει αυτόματα κάθε μορφή, εξαλείφοντας την ανάγκη προ-μετατροπής και εξασφαλίζοντας απρόσκοπτη σύγκριση μεταξύ διαφορετικών τύπων αρχείων.
 
 ## Γιατί να επιλέξετε το GroupDocs.Comparison API αντί για άλλα εργαλεία σύγκρισης;
-Το GroupDocs.Comparison API προσφέρει κορυφαία ακρίβεια στη βιομηχανία (ανίχνευση αλλαγών 99 %) σε πάνω από 100 μορφές, επεξεργάζεται έγγραφα 500 σελίδων σε λιγότερο από 3 δευτερόλεπτα και περιλαμβάνει ενσωματωμένη ασφάλεια για αρχεία με προστασία κωδικού. Δεν απαιτεί εξωτερικό λογισμικό όπως το Microsoft Office, προσφέρει εκτενείς επιλογές προσαρμογής και παρέχει ισχυρά APIs για .NET και Java, καθιστώντας το ανώτερη επιλογή για επιχειρησιακή σύγκριση εγγράφων.
+Το GroupDocs.Comparison API προσφέρει κορυφαία ακρίβεια στη βιομηχανία (99 % ανίχνευση αλλαγών) σε περισσότερα από 100 φορμάτ, επεξεργάζεται έγγραφα 500 σελίδων σε λιγότερο από 3 δευτερόλεπτα, και περιλαμβάνει ενσωματωμένη ασφάλεια για αρχεία με κωδικό πρόσβασης. Δεν απαιτεί εξωτερικό λογισμικό όπως το Microsoft Office, προσφέρει εκτεταμένες επιλογές προσαρμογής και παρέχει ισχυρά API τόσο για .NET όσο και για Java, καθιστώντας το ανώτερο επιλογή για επιχειρησιακή σύγκριση εγγράφων.
 
-## Οδηγοί GroupDocs.Comparison για .NET
+## GroupDocs.Comparison για .NET tutorials
+
 {{% alert color="primary" %}}
-Κύρια σύγκριση εγγράφων στις .NET εφαρμογές σας με τα βήμα‑βήμα tutorials μας. Μάθετε πώς να υλοποιήσετε επαγγελματικές λειτουργίες σύγκρισης εγγράφων για Word, PDF, Excel και άλλες μορφές χρησιμοποιώντας C#. Οι οδηγίες μας, προσανατολισμένες στους προγραμματιστές, καλύπτουν τα πάντα από τη βασική εγκατάσταση έως τις προχωρημένες περιπτώσεις ενσωμάτωσης.
+Master document comparison in your .NET applications with our step‑by‑step tutorials. Learn how to implement professional document comparison features for Word, PDF, Excel, and other formats using C#. Our developer‑focused guides cover everything from basic setup to advanced integration scenarios.
 {{% /alert %}}
 
-### Βασικοί οδηγοί .NET
+### Βασικά .NET tutorials
 
 <div class="row">
 <div class="col-md-6">
 
-#### Έναρξη
-- [Οδηγός Γρήγορης Εκκίνησης](./net/quick-start/) – Ρυθμίστε και εκτελέστε την πρώτη σας σύγκριση σε λίγα λεπτά.  
-- [Εγκατάσταση & Ρύθμιση](./net/getting-started/) – Διαμορφώστε το περιβάλλον ανάπτυξής σας.  
-- [Επιλογές Αδειοδότησης](./net/licensing-configuration/) – Κατανοήστε τις επιλογές αδειοδότησης και ανάπτυξης.
+#### Ξεκινώντας
+- [Quick Start Guide](./net/quick-start/) – Set up and run your first comparison in minutes.  
+- [Installation & Setup](./net/getting-started/) – Configure your development environment.  
+- [Licensing Options](./net/licensing-configuration/) – Understand licensing and deployment options.
 
 #### Βασική λειτουργικότητα
-- [Φόρτωση Εγγράφου](./net/document-loading/) – Μάθετε διαφορετικούς τρόπους φόρτωσης εγγράφων.  
-- [Βασική Σύγκριση](./net/basic-comparison/) – Υλοποιήστε απλές λειτουργίες σύγκρισης.  
-- [Προχωρημένη Σύγκριση](./net/advanced-comparison/) – Κατακτήστε σύνθετα σενάρια σύγκρισης.  
-- [Διαχείριση Αλλαγών](./net/change-management/) – Αποδεχτείτε ή απορρίψτε συγκεκριμένες αλλαγές.
+- [Document Loading](./net/document-loading/) – Learn different ways to load documents.  
+- [Basic Comparison](./net/basic-comparison/) – Implement simple comparison operations.  
+- [Advanced Comparison](./net/advanced-comparison/) – Master complex comparison scenarios.  
+- [Change Management](./net/change-management/) – Accept or reject specific changes.
 
 </div>
 <div class="col-md-6">
 
-#### Προχωρημένες λειτουργίες
-- [Δημιουργία Προεπισκόπησης](./net/preview-generation/) – Δημιουργήστε οπτικές προεπισκοπήσεις των αποτελεσμάτων σύγκρισης.  
-- [Διαχείριση Μεταδεδομένων](./net/metadata-management/) – Διαχειριστείτε τις ιδιότητες του εγγράφου.  
-- [Ασφάλεια & Προστασία](./net/security-protection/) – Δουλέψτε με προστατευμένα έγγραφα.  
-- [Επιλογές Σύγκρισης](./net/comparison-options/) – Προσαρμόστε τη συμπεριφορά σύγκρισης.
+#### Προχωρημένα χαρακτηριστικά
+- [Preview Generation](./net/preview-generation/) – Create visual previews of comparison results.  
+- [Metadata Management](./net/metadata-management/) – Control document properties.  
+- [Security & Protection](./net/security-protection/) – Work with protected documents.  
+- [Comparison Options](./net/comparison-options/) – Customize comparison behavior.
 
 #### Εξειδικευμένες συγκρίσεις
-- [Σύγκριση Εικόνων](./net/image-comparison/) – Συγκρίνετε εικόνες με ακρίβεια pixel‑perfect.  
-- [Σύγκριση Εγγράφων και Φακέλων](./net/documents-and-folder-comparison/) – Συγκρίνετε ολόκληρους καταλόγους.  
-- [Πληροφορίες Εγγράφου](./net/document-information/) – Εξάγετε και αναλύστε τα μεταδεδομένα του εγγράφου.
+- [Image Comparison](./net/image-comparison/) – Compare images with pixel‑perfect accuracy.  
+- [Documents and Folder Comparison](./net/documents-and-folder-comparison/) – Compare entire directories.  
+- [Document Information](./net/document-information/) – Extract and analyze document metadata.
 
 </div>
 </div>
 
-## Οδηγοί GroupDocs.Comparison για Java
+## GroupDocs.Comparison για Java tutorials
+
 {{% alert color="primary" %}}
-Εφαρμόστε ισχυρές δυνατότητες σύγκρισης εγγράφων στις Java εφαρμογές σας με τους ολοκληρωμένους οδηγούς μας. Μάθετε να ενσωματώσετε το GroupDocs.Comparison για Java σε επιχειρηματικά συστήματα, web εφαρμογές και λογισμικό επιφάνειας εργασίας με σαφή, πρακτικά παραδείγματα.
+Implement powerful document comparison capabilities in your Java applications with our comprehensive tutorials. Learn to integrate GroupDocs.Comparison for Java into enterprise systems, web applications, and desktop software with clear, practical examples.
 {{% /alert %}}
 
-### Βασικοί οδηγοί Java
+### Βασικά Java tutorials
 
 <div class="row">
 <div class="col-md-6">
 
-#### Έναρξη
-- [Επιλογές Αδειοδότησης](./java/licensing-configuration) – Κατανοήστε την αδειοδότηση ανάπτυξης.
+#### Ξεκινώντας
+- [Licensing Options](./java/licensing-configuration) – Understand deployment licensing.
+
+#### Βασική λειτουργικότητα
+- [Document Loading](./java/document-loading/) – Load documents from various sources.  
+- [Basic Comparison](./java/basic-comparison/) – Implement fundamental comparison.  
+- [Advanced Comparison](./java/advanced-comparison/) – Handle complex comparison scenarios.
 
 </div>
 <div class="col-md-6">
 
-#### Βασική λειτουργικότητα
-- [Φόρτωση Εγγράφου](./java/document-loading/) – Φορτώστε έγγραφα από διάφορες πηγές.  
-- [Βασική Σύγκριση](./java/basic-comparison/) – Υλοποιήστε βασική σύγκριση.  
-- [Προχωρημένη Σύγκριση](./java/advanced-comparison/) – Αντιμετωπίστε σύνθετα σενάρια σύγκρισης.
-
-#### Προχωρημένες λειτουργίες
-- [Δημιουργία Προεπισκόπησης](./java/preview-generation/) – Δημιουργήστε οπτικές προεπισκοπήσεις σύγκρισης.  
-- [Διαχείριση Μεταδεδομένων](./java/metadata-management/) – Διαχειριστείτε τα μεταδεδομένα του εγγράφου.  
-- [Ασφάλεια & Προστασία](./java/security-protection/) – Συγκρίνετε προστατευμένα έγγραφα.  
-- [Επιλογές Σύγκρισης](./java/comparison-options/) – Ρυθμίστε λεπτομερώς τις ρυθμίσεις σύγκρισης.  
-- [Πληροφορίες Εγγράφου](./java/document-information) – Εξάγετε και εμφανίστε τα μεταδεδομένα.
+#### Προχωρημένα χαρακτηριστικά
+- [Preview Generation](./java/preview-generation/) – Generate visual comparison previews.  
+- [Metadata Management](./java/metadata-management/) – Control document metadata.  
+- [Security & Protection](./java/security-protection/) – Compare protected documents.  
+- [Comparison Options](./java/comparison-options/) – Fine‑tune comparison settings.  
+- [Document Information](./java/document-information) – Extract and display metadata.
 
 </div>
 </div>
 
 ## Υποστηριζόμενες μορφές εγγράφων
-Το GroupDocs.Comparison υποστηρίζει μια ευρεία γκάμα μορφών εγγράφων:
 
-| Category | Formats |
+GroupDocs.Comparison supports a wide range of document formats:
+
+| Κατηγορία | Μορφές |
 |----------|---------|
 | **Επεξεργασία κειμένου** | DOCX, DOC, ODT, RTF, TXT |
 | **Φύλλα εργασίας** | XLSX, XLS, ODS, CSV |
 | **Παρουσιάσεις** | PPTX, PPT, ODP |
 | **Έγγραφα PDF** | PDF, PDF/A |
 | **Εικόνες** | JPG, PNG, BMP, GIF, TIFF |
-| **Ηλεκτρονική αλληλογραφία** | EML, MSG |
+| **Email** | EML, MSG |
 | **Και πολλά άλλα…** | HTML, EPUB, DJVU |
 
-## Πόροι προγραμματιστών
-- [Τεκμηρίωση API](https://reference.groupdocs.com/comparison/) – Λεπτομερείς αναφορές API.  
-- [Παραδείγματα GitHub](https://github.com/groupdocs-comparison/) – Αποθετήριο παραδειγμάτων κώδικα.  
-- [Blog Προγραμματιστών](https://blog.groupdocs.com/category/comparison/) – Τελευταίες ενημερώσεις και οδηγούς.  
-- [Δωρεάν Φόρουμ Υποστήριξης](https://forum.groupdocs.com/c/comparison/) – Λάβετε βοήθεια από τους ειδικούς μας.  
-- [Κατεβάστε Δωρεάν Δοκιμή](https://releases.groupdocs.com/comparison) – Δοκιμάστε το API χωρίς άδεια.  
-- [Αποκτήστε Προσωρινή Άδεια](https://purchase.groupdocs.com/temporary-license) – Αποκτήστε άδεια βραχυπρόθεσμης δοκιμής.
+## Πόροι για προγραμματιστές
 
-## Συνηθισμένες περιπτώσεις χρήσης του GroupDocs.Comparison API
-- **Νομική ανασκόπηση εγγράφων** – Επισημάνετε γρήγορα τις αλλαγές μεταξύ εκδόσεων συμβάσεων.  
-- **Οικονομική αναφορά** – Ανιχνεύστε αλλαγές σε δηλώσεις Excel ή PDF πριν τη δημοσίευση.  
-- **Συστήματα διαχείρισης περιεχομένου** – Παρέχετε στους τελικούς χρήστες εργαλεία οπτικού diff για αρχεία Word ή PowerPoint.  
-- **Αυτοματοποιημένη Ποιοτικός Έλεγχος** – Συγκρίνετε τα παραγόμενα PDF με τα πρότυπα βάσης σε CI pipelines.  
-- **Κανονιστική συμμόρφωση** – Επαληθεύστε ότι τα έγγραφα πολιτικής δεν έχουν τροποποιηθεί ακούσια.
+- [API Documentation](https://reference.groupdocs.com/comparison/) – Detailed API references.  
+- [GitHub Examples](https://github.com/groupdocs-comparison/) – Repository of code examples.  
+- [Developer Blog](https://blog.groupdocs.com/category/comparison/) – Latest updates and tutorials.  
+- [Free Support Forum](https://forum.groupdocs.com/c/comparison/) – Get help from our experts.  
+- [Download Free Trial](https://releases.groupdocs.com/comparison) – Try the API without a license.  
+- [Get Temporary License](https://purchase.groupdocs.com/temporary-license) – Obtain a short‑term license for testing.
+
+## Συνηθισμένες περιπτώσεις χρήσης για το GroupDocs.Comparison API
+- **Ανασκόπηση νομικών εγγράφων** – Γρήγορη επισήμανση αλλαγών μεταξύ εκδόσεων συμβάσεων.  
+- **Οικονομικές αναφορές** – Ανίχνευση αλλαγών σε Excel ή PDF δηλώσεις πριν τη δημοσίευση.  
+- **Συστήματα διαχείρισης περιεχομένου** – Παροχή οπτικών εργαλείων diff στους τελικούς χρήστες για αρχεία Word ή PowerPoint.  
+- **Αυτοματοποιημένο QA** – Σύγκριση παραγόμενων PDF με πρότυπα βάσης σε pipelines CI.  
+- **Κανονιστική συμμόρφωση** – Επαλήθευση ότι τα έγγραφα πολιτικής δεν έχουν τροποποιηθεί ακούσια.
 
 ## Συχνές ερωτήσεις
-**Q:** Μπορώ να χρησιμοποιήσω το GroupDocs.Comparison API σε εμπορικό προϊόν;  
-**A:** Ναι, απαιτείται έγκυρη εμπορική άδεια για παραγωγικές εγκαταστάσεις. Μια δωρεάν δοκιμή είναι διαθέσιμη για αξιολόγηση.
 
-**Q:** Υποστηρίζει το API αρχεία με προστασία κωδικού;  
+**Q:** Μπορώ να χρησιμοποιήσω το GroupDocs.Comparison API σε εμπορικό προϊόν;  
+**A:** Ναι, απαιτείται έγκυρη εμπορική άδεια για παραγωγικές εγκαταστάσεις. Διατίθεται δωρεάν δοκιμή για αξιολόγηση.
+
+**Q:** Υποστηρίζει το API αρχεία με κωδικό πρόσβασης;  
 **A:** Απόλυτα. Μπορείτε να παρέχετε τον κωδικό του εγγράφου κατά τη φόρτωση των αρχείων προέλευσης.
 
 **Q:** Ποιες εκδόσεις .NET είναι συμβατές;  
 **A:** Το API λειτουργεί με .NET Framework 4.5+, .NET Core 3.1+, .NET 5 και .NET 6+.
 
-**Q:** Πώς το API διαχειρίζεται μεγάλα έγγραφα ή μαζικές συγκρίσεις φακέλων;  
-**A:** Χρησιμοποιεί ροή και βελτιστοποιημένους αλγόριθμους για χαμηλή χρήση μνήμης, και μπορείτε να συγκρίνετε ολόκληρους καταλόγους με τη λειτουργία σύγκρισης φακέλων.
+**Q:** Πώς διαχειρίζεται το API μεγάλα έγγραφα ή μαζικές συγκρίσεις φακέλων;  
+**A:** Χρησιμοποιεί streaming και βελτιστοποιημένους αλγόριθμους για χαμηλή χρήση μνήμης, και μπορείτε να συγκρίνετε ολόκληρους καταλόγους με τη λειτουργία σύγκρισης φακέλων.
 
 **Q:** Υπάρχει τρόπος προσαρμογής του οπτικού στυλ του αποτελέσματος σύγκρισης;  
-**A:** Ναι, οι Επιλογές Σύγκρισης σας επιτρέπουν να ορίσετε χρώματα, στυλ σήμανσης και μορφές εξόδου για το παραγόμενο diff.
+**A:** Ναι, οι Comparison Options σας επιτρέπουν να ορίσετε χρώματα, στυλ σήμανσης και μορφές εξόδου για το παραγόμενο diff.
 
 ---
 
-**Τελευταία ενημέρωση:** 2026-10-21  
-**Δοκιμάστηκε με:** GroupDocs.Comparison 24.0 (τελευταία σταθερή)  
+**Τελευταία ενημέρωση:** 2026-12-31  
+**Δοκιμασμένο με:** GroupDocs.Comparison 24.0 (latest stable)  
 **Συγγραφέας:** GroupDocs
